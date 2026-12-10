@@ -111,6 +111,10 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.play.services.auth)
 
+    // Firebase Analytics (opt-in desligado por padrão; sem Firebase Authentication)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
@@ -146,4 +150,16 @@ dependencies {
     androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.datastore)
     androidTestImplementation(libs.tink.android)
+}
+
+// Integração condicional do plugin Google Services: permite build completo dos dois flavors
+// em clones públicos sem google-services.json privado, ativando automaticamente quando presente.
+val hasGoogleServicesConfig = listOf(
+    file("google-services.json"),
+    file("src/personal/google-services.json"),
+    file("src/storeNeutral/google-services.json"),
+).any { it.exists() }
+
+if (hasGoogleServicesConfig) {
+    apply(plugin = "com.google.gms.google-services")
 }

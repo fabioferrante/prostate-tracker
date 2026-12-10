@@ -336,6 +336,7 @@
     <string name="t17_title">Sobre e transparência</string>
     <string name="t17_app_info_title">Detalhes do aplicativo</string>
     <string name="t17_app_name_row">Aplicativo: Prostate Tracker</string>
+    <string name="t17_author_row">Desenvolvedor: Prostate Tracker Author</string>
     <string name="t17_version_row">Versão: %1$s (build %2$d)</string>
     <string name="t17_flavor_row">Variante de distribuição: %1$s</string>
     <string name="t17_catalog_row">Catálogo de regras clínicas: %1$s</string>
@@ -345,8 +346,24 @@
     <string name="t17_purpose_body">O Prostate Tracker é um cofre pessoal informativo criado para organizar resultados laboratoriais de PSA ao longo do tempo e preparar resumos estruturados para consultas médicas. Não é um dispositivo médico, não realiza diagnóstico clínico, não substitui avaliação urológica e não reivindica certificações ou registros regulatórios.</string>
     <string name="t17_architecture_title">Funcionamento offline, criptografia e sincronização E2EE</string>
     <string name="t17_architecture_body">• Offline-first: todas as funções operam localmente no aparelho sem exigir conta ou conexão com a internet.\n• Criptografia local: os dados são armazenados em banco SQLCipher cifrado com AES-256, chaves protegidas pelo Android Keystore e preferências cifradas via Google Tink AEAD.\n• Sincronização E2EE opcional: caso opte por conectar o Google Drive, backups cifrados ponta a ponta são gravados exclusivamente na sua pasta oculta appDataFolder.</string>
-    <string name="t17_legal_title">Política de privacidade e termos de uso</string>
-    <string name="t17_legal_body">• Zero telemetria ou rastreadores de terceiros: nenhum dado de saúde, identificador ou métrica sai do seu aparelho.\n• Exportação consciente: relatórios PDF são gerados localmente e só saem do cofre cifrado quando você decide compartilhá-los.\n• Termos de uso: você mantém total propriedade dos seus dados e a responsabilidade de conferir os valores com os laudos originais e discutir todos os achados com seu médico.</string>
+    <string name="t17_legal_title">Privacidade e termos de uso</string>
+    <string name="t17_legal_body">• Métricas de uso opcionais (opt-in): o Firebase Analytics vem desativado por padrão desde a inicialização. A adesão é voluntária em Ajustes e pode ser revogada a qualquer momento sem prejudicar o uso do app. Nenhum dado clínico, valor de PSA, texto digitado ou identificador da conta Google é enviado.\n• Exportação consciente: relatórios PDF são gerados localmente e só saem do cofre cifrado quando você decide compartilhá-los.\n• Termos de uso: você mantém total propriedade dos seus dados e a responsabilidade de conferir os valores com os laudos originais e discutir todos os achados com seu médico.</string>
+
+    <!-- T15 Estatísticas de Uso Opcionais (Firebase Analytics Opt-In) -->
+    <string name="t15_analytics_title">Estatísticas de uso (opcional)</string>
+    <string name="t15_analytics_desc">Desativado por padrão. Caso você opte por ativar, apenas métricas agregadas não clínicas são enviadas via Firebase Analytics. Nenhum valor de PSA, histórico clínico, texto digitado ou conta Google é coletado, e você pode desativar a qualquer momento.</string>
+    <string name="t15_analytics_toggle_label">Compartilhar estatísticas anônimas de uso</string>
+    <string name="t17_analytics_status_enabled">Estatísticas de uso (Firebase Analytics): Ativadas (opt-in)</string>
+    <string name="t17_analytics_status_disabled">Estatísticas de uso (Firebase Analytics): Desativadas (padrão)</string>
+    <string name="t17_licensing_title">Licenciamento e contato comercial</string>
+    <string name="t17_licensing_body">• Código próprio: licenciado sob a PolyForm Noncommercial License 1.0.0 (uso estritamente não comercial).\n• Licença comercial: uso ou distribuição comercial requer licença comercial separada, tratada manualmente fora do aplicativo (sem pagamentos in-app ou paywall).</string>
+    <string name="t17_licensing_polyform_link">Ler PolyForm Noncommercial 1.0.0</string>
+    <string name="t17_commercial_contact_row">Contato comercial: %1$s</string>
+    <string name="t17_copy_commercial_email">Copiar e-mail comercial</string>
+    <string name="t17_commercial_email_copied">E-mail comercial copiado para a área de transferência.</string>
+    <string name="t17_repository_pending_note">Repositório público GitHub (prostate-tracker): o link direto será exibido aqui após a publicação oficial do repositório remoto.</string>
+    <string name="t17_third_party_title">Licenças de terceiros</string>
+    <string name="t17_third_party_body">Utiliza bibliotecas de terceiros sujeitas às suas licenças originais (Apache 2.0, BSD, SIL OFL 1.1 e termos dos SDKs Google), incluindo Kotlin, AndroidX, Jetpack Compose, SQLCipher, Google Tink, OkHttp e Google Play Services. Consulte o arquivo NOTICE do projeto.</string>
     <string name="clinical_eval_error_title">Avaliação clínica indisponível no momento</string>
     <string name="clinical_eval_error_body">Não foi possível concluir a atualização da interpretação clínica com os dados atuais. Seu histórico salvo permanece intacto; revise os registros ou tente novamente.</string>
     <!-- Agenda e Notificações Locais (Bloco B.2) -->

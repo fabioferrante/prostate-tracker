@@ -1,8 +1,8 @@
-# Prostate Tracker — Índice Geral da Documentação (Etapa 1)
+# Prostate Tracker — Índice Geral da Documentação
 
 **Projeto:** Prostate Tracker — Sistema Android de Monitoramento Longitudinal do PSA  
-**Data da Última Atualização:** 08/12/2026  
-**Status Atual:** **Etapa 1, Etapa 2, Etapa 2.1 e Etapa 2.2 Concluídas e Aprovadas em Auditoria Independente** — **`204/204`** testes aprovados (`189/189` unitários JVM + `15/15` instrumentados reais no `Pixel_7 Android 16`), **`0`** achados críticos/altos, **`10/10`** evidências PNG em `docs/design/evidencias-etapa-2-2/`, `USER-INDICATOR-001` isolado (`enabled=false`, `threshold=null`), Histórico em Linha do Tempo, **Sobre e transparência (`T17`)**, paridade `271/271` EN/PT-BR e `FLAG_SECURE`/`versionCode`/`versionName` preservados.
+**Data da Última Atualização:** 09/12/2026  
+**Status Atual:** **Etapas 1–2.2, Blocos A/A.1/A.2/A.2.1, Blocos B.1/B.2/B.3/B.3.1/B.3.2 e Bloco de Continuidade (Git local, PolyForm 1.0.0, OAuth produção, Firebase Analytics opt-in, USDC manual, T17) concluídos localmente.** Homologação física B.3.3 (dispositivos físicos reais), configuração externa OAuth/Firebase e publicação remota no GitHub aguardam ações externas/autorização explícita. `versionCode=1`, `versionName="1.0.0-v1"` e `STORE_NEUTRAL_DEX_HITS=0` preservados.
 
 ---
 
@@ -51,6 +51,25 @@
 - [decisoes-arquiteturais.md](project/decisoes-arquiteturais.md) — Consolidação das 10 ADRs (`ADR-001` a `ADR-010`).
 - [roadmap.md](project/roadmap.md) — Planejamento por fases da Etapa 1 até a v1.0 e evoluções futuras.
 - [pendencias.md](project/pendencias.md) — Pendências, bloqueios futuros e decisões aguardando o proprietário.
+
+### 8. Auditorias Clínicas Temporais (`docs/audits/block_a1/` e `block_a2/`)
+- `block_a1/` — Auditoria de fontes primárias, matriz de precedência temporal e política de acompanhamento.
+- `block_a2/` — Contrato `TemporalFollowUpGuidance`, Room `v1→v2` com `MigrationTestHelper` e encerramento A.2.1.
+
+### 9. Agenda Opt-In, Version Vector e Homologação (`docs/agenda/`)
+- `block_b1/` — Especificação completa da Agenda Opt-In (`D-B1` a `D-B5`) e auditoria final B.1.
+- `block_b2/` — Implementação da Agenda (`T18`–`T21`), WorkManager zero-PHI, Room `v2→v3` e auditoria final B.2 (`APROVADO`).
+- `block_b3/` — Homologação funcional/operacional em emulador e correções de concorrência linear.
+- `block_b3_1/` e `block_b3_2/` — Resolução causal offline com `VersionVector` (`G1`–`G5`), `localInstallationDeviceId`, Room `v3→v4`, `VaultBackupBundle` v3 e auditoria final B.3.2 (`100% APROVADO`, `STORE_NEUTRAL_DEX_HITS=0`).
+- `block_b3_3/` — Relatório B.3.3 (homologação física em aparelhos reais permanece pendente).
+
+### 10. Continuidade, Distribuição, OAuth, Analytics e Licenciamento (`docs/continuity/` e Raiz)
+- [auditoria-estado-inicial.md](continuity/auditoria-estado-inicial.md) — Onda 0: inventário inicial e proteção do estado atual.
+- [oauth-producao.md](continuity/oauth-producao.md) — Guia de preparação OAuth de produção (Google Identity / `drive.appdata`).
+- [firebase-analytics-opt-in.md](continuity/firebase-analytics-opt-in.md) — Arquitetura e whitelist fechada do Firebase Analytics opt-in (desativado por padrão, sem `AD_ID`, sem Firebase Auth).
+- [pagamento-licenca-comercial-usdc.md](continuity/pagamento-licenca-comercial-usdc.md) — Processo manual de aquisição e validação de licença comercial por 49 USDC na Arbitrum One (`Chain ID 42161`).
+- [relatorio-final-continuidade.md](continuity/relatorio-final-continuidade.md) — Relatório final consolidado e auditoria independente.
+- Raiz do repositório: `LICENSE` (PolyForm Noncommercial 1.0.0 integral), `NOTICE`, `COMMERCIAL-LICENSE.md` (rascunho), `README.md` e `README.en.md`.
 
 ---
 

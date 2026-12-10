@@ -100,6 +100,10 @@ class SecurePreferencesStore(
         update { it.copy(guidelineProfile = guidelineProfile) }
     }
 
+    suspend fun setAnalyticsOptInEnabled(enabled: Boolean) {
+        update { it.copy(analyticsOptInEnabled = enabled) }
+    }
+
     suspend fun setBiometricEnabled(enabled: Boolean) {
         update { it.copy(biometricEnabled = enabled) }
     }

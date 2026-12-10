@@ -8,6 +8,8 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.WorkManager
 import com.prostatetracker.app.R
 import com.prostatetracker.app.agenda.AgendaNotificationScheduler
+import com.prostatetracker.app.analytics.AllowedScreenKey
+import com.prostatetracker.app.analytics.AnalyticsTracker
 import com.prostatetracker.app.flavor.AgendaCapabilities
 import com.prostatetracker.app.flavor.DistributionCapabilities
 import com.prostatetracker.core.data.agenda.AgendaRepository
@@ -240,6 +242,7 @@ class MainViewModel @Inject constructor(
     private val securePreferencesStore: SecurePreferencesStore,
     private val vaultCryptoEngine: VaultCryptoEngine,
     private val inMemorySyncKeySession: InMemorySyncKeySession,
+    private val analyticsTracker: AnalyticsTracker,
 ) : ViewModel() {
 
     private val clinicalEvaluationMutex = Mutex()
@@ -273,6 +276,7 @@ class MainViewModel @Inject constructor(
             preferencesRepository.preferences.collect { prefs ->
                 sessionLockManager.updateBiometricEnabled(prefs.biometricEnabled)
                 sessionLockManager.updateLockTimeoutSeconds(prefs.lockTimeoutSeconds)
+                analyticsTracker.applyOptInState(prefs.analyticsOptInEnabled)
                 val derivedSync = when {
                     !prefs.syncEnabled -> PtSyncState.Offline
                     prefs.lastSyncEpochMillis != null -> PtSyncState.Synced(
@@ -781,6 +785,7 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             preferencesRepository.setThemeMode(themeMode)
         }
+        analyticsTracker.trackThemeChanged(themeMode.name.lowercase())
     }
 
     fun setLanguageTag(languageTag: String) {
@@ -788,6 +793,22 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             preferencesRepository.setLanguageTag(languageTag)
         }
+        analyticsTracker.trackLanguageChanged(languageTag)
+    }
+
+    fun setAnalyticsOptInEnabled(enabled: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) {
+            securePreferencesStore.setAnalyticsOptInEnabled(enabled)
+        }
+        analyticsTracker.applyOptInState(enabled)
+    }
+
+    fun trackGenericScreenOpen(screen: AllowedScreenKey) {
+        analyticsTracker.trackScreenOpen(screen)
+    }
+
+    fun trackExportPdfTriggered() {
+        analyticsTracker.trackExportPdfTriggered()
     }
 
     fun setGuidelineProfile(guidelineProfile: GuidelineProfile) {

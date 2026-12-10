@@ -39,6 +39,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.BrightnessAuto
 import androidx.compose.material.icons.outlined.CloudOff
@@ -79,6 +80,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -131,6 +133,7 @@ import java.util.Locale
 fun T14ExportReportScreen(
     uiState: MainUiState,
     onBack: () -> Unit,
+    onExportTriggered: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = PtTheme.colors
@@ -259,6 +262,7 @@ fun T14ExportReportScreen(
                             context.startActivity(shareIntent)
                             pdfFile.name
                         }.onSuccess { fileName ->
+                            onExportTriggered()
                             exportFeedback = context.getString(R.string.t14_export_success, fileName)
                         }.onFailure { err ->
                             exportFeedback = context.getString(R.string.t14_export_failure, err.message ?: "internal error")
@@ -310,6 +314,7 @@ fun T15SettingsScreen(
     onSetAgendaLeadDays: (Int) -> Unit = {},
     onSetAgendaNotificationTime: (Int, Int) -> Unit = { _, _ -> },
     onSetAgendaStrictLockscreenPrivacy: (Boolean) -> Unit = {},
+    onSetAnalyticsOptInEnabled: (Boolean) -> Unit = {},
     onResolveAgendaConflict: (String, Boolean) -> Unit = { _, _ -> },
     onWipeAllData: () -> Unit,
     modifier: Modifier = Modifier,
@@ -1116,6 +1121,42 @@ fun T15SettingsScreen(
             }
         }
 
+        // Métricas agregadas voluntárias (Firebase Analytics — opt-in desativado por padrão)
+        item {
+            PtCard {
+                Text(
+                    text = stringResource(R.string.t15_analytics_title),
+                    style = PtTheme.typography.titleLarge,
+                    color = colors.onSurface,
+                )
+                Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+                Text(
+                    text = stringResource(R.string.t15_analytics_desc),
+                    style = PtTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.t15_analytics_toggle_label),
+                        style = PtTheme.typography.bodyMedium,
+                        color = colors.onSurface,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = PtTheme.spacing.sm),
+                    )
+                    Switch(
+                        checked = uiState.preferences.analyticsOptInEnabled,
+                        onCheckedChange = onSetAnalyticsOptInEnabled,
+                    )
+                }
+            }
+        }
+
         // Exclusão definitiva de dados
         item {
             PtCard(variant = PtCardVariant.SECONDARY) {
@@ -1586,6 +1627,9 @@ fun T17AboutTransparencyScreen(
 ) {
     val colors = PtTheme.colors
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val clipboardManager = LocalClipboardManager.current
+    val uriHandler = LocalUriHandler.current
+    var emailCopied by remember { mutableStateOf(false) }
     val activeGuideline = uiState.profile?.guidelineProfile
         ?: runCatching { GuidelineProfile.valueOf(uiState.preferences.guidelineProfile) }
             .getOrDefault(GuidelineProfile.BR_CONJUNTAS_2026)
@@ -1618,6 +1662,11 @@ fun T17AboutTransparencyScreen(
                 text = stringResource(R.string.t17_app_name_row),
                 style = PtTheme.typography.bodyMedium,
                 color = colors.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.t17_author_row),
+                style = PtTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
             )
             Text(
                 text = stringResource(R.string.t17_version_row, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
@@ -1685,8 +1734,88 @@ fun T17AboutTransparencyScreen(
             )
             Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
             Text(
+                text = stringResource(
+                    if (uiState.preferences.analyticsOptInEnabled) {
+                        R.string.t17_analytics_status_enabled
+                    } else {
+                        R.string.t17_analytics_status_disabled
+                    },
+                ),
+                style = PtTheme.typography.labelMedium,
+                color = colors.primary,
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+            Text(
                 text = stringResource(R.string.t17_legal_body),
                 style = PtTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
+        }
+
+        // Licenciamento (PolyForm Noncommercial 1.0.0, licença comercial separada e terceiros)
+        PtCard {
+            Text(
+                text = stringResource(R.string.t17_licensing_title),
+                style = PtTheme.typography.titleLarge,
+                color = colors.onSurface,
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+            Text(
+                text = stringResource(R.string.t17_licensing_body),
+                style = PtTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+            PtTextActionButton(
+                text = stringResource(R.string.t17_licensing_polyform_link),
+                leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                subtleSurface = true,
+                onClick = {
+                    runCatching {
+                        uriHandler.openUri("https://polyformproject.org/licenses/noncommercial/1.0.0/")
+                    }
+                },
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+            Text(
+                text = stringResource(R.string.t17_commercial_contact_row, "jovemalgoritmo@gmail.com"),
+                style = PtTheme.typography.monoSmall,
+                color = colors.onSurface,
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+            PtSecondaryButton(
+                text = stringResource(R.string.t17_copy_commercial_email),
+                leadingIcon = Icons.Outlined.ContentCopy,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    clipboardManager.setText(AnnotatedString("jovemalgoritmo@gmail.com"))
+                    emailCopied = true
+                },
+            )
+            if (emailCopied) {
+                Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+                Text(
+                    text = stringResource(R.string.t17_commercial_email_copied),
+                    style = PtTheme.typography.bodySmall,
+                    color = colors.secondary,
+                )
+            }
+            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+            Text(
+                text = stringResource(R.string.t17_repository_pending_note),
+                style = PtTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+            Text(
+                text = stringResource(R.string.t17_third_party_title),
+                style = PtTheme.typography.labelLarge,
+                color = colors.onSurface,
+            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+            Text(
+                text = stringResource(R.string.t17_third_party_body),
+                style = PtTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )
         }

@@ -41,13 +41,16 @@ data class AppPreferences(
     // Identidade causal estável por instalação (Bloco B.3.2 — Garantia G1; redactados no toString())
     val localInstallationDeviceId: String? = null,
     val localInstallationIdentityInitialized: Boolean = false,
+    // Opt-in voluntário de métricas agregadas não clínicas (Firebase Analytics — desativado por padrão)
+    val analyticsOptInEnabled: Boolean = DEFAULT_ANALYTICS_OPT_IN_ENABLED,
 ) {
     override fun toString(): String =
         "AppPreferences(themeMode=$themeMode, languageTag=$languageTag, guidelineProfile=$guidelineProfile, " +
             "biometricEnabled=$biometricEnabled, lockTimeoutSeconds=$lockTimeoutSeconds, syncEnabled=$syncEnabled, " +
             "personalIndicatorEnabled=$personalIndicatorEnabled, " +
             "agendaClinicalSuggestionsEnabled=$agendaClinicalSuggestionsEnabled, " +
-            "agendaNotificationsEnabled=$agendaNotificationsEnabled)"
+            "agendaNotificationsEnabled=$agendaNotificationsEnabled, " +
+            "analyticsOptInEnabled=$analyticsOptInEnabled)"
 
     companion object {
         const val DEFAULT_LOCK_TIMEOUT_SECONDS = 60
@@ -57,5 +60,6 @@ data class AppPreferences(
         const val DEFAULT_AGENDA_NOTIFICATION_HOUR = 9
         const val DEFAULT_AGENDA_NOTIFICATION_MINUTE = 0
         const val DEFAULT_AGENDA_STRICT_LOCKSCREEN_PRIVACY = true
+        const val DEFAULT_ANALYTICS_OPT_IN_ENABLED = false
     }
 }

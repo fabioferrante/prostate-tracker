@@ -18,6 +18,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.prostatetracker.app.R
+import com.prostatetracker.app.analytics.AllowedScreenKey
 import com.prostatetracker.app.navigation.Routes
 import com.prostatetracker.app.state.MainUiState
 import com.prostatetracker.app.state.MainViewModel
@@ -102,6 +103,23 @@ fun ProstateTrackerRoot(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+
+    LaunchedEffect(currentRoute) {
+        val screenKey = when (currentRoute) {
+            Routes.T04_DASHBOARD -> AllowedScreenKey.SUMMARY
+            Routes.T07_HISTORY -> AllowedScreenKey.HISTORY
+            Routes.T18_AGENDA -> AllowedScreenKey.AGENDA
+            Routes.T15_SETTINGS -> AllowedScreenKey.SETTINGS
+            Routes.T17_ABOUT_TRANSPARENCY -> AllowedScreenKey.ABOUT
+            Routes.T14_EXPORT_REPORT -> AllowedScreenKey.EXPORT
+            Routes.T16_REFERENCES -> AllowedScreenKey.REFERENCES
+            Routes.T13_FACTORS_GUIDE -> AllowedScreenKey.FACTORS_GUIDE
+            else -> null
+        }
+        if (screenKey != null) {
+            viewModel.trackGenericScreenOpen(screenKey)
+        }
+    }
 
     // Gate 3: Ciência inicial do Modo Bloqueado Oncológico (T02)
     if (uiState.needsOncologyGateScreen) {
@@ -463,6 +481,7 @@ fun ProstateTrackerRoot(
                 T14ExportReportScreen(
                     uiState = uiState,
                     onBack = { navController.popBackStack() },
+                    onExportTriggered = { viewModel.trackExportPdfTriggered() },
                 )
             }
 
@@ -513,6 +532,7 @@ fun ProstateTrackerRoot(
                     onSetAgendaLeadDays = { viewModel.updateAgendaLeadDays(it) },
                     onSetAgendaNotificationTime = { h, m -> viewModel.updateAgendaNotificationTime(h, m) },
                     onSetAgendaStrictLockscreenPrivacy = { viewModel.updateAgendaStrictLockscreenPrivacy(it) },
+                    onSetAnalyticsOptInEnabled = { viewModel.setAnalyticsOptInEnabled(it) },
                     onResolveAgendaConflict = { id, keepLocal -> viewModel.resolveSyncConflict(id, keepLocal) },
                     onWipeAllData = { viewModel.wipeAllLocalData() },
                 )

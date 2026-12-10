@@ -336,6 +336,7 @@
     <string name="t17_title">About &amp; transparency</string>
     <string name="t17_app_info_title">Application details</string>
     <string name="t17_app_name_row">Application: Prostate Tracker</string>
+    <string name="t17_author_row">Developer: Prostate Tracker Author</string>
     <string name="t17_version_row">Version: %1$s (build %2$d)</string>
     <string name="t17_flavor_row">Distribution flavor: %1$s</string>
     <string name="t17_catalog_row">Clinical rule catalog: %1$s</string>
@@ -345,8 +346,24 @@
     <string name="t17_purpose_body">Prostate Tracker is a personal informational vault designed to organize PSA laboratory results over time and prepare structured summaries for medical appointments. It is not a medical device, does not perform clinical diagnosis, does not replace urological evaluation, and does not claim regulatory certifications or registrations.</string>
     <string name="t17_architecture_title">Offline operation, encryption &amp; E2EE sync</string>
     <string name="t17_architecture_body">• Offline-first: all features operate locally on your device without requiring an account or internet connection.\n• Local encryption: data is stored in an AES-256 encrypted SQLCipher database with keys protected by Android Keystore and preferences encrypted via Google Tink AEAD.\n• Optional E2EE sync: if you choose to connect Google Drive, encrypted backups are stored exclusively in your private appDataFolder using end-to-end encryption.</string>
-    <string name="t17_legal_title">Privacy policy &amp; terms of use</string>
-    <string name="t17_legal_body">• Zero telemetry or third-party trackers: no health data, identifiers, or analytics leave your device.\n• Conscious export: PDF reports are generated locally and only leave the encrypted vault when you explicitly share them.\n• Terms of use: you retain full ownership and responsibility for verifying laboratory values against original lab reports and discussing all findings with your physician.</string>
+    <string name="t17_legal_title">Privacy &amp; terms of use</string>
+    <string name="t17_legal_body">• Opt-in usage metrics: Firebase Analytics is disabled by default from startup. Participation is voluntary in Settings and can be revoked at any time without affecting app features. No clinical data, PSA values, user-entered text, or Google account identifiers are ever sent.\n• Conscious export: PDF reports are generated locally and only leave the encrypted vault when you explicitly share them.\n• Terms of use: you retain full ownership and responsibility for verifying laboratory values against original lab reports and discussing all findings with your physician.</string>
+
+    <!-- T15 Optional Usage Statistics (Firebase Analytics Opt-In) -->
+    <string name="t15_analytics_title">Usage statistics (optional)</string>
+    <string name="t15_analytics_desc">Disabled by default. If you choose to opt in, only aggregated non-clinical usage metrics are shared via Firebase Analytics. No PSA values, clinical history, user text, or Google account identifiers are ever collected, and you can disable it at any time.</string>
+    <string name="t15_analytics_toggle_label">Share anonymous usage statistics</string>
+    <string name="t17_analytics_status_enabled">Usage statistics (Firebase Analytics): Enabled (opt-in)</string>
+    <string name="t17_analytics_status_disabled">Usage statistics (Firebase Analytics): Disabled (default)</string>
+    <string name="t17_licensing_title">Licensing &amp; commercial contact</string>
+    <string name="t17_licensing_body">• Project code: licensed under the PolyForm Noncommercial License 1.0.0 (source-available, strictly noncommercial).\n• Commercial license: commercial use or distribution requires a separate commercial license handled manually outside the app (no in-app payments or paywalls).</string>
+    <string name="t17_licensing_polyform_link">Read PolyForm Noncommercial 1.0.0</string>
+    <string name="t17_commercial_contact_row">Commercial contact: %1$s</string>
+    <string name="t17_copy_commercial_email">Copy commercial e-mail</string>
+    <string name="t17_commercial_email_copied">Commercial e-mail copied to clipboard.</string>
+    <string name="t17_repository_pending_note">Public GitHub repository (prostate-tracker): direct link will be published here once the remote repository is officially live.</string>
+    <string name="t17_third_party_title">Third-party licenses</string>
+    <string name="t17_third_party_body">Includes third-party libraries under their own licenses (Apache 2.0, BSD, SIL OFL 1.1, and Google SDK terms), such as Kotlin, AndroidX, Jetpack Compose, SQLCipher, Google Tink, OkHttp, and Google Play Services. See the project NOTICE file for details.</string>
     <string name="clinical_eval_error_title">Clinical evaluation currently unavailable</string>
     <string name="clinical_eval_error_body">We could not complete updating the clinical interpretation with the current records. Your saved history remains intact; please review your entries or try again.</string>
     <!-- Agenda & Local Notifications (Block B.2) -->
