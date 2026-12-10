@@ -1,0 +1,33 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jks
+*.keystore
+
+# Secrets & Credentials (NEVER commit)
+.env
+*.env
+credentials.json
+token.json
+google-services.json
+**/google-services.json
+client_secret*.json
+
+# Temporary DOE intermediates & local workspace-only assets/agent rules
+.tmp/
+.agents/
+assets/

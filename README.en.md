@@ -1,0 +1,78 @@
+# Prostate Tracker
+
+[Ler em Português](README.md)
+
+**Prostate Tracker** is a native Android application (Kotlin + Jetpack Compose) for longitudinal tracking of PSA (Prostate-Specific Antigen) lab results, built with an *offline-first* architecture, encrypted local storage, optional end-to-end encrypted (E2EE) Google Drive synchronization, and an opt-in follow-up agenda.
+
+> **Clinical purpose and limitations:** This application helps organize lab history and supports shared decision-making with a physician. **It does NOT diagnose prostate cancer, does NOT replace medical evaluation, and does NOT provide oncology follow-up** (it enforces an `ONCOLOGY_BLOCKED` safety gate when a prior cancer diagnosis is recorded).
+
+---
+
+## Architecture and Gradle Modules (10 modules)
+
+The project uses a modular architecture separating pure-JVM clinical logic from Android infrastructure and UI:
+
+| Layer | Modules | Responsibility |
+| :--- | :--- | :--- |
+| **Pure JVM Core** | `:core:model`, `:core:guidelines`, `:core:clinical-engine` | Domain models, `VersionVector`, guideline catalog, and deterministic clinical engine (`BigDecimal`, 30 rules, `TemporalFollowUpGuidance`). |
+| **Android Core** | `:core:security`, `:core:database`, `:core:sync`, `:core:data` | Keystore/StrongBox, Tink, Biometrics, `VaultCryptoEngine` (Dual-Wrap), Room v4 + SQLCipher, Drive `appDataFolder`, WorkManager, and repositories. |
+| **Presentation** | `:core:designsystem`, `:core:ui`, `:app` | Design System (Light/Dark/System), PT-BR/EN localization, navigation (`T01`–`T21`), Opt-In Agenda, and PDF export. |
+
+---
+
+## Product Flavors Separation
+
+The `:app` module defines two product flavors with physical build-time isolation verified via DEX inspection (`STORE_NEUTRAL_DEX_HITS=0`):
+
+| Flavor | `applicationId` | Scope |
+| :--- | :--- | :--- |
+| **`personal`** | `com.prostatetracker.app.personal` | Bundles `:core:clinical-engine` for personal preventive pre-diagnostic tracking. |
+| **`storeNeutral`** | `com.prostatetracker.app.neutral` | **Does NOT bundle** `:core:clinical-engine`; acts as a neutral personal/documental tracker with manual reminders and physician-defined dates. |
+
+---
+
+## Security, Sync, and Technical Privacy
+
+- **Local storage:** Room v4 encrypted with SQLCipher + Android Keystore / Tink key protection + `FLAG_SECURE` + biometric lock.
+- **Google Drive Sync (opt-in):** uses Google Identity (`play-services-auth`) with the restricted `https://www.googleapis.com/auth/drive.appdata` (`appDataFolder`) scope, zero-knowledge Dual-Wrap E2EE recovery (`vault_header.json`), and causal offline concurrency resolution via `VersionVector` (no silent overwrites).
+- **Firebase Analytics (opt-in):** disabled by default from app startup (`firebase_analytics_collection_enabled = false`), no `AD_ID`, no Firebase Authentication, no Google account linking, and zero clinical or user-entered data collection. Users can opt in or revoke consent anytime in **Settings (`T15`)**.
+
+---
+
+## Building Without Private Credentials
+
+The project builds cleanly without a private `google-services.json` (the Google Services Gradle plugin is applied conditionally only when `app/google-services.json` is present locally):
+
+### Prerequisites
+- Recent Android Studio or JDK 17.
+- Android SDK `compileSdk = 36`, `minSdk = 30`.
+
+### Commands
+```bash
+# Build both debug flavors
+./gradlew :app:assemblePersonalDebug :app:assembleStoreNeutralDebug
+
+# Run unit tests
+./gradlew testDebugUnitTest
+```
+
+On Windows PowerShell, use `.\gradlew.bat`.
+
+For configuring your own Google Cloud OAuth credentials or Firebase Analytics project, see:
+- [docs/continuity/oauth-producao.md](docs/continuity/oauth-producao.md)
+- [docs/continuity/firebase-analytics-opt-in.md](docs/continuity/firebase-analytics-opt-in.md)
+
+---
+
+## Licensing and Commercial Use
+
+- **Original project code:** licensed under the **PolyForm Noncommercial License 1.0.0** (see [LICENSE](LICENSE)). This is a *source-available* noncommercial license (not an OSI-approved Open Source license).
+- **Third-party dependencies and notices:** see [NOTICE](NOTICE).
+- **Commercial use or distribution:** **requires a separate commercial license** (see draft terms in [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) and manual acquisition guide in [docs/continuity/pagamento-licenca-comercial-usdc.md](docs/continuity/pagamento-licenca-comercial-usdc.md)).
+- **Commercial contact:** `jovemalgoritmo@gmail.com`
+
+---
+
+## Technical Documentation
+
+The full index of architecture, clinical, security, and audit documentation is available in [docs/README.md](docs/README.md).

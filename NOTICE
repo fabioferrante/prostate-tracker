@@ -1,0 +1,32 @@
+# NOTICE — Prostate Tracker
+
+Copyright (c) 2026 Prostate Tracker Author (`jovemalgoritmo@gmail.com`).
+
+## 1. Código Próprio do Projeto
+Todo o código-fonte original desenvolvido neste repositório (`app/` e `core/*`), bem como a documentação técnica associada, é disponibilizado sob a licença **PolyForm Noncommercial License 1.0.0** (texto integral em `LICENSE`).
+
+> **Esclarecimento importante:** A licença PolyForm Noncommercial 1.0.0 é uma licença *source-available* de uso estritamente não comercial. Este projeto **não** é licenciado sob uma licença Open Source aprovada pela OSI (*Open Source Initiative*). Qualquer uso, distribuição ou exploração com finalidade comercial exige uma licença comercial separada (veja `COMMERCIAL-LICENSE.md`).
+
+## 2. Marcas, Nomes e Identidade Visual
+Os nomes **Prostate Tracker**, logotipos, ícones do aplicativo, identidade visual, paleta e composições gráficas próprias **não** são automaticamente licenciados para terceiros para fins de identificação de produto, endosso, distribuição comercial ou confusão de marca, salvo autorização expressa por escrito do titular.
+
+## 3. Dependências de Terceiros
+Este aplicativo utiliza bibliotecas e ferramentas de terceiros que permanecem estritamente submetidas às suas respectivas licenças originais, incluindo (sem limitação):
+
+- **Kotlin, Coroutines e Kotlinx Serialization** — Apache License 2.0 (JetBrains).
+- **AndroidX (Core, AppCompat, Lifecycle, Activity Compose, Navigation, Biometric, DataStore, Room, SQLite, WorkManager, Credentials)** — Apache License 2.0 (The Android Open Source Project / Google).
+- **Jetpack Compose e Material 3** — Apache License 2.0 (Google).
+- **Dagger / Hilt** — Apache License 2.0 (Google).
+- **SQLCipher for Android (`net.zetetic:sqlcipher-android`)** — BSD-style license (Zetetic LLC).
+- **Google Tink (`com.google.crypto.tink`)** — Apache License 2.0 (Google).
+- **OkHttp (`com.squareup.okhttp3`)** — Apache License 2.0 (Square, Inc.).
+- **Google Play Services Auth (`play-services-auth`)** e **Firebase Analytics (integração opt-in condicional)** — Termos de Serviço das APIs Google / Android SDK License (Google LLC).
+- **JUnit 4 / JUnit 5 / Robolectric / Turbine / MockWebServer** (somente testes) — EPL 1.0/2.0, MIT e Apache 2.0.
+- **Gradle Wrapper** — Apache License 2.0 (Gradle, Inc.).
+
+## 4. Fontes e Recursos Gráficos
+- Tipografias empacotadas em `core/designsystem/src/main/res/font/` (**Plus Jakarta Sans**, **Inter** e **Fira Code**) são distribuídas sob a **SIL Open Font License 1.1 (OFL-1.1)**, mantidos os respectivos avisos de autoria.
+- Ícones padrão do Material Symbols / Material Icons seguem a **Apache License 2.0**.
+
+## 5. Contato para Licenciamento Comercial
+Para consultas sobre uso comercial ou licenciamento corporativo: `jovemalgoritmo@gmail.com`.

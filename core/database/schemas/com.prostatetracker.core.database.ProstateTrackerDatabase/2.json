@@ -1,0 +1,1408 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "2ed6471dfd42d01b4258db7d32cae5aa",
+    "entities": [
+      {
+        "tableName": "patient_profile",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `display_name` TEXT, `birth_date` TEXT NOT NULL, `guideline_profile` TEXT NOT NULL, `family_history_first_degree` TEXT NOT NULL, `family_history_min_age_at_dx` INTEGER, `hereditary_mutations_json` TEXT NOT NULL, `high_polygenic_risk_score` INTEGER, `ancestry_risk_factor` TEXT NOT NULL, `has_luts` INTEGER, `has_visible_hematuria` INTEGER, `has_suspicious_dre` INTEGER, `has_prior_negative_biopsy` INTEGER NOT NULL, `uses_5_ari_status` INTEGER, `has_prior_prostate_cancer_diagnosis` INTEGER NOT NULL, `on_active_surveillance` INTEGER NOT NULL, `has_prior_radical_prostatectomy` INTEGER NOT NULL, `has_prior_prostate_radiotherapy` INTEGER NOT NULL, `on_androgen_deprivation_therapy` INTEGER NOT NULL, `prior_cancer_diagnosis_date` TEXT, `lgpd_consent_version` TEXT NOT NULL, `lgpd_consent_accepted_at` INTEGER NOT NULL, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "display_name",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "birthDate",
+            "columnName": "birth_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "guidelineProfile",
+            "columnName": "guideline_profile",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "familyHistoryFirstDegree",
+            "columnName": "family_history_first_degree",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "familyHistoryMinAgeAtDx",
+            "columnName": "family_history_min_age_at_dx",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "hereditaryMutationsJson",
+            "columnName": "hereditary_mutations_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "highPolygenicRiskScore",
+            "columnName": "high_polygenic_risk_score",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ancestryRiskFactor",
+            "columnName": "ancestry_risk_factor",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasLuts",
+            "columnName": "has_luts",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "hasVisibleHematuria",
+            "columnName": "has_visible_hematuria",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "hasSuspiciousDre",
+            "columnName": "has_suspicious_dre",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "hasPriorNegativeBiopsy",
+            "columnName": "has_prior_negative_biopsy",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uses5AriStatus",
+            "columnName": "uses_5_ari_status",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "hasPriorProstateCancerDiagnosis",
+            "columnName": "has_prior_prostate_cancer_diagnosis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onActiveSurveillance",
+            "columnName": "on_active_surveillance",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasPriorRadicalProstatectomy",
+            "columnName": "has_prior_radical_prostatectomy",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasPriorProstateRadiotherapy",
+            "columnName": "has_prior_prostate_radiotherapy",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onAndrogenDeprivationTherapy",
+            "columnName": "on_androgen_deprivation_therapy",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priorCancerDiagnosisDate",
+            "columnName": "prior_cancer_diagnosis_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lgpdConsentVersion",
+            "columnName": "lgpd_consent_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lgpdConsentAcceptedAt",
+            "columnName": "lgpd_consent_accepted_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "laboratory",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `normalized_name` TEXT NOT NULL, `default_assay_method` TEXT NOT NULL, `calibration_standard` TEXT NOT NULL, `notes` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "normalizedName",
+            "columnName": "normalized_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "defaultAssayMethod",
+            "columnName": "default_assay_method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calibrationStandard",
+            "columnName": "calibration_standard",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_lab_normalized_name",
+            "unique": false,
+            "columnNames": [
+              "normalized_name"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_lab_normalized_name` ON `${TABLE_NAME}` (`normalized_name`)"
+          }
+        ]
+      },
+      {
+        "tableName": "psa_exam",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `patient_id` TEXT NOT NULL, `laboratory_id` TEXT, `collection_date` TEXT NOT NULL, `original_unit` TEXT NOT NULL, `is_undetectable` INTEGER NOT NULL, `detection_limit_ng_ml` TEXT, `psa_total_original` TEXT, `psa_total_ng_ml` TEXT, `psa_free_original` TEXT, `psa_free_ng_ml` TEXT, `psa_free_unit` TEXT, `assay_method_snapshot` TEXT NOT NULL, `calibration_standard` TEXT NOT NULL, `lab_ref_range_min_ng_ml` TEXT, `lab_ref_range_max_ng_ml` TEXT, `lab_protocol_code` TEXT, `clinical_event_tag` TEXT, `notes` TEXT, `attachment_ref_id` TEXT, `attachment_sha256` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`patient_id`) REFERENCES `patient_profile`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`laboratory_id`) REFERENCES `laboratory`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patient_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "laboratoryId",
+            "columnName": "laboratory_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "collectionDate",
+            "columnName": "collection_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originalUnit",
+            "columnName": "original_unit",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isUndetectable",
+            "columnName": "is_undetectable",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "detectionLimitNgMl",
+            "columnName": "detection_limit_ng_ml",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "psaTotalOriginal",
+            "columnName": "psa_total_original",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "psaTotalNgMl",
+            "columnName": "psa_total_ng_ml",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "psaFreeOriginal",
+            "columnName": "psa_free_original",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "psaFreeNgMl",
+            "columnName": "psa_free_ng_ml",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "psaFreeUnit",
+            "columnName": "psa_free_unit",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "assayMethodSnapshot",
+            "columnName": "assay_method_snapshot",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calibrationStandard",
+            "columnName": "calibration_standard",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "labRefRangeMinNgMl",
+            "columnName": "lab_ref_range_min_ng_ml",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "labRefRangeMaxNgMl",
+            "columnName": "lab_ref_range_max_ng_ml",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "labProtocolCode",
+            "columnName": "lab_protocol_code",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "clinicalEventTag",
+            "columnName": "clinical_event_tag",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "attachmentRefId",
+            "columnName": "attachment_ref_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "attachmentSha256",
+            "columnName": "attachment_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_psa_exam_patient_date",
+            "unique": false,
+            "columnNames": [
+              "patient_id",
+              "collection_date",
+              "deleted_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_psa_exam_patient_date` ON `${TABLE_NAME}` (`patient_id`, `collection_date`, `deleted_at`)"
+          },
+          {
+            "name": "idx_psa_exam_lab",
+            "unique": false,
+            "columnNames": [
+              "laboratory_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_psa_exam_lab` ON `${TABLE_NAME}` (`laboratory_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "patient_profile",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "patient_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "laboratory",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "laboratory_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "medication_record",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `patient_id` TEXT NOT NULL, `medication_class` TEXT NOT NULL, `medication_name` TEXT NOT NULL, `dosage_code` TEXT, `dose_mg` TEXT, `start_date` TEXT NOT NULL, `end_date` TEXT, `status` TEXT NOT NULL, `is_continuous_use` INTEGER NOT NULL, `notes` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`patient_id`) REFERENCES `patient_profile`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patient_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "medicationClass",
+            "columnName": "medication_class",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "medicationName",
+            "columnName": "medication_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dosageCode",
+            "columnName": "dosage_code",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "doseMg",
+            "columnName": "dose_mg",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "startDate",
+            "columnName": "start_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endDate",
+            "columnName": "end_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isContinuousUse",
+            "columnName": "is_continuous_use",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_med_patient_dates",
+            "unique": false,
+            "columnNames": [
+              "patient_id",
+              "start_date",
+              "end_date",
+              "deleted_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_med_patient_dates` ON `${TABLE_NAME}` (`patient_id`, `start_date`, `end_date`, `deleted_at`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "patient_profile",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "patient_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "clinical_condition",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `patient_id` TEXT NOT NULL, `condition_type` TEXT NOT NULL, `onset_date` TEXT NOT NULL, `resolution_date` TEXT, `is_active` INTEGER NOT NULL, `notes` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`patient_id`) REFERENCES `patient_profile`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patient_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conditionType",
+            "columnName": "condition_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onsetDate",
+            "columnName": "onset_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resolutionDate",
+            "columnName": "resolution_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "is_active",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_condition_patient",
+            "unique": false,
+            "columnNames": [
+              "patient_id",
+              "onset_date",
+              "deleted_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_condition_patient` ON `${TABLE_NAME}` (`patient_id`, `onset_date`, `deleted_at`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "patient_profile",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "patient_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "pre_analytical_interference_event",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `exam_id` TEXT NOT NULL, `interference_type` TEXT NOT NULL, `event_date` TEXT, `resolved_date` TEXT, `hours_before_collection` INTEGER, `notes` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`exam_id`) REFERENCES `psa_exam`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "examId",
+            "columnName": "exam_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "interferenceType",
+            "columnName": "interference_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eventDate",
+            "columnName": "event_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "resolvedDate",
+            "columnName": "resolved_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hoursBeforeCollection",
+            "columnName": "hours_before_collection",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_interference_exam",
+            "unique": false,
+            "columnNames": [
+              "exam_id",
+              "deleted_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_interference_exam` ON `${TABLE_NAME}` (`exam_id`, `deleted_at`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "psa_exam",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "exam_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "complementary_exam",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `patient_id` TEXT NOT NULL, `exam_type` TEXT NOT NULL, `exam_date` TEXT NOT NULL, `prostate_volume_cc` TEXT, `length_cm` TEXT, `width_cm` TEXT, `height_cm` TEXT, `volume_method` TEXT, `pirads_score` INTEGER, `biopsy_result_category` TEXT, `summary_notes` TEXT, `attachment_ref_id` TEXT, `attachment_sha256` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `deleted_at` INTEGER, `revision` INTEGER NOT NULL, `hlc_timestamp` TEXT NOT NULL, `origin_device_id` TEXT NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`patient_id`) REFERENCES `patient_profile`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patient_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "examType",
+            "columnName": "exam_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "examDate",
+            "columnName": "exam_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "prostateVolumeCc",
+            "columnName": "prostate_volume_cc",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lengthCm",
+            "columnName": "length_cm",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "widthCm",
+            "columnName": "width_cm",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "heightCm",
+            "columnName": "height_cm",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "volumeMethod",
+            "columnName": "volume_method",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "piradsScore",
+            "columnName": "pirads_score",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "biopsyResultCategory",
+            "columnName": "biopsy_result_category",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "summaryNotes",
+            "columnName": "summary_notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "attachmentRefId",
+            "columnName": "attachment_ref_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "attachmentSha256",
+            "columnName": "attachment_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deleted_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "revision",
+            "columnName": "revision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originDeviceId",
+            "columnName": "origin_device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_comp_exam_patient_date",
+            "unique": false,
+            "columnNames": [
+              "patient_id",
+              "exam_date",
+              "deleted_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_comp_exam_patient_date` ON `${TABLE_NAME}` (`patient_id`, `exam_date`, `deleted_at`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "patient_profile",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "patient_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "rule_catalog_snapshot",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`catalog_version_id` TEXT NOT NULL, `engine_version` TEXT NOT NULL, `effective_date` TEXT NOT NULL, `guideline_sources_json` TEXT NOT NULL, `ruleset_sha256` TEXT NOT NULL, `created_at` INTEGER NOT NULL, PRIMARY KEY(`catalog_version_id`))",
+        "fields": [
+          {
+            "fieldPath": "catalogVersionId",
+            "columnName": "catalog_version_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineVersion",
+            "columnName": "engine_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "effectiveDate",
+            "columnName": "effective_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "guidelineSourcesJson",
+            "columnName": "guideline_sources_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rulesetSha256",
+            "columnName": "ruleset_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "catalog_version_id"
+          ]
+        }
+      },
+      {
+        "tableName": "clinical_interpretation_snapshot",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `patient_id` TEXT NOT NULL, `trigger_exam_id` TEXT, `rule_catalog_version_id` TEXT NOT NULL, `guideline_profile` TEXT NOT NULL, `engine_version` TEXT NOT NULL, `evaluated_at` INTEGER NOT NULL, `reference_date` TEXT NOT NULL, `engine_status` TEXT NOT NULL, `observed_inputs_json` TEXT NOT NULL, `calculated_indicators_json` TEXT NOT NULL, `findings_json` TEXT NOT NULL, `recommendations_json` TEXT NOT NULL, `missing_data_codes_json` TEXT NOT NULL, `detected_interferences_json` TEXT NOT NULL, `guideline_divergences_json` TEXT NOT NULL, `snapshot_hash_sha256` TEXT NOT NULL, `input_digest_sha256` TEXT NOT NULL, `is_latest_for_trigger` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`patient_id`) REFERENCES `patient_profile`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`trigger_exam_id`) REFERENCES `psa_exam`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`rule_catalog_version_id`) REFERENCES `rule_catalog_snapshot`(`catalog_version_id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patientId",
+            "columnName": "patient_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "triggerExamId",
+            "columnName": "trigger_exam_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ruleCatalogVersionId",
+            "columnName": "rule_catalog_version_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "guidelineProfile",
+            "columnName": "guideline_profile",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineVersion",
+            "columnName": "engine_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "evaluatedAt",
+            "columnName": "evaluated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "referenceDate",
+            "columnName": "reference_date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "engineStatus",
+            "columnName": "engine_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedInputsJson",
+            "columnName": "observed_inputs_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calculatedIndicatorsJson",
+            "columnName": "calculated_indicators_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "findingsJson",
+            "columnName": "findings_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recommendationsJson",
+            "columnName": "recommendations_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "missingDataCodesJson",
+            "columnName": "missing_data_codes_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "detectedInterferencesJson",
+            "columnName": "detected_interferences_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "guidelineDivergencesJson",
+            "columnName": "guideline_divergences_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "snapshotHashSha256",
+            "columnName": "snapshot_hash_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inputDigestSha256",
+            "columnName": "input_digest_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isLatestForTrigger",
+            "columnName": "is_latest_for_trigger",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_interp_patient_latest",
+            "unique": false,
+            "columnNames": [
+              "patient_id",
+              "is_latest_for_trigger",
+              "evaluated_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_interp_patient_latest` ON `${TABLE_NAME}` (`patient_id`, `is_latest_for_trigger`, `evaluated_at`)"
+          },
+          {
+            "name": "idx_interp_trigger",
+            "unique": false,
+            "columnNames": [
+              "trigger_exam_id",
+              "is_latest_for_trigger"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_interp_trigger` ON `${TABLE_NAME}` (`trigger_exam_id`, `is_latest_for_trigger`)"
+          },
+          {
+            "name": "idx_interp_catalog",
+            "unique": false,
+            "columnNames": [
+              "rule_catalog_version_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_interp_catalog` ON `${TABLE_NAME}` (`rule_catalog_version_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "patient_profile",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "patient_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "psa_exam",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "trigger_exam_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "rule_catalog_snapshot",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rule_catalog_version_id"
+            ],
+            "referencedColumns": [
+              "catalog_version_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "sync_metadata",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `account_hash` TEXT, `device_id` TEXT NOT NULL, `last_hlc` TEXT, `last_manifest_etag` TEXT, `last_sync_at` INTEGER, `last_error_code` TEXT, `sync_status` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accountHash",
+            "columnName": "account_hash",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastHlc",
+            "columnName": "last_hlc",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastManifestEtag",
+            "columnName": "last_manifest_etag",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastSyncAt",
+            "columnName": "last_sync_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastErrorCode",
+            "columnName": "last_error_code",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_outbox",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entity_type` TEXT NOT NULL, `entity_id` TEXT NOT NULL, `operation` TEXT NOT NULL, `hlc_timestamp` TEXT NOT NULL, `payload_sha256` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `attempts` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entity_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityId",
+            "columnName": "entity_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operation",
+            "columnName": "operation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hlcTimestamp",
+            "columnName": "hlc_timestamp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadSha256",
+            "columnName": "payload_sha256",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attempts",
+            "columnName": "attempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "sync_conflict_log",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `entity_type` TEXT NOT NULL, `entity_id` TEXT NOT NULL, `local_payload_json` TEXT NOT NULL, `remote_payload_json` TEXT NOT NULL, `conflict_reason` TEXT NOT NULL, `resolution_status` TEXT NOT NULL, `detected_at` INTEGER NOT NULL, `resolved_at` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entity_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityId",
+            "columnName": "entity_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localPayloadJson",
+            "columnName": "local_payload_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remotePayloadJson",
+            "columnName": "remote_payload_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conflictReason",
+            "columnName": "conflict_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resolutionStatus",
+            "columnName": "resolution_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "detectedAt",
+            "columnName": "detected_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resolvedAt",
+            "columnName": "resolved_at",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2ed6471dfd42d01b4258db7d32cae5aa')"
+    ]
+  }
+}

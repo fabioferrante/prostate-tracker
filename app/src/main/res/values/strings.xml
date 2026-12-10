@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App-specific UI labels (EN) -->
+    <string name="app_action_back">Back</string>
+    <string name="app_action_close">Close</string>
+    <string name="app_action_edit">Edit</string>
+    <string name="app_action_delete">Delete</string>
+    <string name="app_action_save">Save</string>
+    <string name="app_action_cancel">Cancel</string>
+    <string name="app_action_ok">OK</string>
+    <string name="app_action_pick_date">Select date</string>
+    <string name="app_action_confirm">Confirm</string>
+    <string name="app_action_continue">Continue</string>
+    <string name="app_action_export_pdf">Export PDF</string>
+    <string name="app_action_compare">Compare</string>
+    <string name="app_action_view_interpretation">View interpretation</string>
+    <string name="app_action_view_references">Medical references</string>
+    <string name="app_action_view_factors">Preparation &amp; factors guide</string>
+    <string name="app_action_edit_profile">Clinical profile</string>
+    <string name="app_action_lock_now">Lock now</string>
+    <string name="app_action_guide">Guide</string>
+    <string name="app_action_sync_now">Sync now</string>
+    <string name="app_action_connect_google">Connect Google account</string>
+    <string name="app_action_disconnect_google">Disconnect account</string>
+    <string name="app_action_wipe_local">Erase all local data</string>
+
+    <string name="app_option_yes">Yes</string>
+    <string name="app_option_no">No</string>
+    <string name="app_option_unknown">Not sure</string>
+    <string name="app_value_not_reported">Not reported</string>
+    <string name="app_value_not_applicable">Not applicable</string>
+
+    <string name="app_theme_system">System</string>
+    <string name="app_theme_light">Light</string>
+    <string name="app_theme_dark">Dark</string>
+    <string name="app_language_pt_br">Português (BR)</string>
+    <string name="app_language_en">English</string>
+
+    <string name="app_neutral_mode_banner_title">Neutral documentary mode</string>
+    <string name="app_neutral_mode_banner_body">Preventive clinical interpretation and alerts are disabled in this build flavor. Use this vault to record exams, inspect your neutral longitudinal chart, and export PDF reports for your physician.</string>
+
+    <string name="app_pdf_share_chooser">Share PSA report (PDF)</string>
+    <string name="app_pdf_export_warning_title">Conscious export notice</string>
+    <string name="app_pdf_export_warning_body">The generated PDF will be shared outside the encrypted vault using Android Share Sheet. Share only with your physician or trusted channel.</string>
+    <string name="app_wipe_confirm_title">Permanently erase all local data?</string>
+    <string name="app_wipe_confirm_body">This action permanently removes your clinical profile, PSA exams, complementary records, and snapshots stored on this device. This cannot be undone.</string>
+
+    <!-- PDF Vector Report section & column headers (A2-06) -->
+    <string name="pdf_section_patient_summary">1. PATIENT SUMMARY</string>
+    <string name="pdf_section_observed_exams">2. OBSERVED EXAMS (LAYER 1)</string>
+    <string name="pdf_col_date">Date</string>
+    <string name="pdf_col_psa_total">Total PSA</string>
+    <string name="pdf_col_psa_free">Free PSA</string>
+    <string name="pdf_col_laboratory">Laboratory</string>
+    <string name="pdf_col_calibration_interferences">Calibration / Interferences</string>
+    <string name="pdf_empty_exams">No exams recorded.</string>
+    <string name="pdf_section_calculated_indicators">3. CALCULATED INDICATORS (LAYER 2)</string>
+
+    <!-- Sync honest OAuth states (A2-03) -->
+    <string name="sync_oauth_not_configured">Google account requires OAuth authorization before cloud sync can run. Offline mode remains fully operational.</string>
+    <string name="sync_oauth_resolution_required">Google Drive authorization needs user confirmation. Your local data remains safely stored offline.</string>
+    <string name="sync_oauth_unauthorized">Google Drive access is not authorized. Re-authorize your Google account to resume cloud sync; offline mode remains unaffected.</string>
+    <string name="sync_work_enqueued">Encrypted synchronization scheduled with Google Drive.</string>
+    <string name="sync_offline_no_account">Strictly offline mode (no Google account connected).</string>
+    <string name="sync_pending_oauth_account">Google account awaiting OAuth authorization (offline mode active).</string>
+    <string name="sync_account_connected_fallback">Google account connected</string>
+    <string name="sync_auth_cancelled">Google account authorization was cancelled. Offline mode remains active.</string>
+    <string name="sync_auth_error_title">Google Drive synchronization error</string>
+    <string name="sync_auth_error_no_token">Google did not return an access token for Drive appDataFolder. Offline mode remains active.</string>
+    <string name="sync_auth_error_developer">Google OAuth client is not yet configured for this app signature (DEVELOPER_ERROR). Offline mode remains 100%% operational.</string>
+    <string name="sync_auth_error_sign_in_required">No Google account is signed in on this device. Sign in to a Google account in Android Settings to enable Drive sync; offline mode remains active.</string>
+    <string name="sync_auth_error_network">Network error while contacting Google Identity Services. Check your connection and try again; offline mode remains active.</string>
+    <string name="sync_auth_error_generic">Could not authorize Google Drive (%1$s). Your data remains safely stored offline.</string>
+
+    <!-- Biometric Lock T03 (A2-04) -->
+    <string name="biometric_badge_protected">Protected</string>
+    <string name="biometric_lockout_title">Biometrics temporarily locked</string>
+    <string name="biometric_lockout_body">Too many failed biometric attempts. Use your device PIN/password or wait a moment.</string>
+    <string name="biometric_recovery_title">Key recovery required</string>
+    <string name="biometric_recovery_body">Device biometric credentials were changed or invalidated. Re-authenticate with your device credential or recover your vault to proceed.</string>
+    <string name="biometric_unavailable_title">Device authentication unavailable</string>
+    <string name="biometric_unavailable_body">No biometric or device PIN/password is configured or available right now. Configure a screen lock in Android Settings to unlock this vault securely.</string>
+
+    <!-- T01 Onboarding & T02 Oncology Gate -->
+    <string name="t01_birth_date_title">Date of birth (DD/MM/YYYY)</string>
+    <string name="t01_birth_date_hint">DD/MM/YYYY</string>
+    <string name="t01_birth_date_error">Enter a valid date in the past (DD/MM/YYYY).</string>
+    <string name="t01_initial_guideline">Initial guideline selected: %1$s</string>
+    <string name="t01_oncology_gate_instructions">Check if any of the 5 conditions below apply to you. If none apply, leave all unchecked.</string>
+    <string name="t01_optional_context_title">Initial clinical context (optional)</string>
+    <string name="t01_family_history_label">Family history of prostate cancer (father or brother)</string>
+    <string name="t01_ancestry_label">Black / African ancestry</string>
+    <string name="t01_five_ari_label">Continuous use of finasteride or dutasteride (5-ARI)</string>
+    <string name="t01_privacy_banner_title">Private informational tool</string>
+
+    <string name="t02_gate_banner_title">Preventive scope disabled (RULE-GATE-001)</string>
+    <string name="t02_declared_conditions_title">Conditions declared in profile</string>
+    <string name="t02_available_features_title">What remains available in neutral documentary mode</string>
+    <string name="t02_available_features_body">• Recording and editing PSA exams (Layer 1 — Observed)\n• Chronological history and neutral chart (no screening bands)\n• Direct side-by-side exam comparison and PDF report export for appointments\n• Medical references and profile management</string>
+
+    <!-- T04 Dashboard, T05 Empty, T07 History -->
+    <string name="t04_oncology_banner_body">Preventive engine disabled. Exams, neutral chart, and PDF export remain available.</string>
+    <string name="t04_oncology_banner_action">View mode details</string>
+    <string name="t04_psa_free_label">Free PSA</string>
+    <string name="t04_ratio_lt_label">F/T Ratio</string>
+    <string name="t04_laboratory_prefix">Laboratory: %1$s</string>
+    <string name="t04_view_exam_details">View exam details</string>
+    <string name="t04_chart_title">Longitudinal PSA trend</string>
+    <string name="t04_chart_accessible_summary">Longitudinal chart with %1$d recorded PSA exams. Latest value: %2$s.</string>
+    <string name="t04_tracking_docs_title">Tracking &amp; documents</string>
+    <string name="t04_active_guideline_summary">Active guideline: %1$s · %2$d contextual notes generated.</string>
+    <string name="t04_delta_vs_previous">Change vs. previous: %1$s ng/mL</string>
+
+    <string name="t05_history_placeholder_title">Historical trend</string>
+    <string name="t05_history_placeholder_body">Your longitudinal chart will appear here once you record your PSA exams.</string>
+
+    <string name="t07_exams_count">%1$d exams recorded</string>
+    <string name="t07_filter_1y">1Y</string>
+    <string name="t07_filter_2y">2Y</string>
+    <string name="t07_filter_5y">5Y</string>
+    <string name="t07_filter_all">All</string>
+    <string name="t07_chart_accessible_summary">Historical series with %1$d points in filter %2$s.</string>
+    <string name="t07_lab_not_reported">Laboratory not reported</string>
+    <string name="t07_free_prefix">Free: %1$s</string>
+    <string name="t07_interference_count">Interference recorded (%1$d)</string>
+    <string name="t07_event_interference">Pre-analytical interference recorded</string>
+    <string name="t07_event_lab_changed">Laboratory changed</string>
+
+    <!-- T08 Exam Form, T09 Detail, T10 Compare -->
+    <string name="t08_validation_title">Review exam data</string>
+    <string name="t08_undetectable_label">Undetectable result (&lt; limit)</string>
+    <string name="t08_detection_limit_label">Detection limit (ng/mL) — e.g. 0.01</string>
+    <string name="t08_psa_total_label">Total PSA * (%1$s)</string>
+    <string name="t08_report_unit_label">Report unit</string>
+    <string name="t08_psa_free_label">Free PSA (optional — %1$s)</string>
+    <string name="t08_collection_date_label">Collection date * (DD/MM/YYYY)</string>
+    <string name="t08_lab_section_title">Laboratory &amp; methodology</string>
+    <string name="t08_lab_name_label">Laboratory (optional)</string>
+    <string name="t08_assay_method_label">Assay method (e.g. Chemiluminescence)</string>
+    <string name="t08_protocol_code_label">Protocol / Report ID (optional)</string>
+    <string name="t08_calibration_label">Calibration standard</string>
+    <string name="t08_interferences_title">Pre-analytical interferences</string>
+    <string name="t08_imaging_title">Prostate volume / Imaging (optional)</string>
+    <string name="t08_direct_volume_label">Direct prostate volume (cm³ / mL)</string>
+    <string name="t08_pirads_label">PI-RADS score (1 to 5, if MRI)</string>
+    <string name="t08_notes_label">Free notes</string>
+    <string name="t08_err_date">Enter a valid collection date (not in the future).</string>
+    <string name="t08_err_total">Enter a valid Total PSA value (&gt;= 0).</string>
+    <string name="t08_err_limit">Enter a positive detection limit for an undetectable exam.</string>
+    <string name="t08_err_free">Invalid Free PSA value.</string>
+    <string name="t08_err_free_gt_total">Free PSA cannot exceed Total PSA.</string>
+
+    <string name="t09_not_found">Exam not found.</string>
+    <string name="t09_psa_free_value">Free PSA: %1$s</string>
+    <string name="t09_lab_value">Laboratory: %1$s</string>
+    <string name="t09_method_value">Method: %1$s</string>
+    <string name="t09_calibration_value">Calibration: %1$s</string>
+    <string name="t09_interferences_banner_title">Recorded interference factors</string>
+    <string name="t09_calculated_section_title">Calculated indicators</string>
+    <string name="t09_ratio_value">Free/Total PSA Ratio (%%fPSA): %1$s</string>
+    <string name="t09_normalized_value">Normalized value (ng/mL): %1$s ng/mL</string>
+    <string name="t09_delete_title">Delete this exam?</string>
+    <string name="t09_delete_body">The exam will be removed from active history and longitudinal indicators will be recalculated.</string>
+
+    <string name="t10_need_two_exams">Record at least 2 exams to compare results side by side.</string>
+    <string name="t10_select_exam_a">Select Exam A (reference)</string>
+    <string name="t10_select_exam_b">Select Exam B (compared)</string>
+    <string name="t10_earlier_label">Earlier</string>
+    <string name="t10_later_label">Later</string>
+    <string name="t10_lab_changed_title">Laboratory or calibration changed</string>
+    <string name="t10_direct_comparison_title">Direct comparison</string>
+    <string name="t10_interval_value">Interval: %1$d days (~%2$s months)</string>
+    <string name="t10_delta_abs_value">Absolute Δ: %1$s</string>
+    <string name="t10_delta_pct_value">Percent Δ: %1$s</string>
+    <string name="t10_guard_undetectable">Not applicable when either test is undetectable (&lt; detection limit).</string>
+    <string name="t10_guard_missing_numeric">Numeric value missing for percentage calculation.</string>
+    <string name="t10_guard_zero_baseline">Not applicable when the baseline value is zero.</string>
+    <string name="t10_methodology_note">Methodological note: comparing 2 exams reports strictly absolute change, percent change, and real interval. Longitudinal trends require a series of 3 or more eligible exams.</string>
+    <string name="t10_select_two_different_title">Select two different exams</string>
+    <string name="t10_select_two_different_body">Choose distinct Exam A and Exam B entries to view the comparison.</string>
+
+    <!-- T11 Interpretation, T12 Profile, T13 Factors, T16 References -->
+    <string name="t11_empty_snapshot">No evaluation available yet. Complete your profile and record exams to view explainability.</string>
+    <string name="t11_layer1_title">Layer 1 — Observed data</string>
+    <string name="t11_layer1_age_risk">Age: %1$d years · Risk tier: %2$s</string>
+    <string name="t11_layer1_exams_guideline">Analyzed exams: %1$d · Guideline: %2$s</string>
+    <string name="t11_catalog_version">Catalog version: %1$s</string>
+    <string name="t11_layer2_title">Layer 2 — Calculated indicators</string>
+    <string name="t11_metric_ratio">F/T Ratio (%%fPSA)</string>
+    <string name="t11_metric_psav">PSA Velocity (PSAV OLS, n=%1$d)</string>
+    <string name="t11_metric_psav_unit">%1$s ng/mL/year</string>
+    <string name="t11_metric_psad">PSA Density (PSAD)</string>
+    <string name="t11_metric_nadir">5-ARI Nadir</string>
+    <string name="t11_layer3_title">Layer 3 — Contextual interpretation (%1$d)</string>
+    <string name="t11_layer4_title">Layer 4 — Follow-up guidance (%1$d)</string>
+    <string name="t11_divergences_title">Guideline divergences</string>
+    <string name="t11_missing_data_title">Missing complementary data</string>
+    <string name="t11_limitations_banner_title">Clinical limitations notice</string>
+    <string name="t11_explain_guideline">Guideline: %1$s · Catalog: %2$s</string>
+    <string name="t11_explain_refs">References: %1$s</string>
+    <string name="t11_explain_interferences">Considered interferences: %1$s</string>
+    <string name="t11_explain_missing">Missing data: %1$s</string>
+
+    <string name="t12_validation_title">Check your input</string>
+    <string name="t12_err_birth_date">Enter a valid date of birth (DD/MM/YYYY).</string>
+    <string name="t12_demographics_title">Demographic data</string>
+    <string name="t12_risk_symptoms_title">Risk factors &amp; symptoms</string>
+    <string name="t12_family_history">Family history of prostate cancer</string>
+    <string name="t12_first_degree_under65">First-degree relative diagnosed &lt; 65 years</string>
+    <string name="t12_multiple_first_degree">Multiple first-degree relatives affected</string>
+    <string name="t12_hereditary_variants">Hereditary genetic variants</string>
+    <string name="t12_high_prs">Elevated polygenic risk score</string>
+    <string name="t12_luts">Urinary symptoms (LUTS)</string>
+    <string name="t12_hematuria">Visible hematuria</string>
+    <string name="t12_suspicious_dre">Suspicious digital rectal exam (DRE)</string>
+    <string name="t12_five_ari_title">5-ARI Medications (Finasteride / Dutasteride)</string>
+    <string name="t12_five_ari_question">Continuous 5-alpha-reductase inhibitor use?</string>
+    <string name="t12_five_ari_start_date">Medication start date (DD/MM/YYYY)</string>
+    <string name="t12_oncology_section_title">Eligibility criteria (RULE-GATE-001)</string>
+    <string name="t12_oncology_section_desc">Changing any of the 5 conditions below requires double confirmation because it activates or deactivates the preventive engine gate.</string>
+    <string name="t12_oncology_confirm_title">Confirm oncology eligibility change?</string>
+    <string name="t12_oncology_confirm_enable">You selected an oncology condition. The preventive engine (T11 and alerts) will be blocked and the app will operate in neutral documentary mode.</string>
+    <string name="t12_oncology_confirm_disable">You cleared all oncology conditions. Confirm that you have no prior prostate cancer diagnosis or treatment.</string>
+
+    <string name="t13_prep_banner_title">Recommended preparation before PSA blood draw</string>
+    <string name="t13_prep_banner_body">• Avoid ejaculation for 48 hours prior to blood collection.\n• Avoid vigorous cycling or perineal-impact exercise for 48 hours.\n• Wait at least 6 weeks after urinary tract infection, prostatitis, catheterization, or urologic procedures.\n• Whenever possible, perform serial exams at the same laboratory and assay method.</string>
+    <string name="t13_interferences_title">Documented interference factors</string>
+    <string name="t13_impact_major">Major clinical impact (wait ~6 weeks)</string>
+    <string name="t13_impact_transient">Transient pre-analytical impact (48h)</string>
+    <string name="t13_five_ari_card_title">Effect of 5-ARI medications (Finasteride &amp; Dutasteride)</string>
+    <string name="t13_five_ari_card_body">5-alpha-reductase inhibitors reduce PSA by roughly 50% after 6 to 12 months of continuous use. Longitudinal tracking is based on the lowest stable value (nadir), avoiding simplistic fixed multipliers (such as ×2).</string>
+
+    <string name="t16_catalog_title">Guideline Catalog &amp; Version</string>
+    <string name="t16_flavor_refs_summary">Distribution flavor: %1$s · Total references: %2$d</string>
+    <string name="t16_filter_label">Filter references (e.g. REF-01, EAU, SBU, AUA)</string>
+
+    <!-- T14 Export & T15 Settings -->
+    <string name="t14_export_status_title">Export status</string>
+    <string name="t14_preview_section_1">1. Patient summary</string>
+    <string name="t14_preview_section_2">2. Observed exams (%1$d)</string>
+    <string name="t14_preview_section_3">3. Calculated indicators</string>
+    <string name="t14_preview_exam_row">%1$s · Total: %2$s · Free: %3$s · %4$s</string>
+    <string name="t14_export_success">Vector PDF report generated successfully (%1$s).</string>
+    <string name="t14_export_failure">Could not generate PDF: %1$s.</string>
+
+    <string name="t15_appearance_title">Appearance &amp; language</string>
+    <string name="t15_theme_label">Theme</string>
+    <string name="t15_language_label">Language</string>
+    <string name="t15_guideline_title">Reference clinical guideline</string>
+    <string name="t15_guideline_desc">Explicitly select which of the 8 official guidelines informs preventive tracking.</string>
+    <string name="t15_privacy_title">Privacy &amp; security</string>
+    <string name="t15_biometric_label">Biometric / PIN lock</string>
+    <string name="t15_biometric_desc">Vault protected by Android Keystore + SQLCipher AES-256.</string>
+    <string name="t15_lock_timeout_label">Background lock timeout</string>
+    <string name="t15_sync_title">Google Drive Sync (Opt-in E2EE)</string>
+    <string name="t15_sync_label">Automatic encrypted sync</string>
+    <string name="t15_sync_connected_account">Connected account: %1$s</string>
+    <string name="t15_sync_connect_hint">Connect a Google account with exclusive appDataFolder permission to back up your encrypted vault. The app works 100%% offline without connecting.</string>
+    <string name="sync_aead_bad_tag_explanation">The remote vault in Google Drive was encrypted with a different key (for example, after reinstalling the app or changing devices). Your local exams remain intact. You can reset the remote vault and re-upload your current local data encrypted with this device\'s key.</string>
+    <string name="sync_reset_remote_action">Reset remote vault and re-upload</string>
+    <string name="sync_reset_remote_confirm_title">Reset remote vault?</string>
+    <string name="sync_reset_remote_confirm_body">This will delete the unreadable encrypted files in your Google Drive appDataFolder and upload a fresh encrypted backup from your current local data. Your local data will not be modified.</string>
+    <string name="sync_reset_remote_success">Remote vault reset and synced with your current local data.</string>
+    <string name="sync_unlock_with_passphrase_action">Unlock vault with passphrase</string>
+
+    <!-- Zero-Knowledge Dual-Wrap Vault Passphrase & Recovery Key -->
+    <string name="vault_create_title">Protect vault with passphrase</string>
+    <string name="vault_create_legacy_title">Upgrade remote vault</string>
+    <string name="vault_create_desc">This passphrase protects your Zero-Knowledge vault in Google Drive and lets you recover all exams and schedule if you reinstall the app or switch devices.</string>
+    <string name="vault_create_legacy_warning">An older backup without a recovery header exists in Google Drive. Creating a new passphrase will replace the old remote files and upload your current local data with recoverable encryption.</string>
+    <string name="vault_passphrase_label">Vault passphrase (min. 8 characters)</string>
+    <string name="vault_confirm_passphrase_label">Confirm vault passphrase</string>
+    <string name="vault_toggle_visibility_show">Show passphrase</string>
+    <string name="vault_toggle_visibility_hide">Hide passphrase</string>
+    <string name="vault_create_busy">Deriving cryptographic key (PBKDF2)…</string>
+    <string name="vault_create_confirm_action">Create protected vault</string>
+    <string name="vault_create_error_too_short">Passphrase must be at least 8 characters long.</string>
+    <string name="vault_create_error_mismatch">Passphrases do not match.</string>
+    <string name="vault_unlock_title">Unlock existing vault</string>
+    <string name="vault_unlock_desc">We found an encrypted vault in your Google Drive account. Enter your vault passphrase or recovery key to securely restore your data.</string>
+    <string name="vault_unlock_mode_passphrase">Vault Passphrase</string>
+    <string name="vault_unlock_mode_recovery">Recovery Key</string>
+    <string name="vault_unlock_recovery_label">Recovery key (64 hex digits)</string>
+    <string name="vault_unlock_busy">Verifying cryptographic key…</string>
+    <string name="vault_unlock_confirm_action">Unlock and restore</string>
+    <string name="vault_unlock_error_empty">Enter your vault passphrase or recovery key.</string>
+    <string name="vault_unlock_error_wrong_secret">Incorrect vault passphrase or recovery key.</string>
+    <string name="vault_recovery_key_title">Save your recovery key</string>
+    <string name="vault_recovery_key_desc">This 256-bit recovery key is shown only once. Store it in a safe offline place to recover your vault if you forget your passphrase.</string>
+    <string name="vault_recovery_key_copy">Copy key</string>
+    <string name="vault_recovery_key_copied">Recovery key copied to clipboard.</string>
+    <string name="vault_recovery_key_confirm">I saved my key</string>
+    <string name="t15_docs_title">Clinical data &amp; documentation</string>
+    <string name="t15_vault_title">Local vault management</string>
+    <string name="t15_vault_meta">Flavor: %1$s · Catalog %2$s</string>
+
+    <!-- Personal Attention Indicator (USER-INDICATOR-001) -->
+    <string name="personal_attention_title">Personal attention indicator</string>
+    <string name="personal_attention_badge">Personal indicator</string>
+    <string name="personal_attention_chart_variation">%1$s ng/mL (personal threshold: %2$s ng/mL)</string>
+    <string name="personal_attention_chart_criterion_label">Personal indicator — user-configured criterion</string>
+    <string name="personal_attention_banner_body">Personal indicator — user-configured criterion (USER-INDICATOR-001). An absolute increase of %1$s ng/mL was recorded compared to the previous comparable exam, reaching your configured personal threshold (%2$s ng/mL). This is a personal reference criterion independent of official guidelines; discuss this variation with your urologist.</string>
+    <string name="t15_personal_indicator_title">Personal attention indicator (USER-INDICATOR-001)</string>
+    <string name="t15_personal_indicator_desc">Optional personal reference criterion configured solely by you, independent of official clinical guidelines. Disabled by default with no preset threshold.</string>
+    <string name="t15_personal_indicator_toggle">Enable personal delta indicator</string>
+    <string name="t15_personal_indicator_threshold_label">Absolute increase threshold (ng/mL) — e.g. %1$s</string>
+    <string name="t15_personal_indicator_save">Save indicator</string>
+    <string name="t15_personal_indicator_disable">Disable indicator</string>
+    <string name="t15_personal_indicator_saved">Personal indicator updated.</string>
+    <string name="t15_personal_indicator_err_empty">Enter a positive threshold value (ng/mL) to enable the personal indicator.</string>
+    <string name="t15_personal_indicator_err_invalid">Invalid number format. Use digits with a single decimal separator.</string>
+    <string name="t15_personal_indicator_err_non_positive">Threshold must be strictly greater than zero (&gt; 0).</string>
+    <string name="t15_personal_indicator_err_non_finite">Non-finite values are not allowed.</string>
+    <string name="t15_personal_indicator_err_precision">Use at most 4 decimal places.</string>
+
+    <!-- T07 Vertical Timeline -->
+    <string name="t07_timeline_delta_label">Change vs. previous: %1$s ng/mL</string>
+    <string name="t07_latest_exam_badge">Latest</string>
+
+    <!-- T08 & T12 Domain Validation -->
+    <string name="t08_collection_date_label_pattern">Collection date * (%1$s)</string>
+    <string name="t08_err_volume">Prostate volume must be strictly greater than zero (&gt; 0). Leave blank if not reported.</string>
+    <string name="t08_err_dimensions_incomplete">Enter all three dimensions (L, W, and H) or leave all blank.</string>
+    <string name="t08_err_dimensions_invalid">All prostate dimensions (L, W, H) must be valid numbers greater than zero (&gt; 0).</string>
+    <string name="t08_err_pirads">PI-RADS score must be between 1 and 5, or left blank.</string>
+    <string name="t08_err_text_too_long">Field exceeds maximum allowed length (%1$d characters).</string>
+    <string name="t08_err_precision">Use at most 4 decimal places.</string>
+    <string name="t08_volume_divergence_title">Volume divergence notice</string>
+    <string name="t08_volume_divergence_body">The informed volume differs by more than 20%% from the ellipsoid estimate (%1$s cm³). Both values are preserved without automatic replacement.</string>
+    <string name="t12_birth_date_label_pattern">Date of birth (%1$s)</string>
+    <string name="t12_five_ari_start_date_pattern">Medication start date (%1$s)</string>
+    <string name="t12_err_five_ari_date">Enter a valid 5-ARI start date (not in the future).</string>
+
+    <!-- T17 About & Transparency -->
+    <string name="app_action_about_transparency">About &amp; transparency</string>
+    <string name="t17_title">About &amp; transparency</string>
+    <string name="t17_app_info_title">Application details</string>
+    <string name="t17_app_name_row">Application: Prostate Tracker</string>
+    <string name="t17_version_row">Version: %1$s (build %2$d)</string>
+    <string name="t17_flavor_row">Distribution flavor: %1$s</string>
+    <string name="t17_catalog_row">Clinical rule catalog: %1$s</string>
+    <string name="t17_guideline_row">Selected guideline: %1$s</string>
+    <string name="t17_references_date_row">Clinical references review date: %1$s</string>
+    <string name="t17_purpose_title">Purpose &amp; clinical limitations</string>
+    <string name="t17_purpose_body">Prostate Tracker is a personal informational vault designed to organize PSA laboratory results over time and prepare structured summaries for medical appointments. It is not a medical device, does not perform clinical diagnosis, does not replace urological evaluation, and does not claim regulatory certifications or registrations.</string>
+    <string name="t17_architecture_title">Offline operation, encryption &amp; E2EE sync</string>
+    <string name="t17_architecture_body">• Offline-first: all features operate locally on your device without requiring an account or internet connection.\n• Local encryption: data is stored in an AES-256 encrypted SQLCipher database with keys protected by Android Keystore and preferences encrypted via Google Tink AEAD.\n• Optional E2EE sync: if you choose to connect Google Drive, encrypted backups are stored exclusively in your private appDataFolder using end-to-end encryption.</string>
+    <string name="t17_legal_title">Privacy policy &amp; terms of use</string>
+    <string name="t17_legal_body">• Zero telemetry or third-party trackers: no health data, identifiers, or analytics leave your device.\n• Conscious export: PDF reports are generated locally and only leave the encrypted vault when you explicitly share them.\n• Terms of use: you retain full ownership and responsibility for verifying laboratory values against original lab reports and discussing all findings with your physician.</string>
+    <string name="clinical_eval_error_title">Clinical evaluation currently unavailable</string>
+    <string name="clinical_eval_error_body">We could not complete updating the clinical interpretation with the current records. Your saved history remains intact; please review your entries or try again.</string>
+    <!-- Agenda & Local Notifications (Block B.2) -->
+    <string name="agenda_notif_channel_clinical_name">Accepted clinical follow-ups</string>
+    <string name="agenda_notif_channel_clinical_desc">Neutral reminders for guideline follow-ups you explicitly accepted.</string>
+    <string name="agenda_notif_channel_manual_name">Personal reminders</string>
+    <string name="agenda_notif_channel_manual_desc">Neutral reminders for personal dates and physician-defined dates.</string>
+    <string name="agenda_notif_action_open_app">Open app</string>
+
+    <!-- T04 Dashboard Agenda Summary Card -->
+    <string name="t04_agenda_card_title">Follow-up Agenda</string>
+    <string name="t04_agenda_card_next_event">Next scheduled: %1$s — %2$s</string>
+    <string name="t04_agenda_card_pending_review">%1$d suggestion(s) awaiting your review</string>
+    <string name="t04_agenda_card_overdue">%1$d overdue item(s) to review</string>
+    <string name="t04_agenda_card_empty">No scheduled follow-ups yet. Add a personal reminder or physician-defined date.</string>
+    <string name="t04_agenda_card_cta">Open Agenda</string>
+
+    <!-- T18 Agenda Overview -->
+    <string name="t18_agenda_title">Agenda</string>
+    <string name="t18_agenda_settings_cd">Open Agenda and notification settings</string>
+    <string name="t18_filter_all">All</string>
+    <string name="t18_filter_guideline">Guideline</string>
+    <string name="t18_filter_physician">Physician</string>
+    <string name="t18_filter_personal">Personal</string>
+    <string name="t18_section_pending_review">Awaiting your review</string>
+    <string name="t18_section_upcoming">Upcoming follow-ups</string>
+    <string name="t18_section_overdue">Pending / Overdue</string>
+    <string name="t18_empty_title">Your follow-up agenda is optional</string>
+    <string name="t18_empty_body">Use the Agenda to record personal reminders, dates agreed with your physician, or review guideline follow-up suggestions when available.</string>
+    <string name="t18_cta_create_manual">Create personal reminder</string>
+    <string name="t18_cta_create_physician">Record physician date</string>
+    <string name="t18_cta_view_history">View event history</string>
+    <string name="t18_informational_banner_title">Informational guidance only</string>
+    <string name="t18_informational_banner_body">The current clinical guidance does not generate an automatic scheduling window. Discuss follow-up timing with your physician and record the agreed date here.</string>
+    <string name="t18_informational_banner_cta">Record date agreed with physician</string>
+    <string name="t18_error_banner_body">New clinical suggestions are paused until a valid clinical evaluation completes. Your manual reminders and physician dates remain available.</string>
+    <string name="t18_oncology_banner_body">Preventive clinical suggestions are blocked in documentary mode. You can still manage personal reminders and dates defined by your urologist or oncologist.</string>
+    <string name="t18_badge_origin_guideline">Guideline</string>
+    <string name="t18_badge_origin_physician">Physician</string>
+    <string name="t18_badge_origin_personal">Personal</string>
+    <string name="t18_badge_guideline_review">Created under previous guideline — review</string>
+    <string name="t18_action_keep_event">Keep</string>
+    <string name="t18_action_review_suggestion">Review suggestion</string>
+    <string name="t18_action_complete">Complete</string>
+    <string name="t18_action_snooze">Snooze</string>
+    <string name="t18_action_reschedule">Reschedule</string>
+    <string name="t18_action_cancel_event">Cancel</string>
+    <string name="t18_snoozed_until">Snoozed until %1$s</string>
+    <string name="t18_reminder_active_cd">Local reminder enabled</string>
+    <string name="t18_window_range">Guideline window: %1$s to %2$s</string>
+    <string name="t18_window_from">Guideline window: from %1$s</string>
+    <string name="t18_window_until">Guideline window: until %1$s</string>
+
+    <!-- Agenda Categories & Statuses -->
+    <string name="agenda_category_psa_confirmatory">Confirmatory PSA repeat</string>
+    <string name="agenda_category_psa_routine">Routine PSA follow-up</string>
+    <string name="agenda_category_urology">Urology consultation</string>
+    <string name="agenda_category_lab_check">Lab result check</string>
+    <string name="agenda_category_other">Personal reminder</string>
+    <string name="agenda_status_pending_review">Pending review</string>
+    <string name="agenda_status_scheduled">Scheduled</string>
+    <string name="agenda_status_snoozed">Snoozed</string>
+    <string name="agenda_status_completed">Completed</string>
+    <string name="agenda_status_declined">Declined</string>
+    <string name="agenda_status_cancelled">Cancelled</string>
+    <string name="agenda_status_superseded">Superseded</string>
+    <string name="agenda_status_blocked">Blocked</string>
+
+    <!-- T19 Suggestion / Event Detail -->
+    <string name="t19_detail_title">Follow-up details</string>
+    <string name="t19_explainability_title">Guideline traceability</string>
+    <string name="t19_rule_id_label">Source rule: %1$s</string>
+    <string name="t19_guideline_label">Guideline: %1$s (%2$s)</string>
+    <string name="t19_eval_date_label">Evaluation date: %1$s</string>
+    <string name="t19_conditions_title">Applied conditions</string>
+    <string name="t19_references_title">References</string>
+    <string name="t19_choose_date_title">Choose your date</string>
+    <string name="t19_choose_date_clarity">Date chosen by you — original guideline reference window preserved in history.</string>
+    <string name="t19_date_inside_window">Selected date is inside the suggested guideline window.</string>
+    <string name="t19_date_outside_window">Selected date is outside the suggested guideline window (still allowed).</string>
+    <string name="t19_enable_reminder_toggle">Enable local reminder for this date</string>
+    <string name="t19_action_accept_schedule">Accept and schedule</string>
+    <string name="t19_action_decline">Decline suggestion</string>
+    <string name="t19_decline_confirm_title">Decline this suggestion?</string>
+    <string name="t19_decline_confirm_body">This suggestion will not be shown again automatically unless a new clinical evaluation changes your scenario.</string>
+    <string name="t19_expired_window_notice">This guideline window is entirely in the past. Discuss current timing with your physician or record a new physician-defined date.</string>
+    <string name="t19_audit_title">Audit timeline</string>
+
+    <!-- T20 Create Manual Reminder / Physician Date -->
+    <string name="t20_title_manual">New personal reminder</string>
+    <string name="t20_title_physician">Record physician date</string>
+    <string name="t20_origin_manual_label">Personal reminder — created by user.</string>
+    <string name="t20_origin_physician_label">Recorded origin: medical guidance reported by user (not automatically validated by the app).</string>
+    <string name="t20_field_category">Category</string>
+    <string name="t20_field_title">Title</string>
+    <string name="t20_field_title_required">Enter a title (up to 100 characters)</string>
+    <string name="t20_field_date">Scheduled date</string>
+    <string name="t20_field_notes">Notes (optional, up to 240 characters)</string>
+    <string name="t20_field_notify">Enable local notification</string>
+    <string name="t20_action_save">Save to Agenda</string>
+
+    <!-- Snooze / Complete / Cancel / Reschedule Dialogs -->
+    <string name="agenda_snooze_title">Snooze reminder</string>
+    <string name="agenda_snooze_1d">+1 day</string>
+    <string name="agenda_snooze_3d">+3 days</string>
+    <string name="agenda_snooze_7d">+1 week</string>
+    <string name="agenda_complete_title">Complete follow-up</string>
+    <string name="agenda_complete_manual">Mark as completed</string>
+    <string name="agenda_complete_outside">Performed outside the app</string>
+    <string name="agenda_complete_with_exam">Link to a recorded PSA exam</string>
+    <string name="agenda_cancel_confirm_title">Cancel this follow-up?</string>
+    <string name="agenda_cancel_confirm_body">The event will be moved to History as Cancelled and its local reminders will be removed.</string>
+
+    <!-- D-B3 Option B Post-Exam Confirmation Dialog -->
+    <string name="agenda_exam_link_title">Link exam to scheduled follow-up?</string>
+    <string name="agenda_exam_link_body">Does this PSA exam correspond to your previously scheduled follow-up (%1$s — %2$s)?</string>
+    <string name="agenda_exam_link_confirm">Yes, complete and link</string>
+    <string name="agenda_exam_link_dismiss">No, keep scheduled</string>
+
+    <!-- T21 Agenda History -->
+    <string name="t21_history_title">Agenda history</string>
+    <string name="t21_history_empty">No past events recorded yet.</string>
+    <string name="t21_history_filter_all">All</string>
+    <string name="t21_history_show_audit">View audit trail</string>
+    <string name="t21_history_hide_audit">Hide audit trail</string>
+
+    <!-- T15 Agenda & Notifications Settings + Sync Conflicts -->
+    <string name="t15_agenda_title">Agenda and notifications</string>
+    <string name="t15_agenda_clinical_suggestions_label">Passive clinical suggestions</string>
+    <string name="t15_agenda_clinical_suggestions_desc">Show guideline follow-up suggestions for opt-in review without scheduling automatically.</string>
+    <string name="t15_agenda_notifications_label">Local notifications</string>
+    <string name="t15_agenda_notifications_desc">Reminders are delivered around your preferred time window (exact second delivery is not guaranteed in Doze mode).</string>
+    <string name="t15_agenda_permission_denied">Notification permission is denied in Android settings. Your Agenda remains fully functional inside the app.</string>
+    <string name="t15_agenda_open_system_settings">Open system notification settings</string>
+    <string name="t15_agenda_lead_days_label">Advance notice</string>
+    <string name="t15_agenda_lead_0">Same day</string>
+    <string name="t15_agenda_lead_1">1d</string>
+    <string name="t15_agenda_lead_3">3d</string>
+    <string name="t15_agenda_lead_7">7d</string>
+    <string name="t15_agenda_lead_14">14d</string>
+    <string name="t15_agenda_time_label">Preferred time</string>
+    <string name="t15_agenda_strict_privacy_label">Maximum lockscreen privacy</string>
+    <string name="t15_agenda_strict_privacy_desc">Hide even the reminder category on the lockscreen (VISIBILITY_SECRET).</string>
+    <string name="t15_sync_agenda_conflicts_title">Agenda sync conflicts (%1$d)</string>
+    <string name="t15_sync_agenda_conflicts_desc">Choose which version to keep for each conflicting Agenda event.</string>
+    <string name="t15_sync_conflict_local">This device version</string>
+    <string name="t15_sync_conflict_remote">Cloud version</string>
+    <string name="t15_sync_conflict_keep_local">Keep this device</string>
+    <string name="t15_sync_conflict_keep_remote">Keep cloud</string>
+    <string name="agenda_link_exam_invalid_error">This PSA exam cannot be linked to the selected follow-up event.</string>
+</resources>

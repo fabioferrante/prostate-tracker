@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Identity & Navigation -->
+    <string name="app_name">Prostate Tracker</string>
+    <string name="dock_dashboard">Summary</string>
+    <string name="dock_history">History</string>
+    <string name="dock_agenda">Agenda</string>
+    <string name="dock_settings">Settings</string>
+
+    <!-- Data Origin & Sync States -->
+    <string name="badge_observed">Observed</string>
+    <string name="badge_calculated">Calculated</string>
+    <string name="sync_synced">Synced</string>
+    <string name="sync_syncing">Syncing…</string>
+    <string name="sync_offline">Offline</string>
+    <string name="sync_error">Sync error</string>
+    <string name="sync_retry">Try again</string>
+    <string name="sync_error_description">Could not sync right now. All your local records remain safely stored on this device.</string>
+
+    <!-- Main Screen Titles (T01 - T16) -->
+    <string name="screen_t01_onboarding_title">Welcome to Prostate Tracker</string>
+    <string name="screen_t01_onboarding_gate_question">Have you ever received a medical diagnosis of prostate cancer?</string>
+    <string name="screen_t02_oncology_blocked_title">Preventive interpretation blocked — documentary mode</string>
+    <string name="screen_t02_oncology_blocked_cta_continue">Continue in neutral documentary mode</string>
+    <string name="screen_t02_oncology_blocked_cta_export">Export consultation report</string>
+    <string name="screen_t02_oncology_blocked_cta_review_profile">Review profile response</string>
+    <string name="screen_t03_biometric_title">Protected access</string>
+    <string name="screen_t03_biometric_cta">Authenticate with biometrics</string>
+    <string name="screen_t03_biometric_pin_cta">Use device PIN</string>
+    <string name="screen_t03_biometric_footer">No clinical data is displayed while the app is locked.</string>
+    <string name="screen_t04_dashboard_title">Clinical summary</string>
+    <string name="screen_t04_register_exam">Record exam</string>
+    <string name="screen_t05_empty_title">No exams recorded yet</string>
+    <string name="screen_t05_empty_description">Record your PSA exams over time to build a clear longitudinal history for medical consultations.</string>
+    <string name="screen_t05_empty_primary_cta">Record first exam</string>
+    <string name="screen_t05_empty_secondary_cta">Restore from Google account</string>
+    <string name="screen_t07_history_title">Longitudinal history</string>
+    <string name="screen_t07_compare_exams">Compare exams</string>
+    <string name="screen_t08_new_exam_title">New exam</string>
+    <string name="screen_t08_edit_exam_title">Edit exam</string>
+    <string name="screen_t08_save_exam">Save exam</string>
+    <string name="screen_t09_exam_detail_title">Exam details</string>
+    <string name="screen_t10_compare_title">Compare exams</string>
+    <string name="screen_t11_interpretation_title">Interpretation &amp; explainability</string>
+    <string name="screen_t12_profile_title">Clinical profile</string>
+    <string name="screen_t13_factors_title">Risk &amp; interference factors</string>
+    <string name="screen_t14_export_title">Export consultation report</string>
+    <string name="screen_t14_export_cta">Generate and share PDF</string>
+    <string name="screen_t15_settings_title">Settings</string>
+    <string name="screen_t16_references_title">Medical references &amp; limitations</string>
+
+    <!-- RuleMessageKey (100% exhaustive, calm, non-alarmist, clinically precise) -->
+    <string name="clinical_gate_oncology_blocked">Preventive interpretation is disabled because a prior prostate cancer diagnosis or oncologic treatment was reported. Post-diagnosis PSA monitoring follows specialized oncologic criteria (such as nadir and biochemical recurrence) that differ from screening. You may continue using neutral documentary mode to store exams and export reports for your urologist or oncologist.</string>
+    <string name="clinical_pre_transient_interference_detected">A pre-analytical interference factor was recorded near this collection. Temporary factors (such as urinary infection, prostatitis, recent ejaculation, vigorous cycling, or urologic procedures) can transiently elevate PSA. Consider discussing a repeat test under standard preparation with your physician.</string>
+    <string name="clinical_pre_five_ari_stabilizing">5-alpha-reductase inhibitor (finasteride or dutasteride) use is still within the initial stabilization period (typically 6 to 12 months). PSA values gradually decline during this phase, so longitudinal comparison should wait for a stable baseline.</string>
+    <string name="clinical_pre_five_ari_nadir_monitoring">During continuous 5-alpha-reductase inhibitor therapy, PSA is typically lowered by roughly half. Clinical guidelines recommend establishing the lowest stable value (nadir) and monitoring subsequent changes relative to that nadir rather than applying unadjusted screening thresholds.</string>
+    <string name="clinical_pre_five_ari_isolated_rise_above_nadir">A first isolated PSA increase above the established nadir during 5-alpha-reductase inhibitor therapy was observed. Verify continuous medication adherence, rule out transient interference factors, and discuss with your physician whether confirmatory repeat testing is appropriate.</string>
+    <string name="clinical_pre_five_ari_confirmed_rise_above_nadir">A confirmed PSA increase above the established nadir during 5-alpha-reductase inhibitor therapy was observed. Guidelines recommend discussing this trend with a urologist to evaluate whether further investigation is appropriate.</string>
+    <string name="clinical_pre_lab_or_assay_changed">A change in laboratory, analytical assay, or calibration standard was detected between exams. Because different assays (such as WHO 96/670 vs. Hybritech) can yield slightly different numerical results, direct comparison across laboratories should be interpreted cautiously.</string>
+    <string name="clinical_pre_invalid_physical_input">One or more entered values are physically inconsistent (for example, negative values, future date, or free PSA greater than total PSA). Please review the exam entry before interpreting results.</string>
+
+    <string name="clinical_abs_first_elevation_confirm_repeat">Total PSA is above the reference threshold for the selected guideline profile on a single measurement. Guidelines generally recommend confirming an initial elevation with a repeat PSA test under proper preparation before making clinical decisions.</string>
+    <string name="clinical_abs_persistent_elevation_urology_eval">Total PSA remains above the guideline reference threshold across repeated measurements. Discussing these results with a urologist is recommended to review individual context and potential next steps.</string>
+    <string name="clinical_abs_marked_elevation_priority_eval">Total PSA is markedly elevated relative to the selected guideline reference. Prompt medical evaluation with a urologist is recommended to assess possible benign or clinical causes and plan appropriate follow-up.</string>
+    <string name="clinical_abs_below_threshold_contextual">Total PSA is currently below the main reference threshold of the selected guideline profile. Keep in mind that PSA is not a binary diagnostic test and follow-up intervals depend on age, baseline value, and individual risk factors.</string>
+    <string name="clinical_abs_guideline_divergence_policy">Medical societies differ on exact PSA thresholds and screening policies. The note shown reflects the currently selected guideline profile and highlights relevant differences for shared decision-making with your physician.</string>
+
+    <string name="clinical_evo_abrupt_rise_check_confounders">An abrupt PSA increase was noted over a short interval. Rapid shifts are frequently linked to non-malignant factors such as inflammation, urinary infection, recent procedures, or assay variation; reviewing confounders and confirming with a repeat exam is advised.</string>
+    <string name="clinical_evo_psav_contextual_trend">PSA velocity was calculated as a contextual longitudinal trend indicator from eligible measurements. It should always be interpreted alongside absolute PSA values and clinical context.</string>
+    <string name="clinical_evo_psav_alone_not_biopsy_trigger">Major urologic guidelines emphasize that PSA velocity alone is not a standalone trigger for prostate biopsy when absolute PSA and clinical evaluation do not support it.</string>
+    <string name="clinical_evo_psa_drop_does_not_exclude_cancer">A decrease in PSA between exams can reflect resolution of inflammation, medication effect, or biological variation, and by itself does not rule out prostate conditions without medical correlation.</string>
+
+    <string name="clinical_free_ratio_in_grey_zone">The calculated free-to-total PSA ratio (%fPSA) is presented as a supplementary contextual indicator in the intermediate PSA range. Lower percentages may warrant closer discussion with a urologist, while higher percentages are more commonly seen in benign enlargement.</string>
+    <string name="clinical_free_ratio_outside_grey_zone">Free-to-total PSA ratio (%fPSA) has limited clinical utility outside the intermediate total PSA range (typically 2 to 10 ng/mL) and is shown for informational completeness only.</string>
+
+    <string name="clinical_dens_psad_stratification">PSA density (PSAD) relates total PSA to estimated prostate volume from imaging. It helps contextualize PSA elevations when benign prostate enlargement is present.</string>
+    <string name="clinical_dens_pirads_psad_matrix_context">Combining multiparametric MRI (PI-RADS) findings with PSA density provides additional context for shared decision-making with a urologist.</string>
+    <string name="clinical_dens_mpmri_guideline_divergence">Guidelines vary on when to order multiparametric prostate MRI before biopsy. Discuss local protocols and individual risk factors with your urologist.</string>
+
+    <string name="clinical_risk_high_risk_ancestry_or_family">Individual risk factors (such as family history of prostate cancer or Black/African ancestry) are noted in your profile. Several guidelines recommend discussing earlier baseline screening and tailored follow-up intervals with a physician.</string>
+    <string name="clinical_risk_very_high_genetic_risk">Hereditary genetic risk factors (such as BRCA1/2, HOXB13, Lynch syndrome, or elevated polygenic risk) are recorded. Guidelines recommend individualized specialist follow-up starting earlier than average-risk screening schedules.</string>
+    <string name="clinical_risk_symptomatic_or_suspicious_dre_eval">Urinary symptoms, visible hematuria, or a suspicious digital rectal exam require direct medical evaluation regardless of PSA value. Preventive screening rules do not replace clinical assessment of symptoms.</string>
+
+    <string name="clinical_freq_guideline_followup_interval">Suggested follow-up interval is based on the selected guideline profile, current age, and latest PSA value. Confirm the ideal schedule with your physician.</string>
+    <string name="clinical_freq_below_screening_start_age">Current age is below the usual routine screening start age for the selected guideline profile. Discuss with your physician whether baseline PSA testing is indicated based on personal risk factors.</string>
+    <string name="clinical_freq_older_age_life_expectancy_caveat">For older adults, medical guidelines recommend individualizing routine PSA screening according to overall health status, comorbidities, and estimated life expectancy.</string>
+    <string name="clinical_freq_dre_guideline_divergence">Guidelines differ on whether digital rectal examination (DRE) should accompany routine PSA testing. Discuss this with your physician during consultation.</string>
+
+    <string name="clinical_data_insufficient_longitudinal_series">There are not yet enough eligible exams or sufficient time span to compute all longitudinal trend indicators (such as PSA velocity).</string>
+    <string name="clinical_data_missing_contextual_fields">Some complementary clinical or laboratory details (such as laboratory name, calibration standard, 5-ARI status, or prostate volume) are missing. Adding them improves contextual accuracy.</string>
+
+    <string name="clinical_followup_non_diagnostic_medical_discussion">Informational tool only: this summary does not constitute a medical diagnosis or prescription. Always review your laboratory reports and longitudinal history with a qualified physician.</string>
+
+    <!-- GuidelineProfile (8 official profiles) -->
+    <string name="guideline_br_conjuntas_2026">Brazilian Joint Guidelines (SBU/SBOC/CBR 2026)</string>
+    <string name="guideline_eau_2026">EAU Guidelines (2026)</string>
+    <string name="guideline_aua_suo_2026">AUA / SUO Guidelines (2026)</string>
+    <string name="guideline_nccn_2026">NCCN Early Detection (2026)</string>
+    <string name="guideline_acs_2026">American Cancer Society (2026)</string>
+    <string name="guideline_ms_inca_br">Brazilian Ministry of Health / INCA</string>
+    <string name="guideline_uspstf_2018">USPSTF Recommendation (2018)</string>
+    <string name="guideline_uk_nsc_nice_2026">UK NSC / NICE (2026)</string>
+
+    <!-- FindingSeverity (neutral, anti-traffic-light) -->
+    <string name="severity_info">Informational</string>
+    <string name="severity_attention">Methodological or clinical attention</string>
+    <string name="severity_priority_evaluation">Recommended medical evaluation</string>
+    <string name="severity_blocked">Preventive mode blocked</string>
+    <string name="severity_insufficient_data">Insufficient data</string>
+    <string name="severity_invalid_input">Input review required</string>
+
+    <!-- PsaUnit -->
+    <string name="unit_ng_ml">ng/mL</string>
+    <string name="unit_ug_l">µg/L</string>
+    <string name="unit_ng_dl">ng/dL</string>
+    <string name="unit_pg_ml">pg/mL</string>
+
+    <!-- CalibrationStandard -->
+    <string name="calibration_who_96_670">WHO 96/670</string>
+    <string name="calibration_hybritech">Hybritech</string>
+    <string name="calibration_unknown">Unknown</string>
+
+    <!-- InterferenceType -->
+    <string name="interference_prostatitis">Acute or recent prostatitis (&lt; 6 weeks)</string>
+    <string name="interference_uti">Active or recent urinary tract infection (&lt; 6 weeks)</string>
+    <string name="interference_retention_catheter">Urinary retention or catheterization (&lt; 6 weeks)</string>
+    <string name="interference_urologic_procedure">Prostate biopsy, cystoscopy, or surgery (&lt; 6 weeks)</string>
+    <string name="interference_ejaculation">Ejaculation within 48 hours before collection</string>
+    <string name="interference_cycling">Vigorous cycling within 48 hours before collection</string>
+    <string name="interference_post_dre">Prostatic massage or collection right after DRE</string>
+
+    <!-- MedicationType & FiveAriDosage -->
+    <string name="medication_finasteride">Finasteride</string>
+    <string name="medication_dutasteride">Dutasteride</string>
+    <string name="medication_other">Other medication</string>
+    <string name="dosage_finasteride_1mg">Finasteride 1 mg</string>
+    <string name="dosage_finasteride_5mg">Finasteride 5 mg</string>
+    <string name="dosage_dutasteride_0_5mg">Dutasteride 0.5 mg</string>
+    <string name="dosage_other_5ari">Other 5-ARI</string>
+
+    <!-- ImagingModality -->
+    <string name="imaging_mri">Multiparametric MRI</string>
+    <string name="imaging_trus">Transrectal ultrasound (TRUS)</string>
+    <string name="imaging_abdominal_us">Abdominal ultrasound</string>
+    <string name="imaging_other">Other imaging</string>
+
+    <!-- MissingField -->
+    <string name="missing_laboratory_id">Laboratory identification</string>
+    <string name="missing_calibration_standard">Assay calibration standard</string>
+    <string name="missing_five_ari_status">5-ARI medication status (finasteride/dutasteride)</string>
+    <string name="missing_prostate_volume_for_psad">Prostate volume (for PSA density)</string>
+    <string name="missing_family_history_or_ancestry">Family history or ancestry details</string>
+
+    <!-- OncologyTrigger -->
+    <string name="oncology_trigger_prior_diagnosis">Prior prostate cancer diagnosis</string>
+    <string name="oncology_trigger_active_surveillance">Active surveillance</string>
+    <string name="oncology_trigger_radical_prostatectomy">Prior radical prostatectomy</string>
+    <string name="oncology_trigger_radiotherapy">Prior prostate radiotherapy</string>
+    <string name="oncology_trigger_adt">Androgen deprivation therapy (ADT)</string>
+</resources>
