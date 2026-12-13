@@ -336,7 +336,11 @@
     <string name="t17_title">About &amp; transparency</string>
     <string name="t17_app_info_title">Application details</string>
     <string name="t17_app_name_row">Application: Prostate Tracker</string>
-    <string name="t17_author_row">Developer: Prostate Tracker Author</string>
+    <string name="t17_author_row">Developer: Fabio Ferrante</string>
+    <string name="t17_link_x_label">Fabio Ferrante</string>
+    <string name="t17_link_x_cd">Open Fabio Ferrante profile on X</string>
+    <string name="t17_link_github_label">Prostate Tracker</string>
+    <string name="t17_link_github_cd">Open Prostate Tracker repository on GitHub</string>
     <string name="t17_version_row">Version: %1$s (build %2$d)</string>
     <string name="t17_flavor_row">Distribution flavor: %1$s</string>
     <string name="t17_catalog_row">Clinical rule catalog: %1$s</string>
@@ -356,7 +360,7 @@
     <string name="t17_analytics_status_enabled">Usage statistics (Firebase Analytics): Enabled (opt-in)</string>
     <string name="t17_analytics_status_disabled">Usage statistics (Firebase Analytics): Disabled (default)</string>
     <string name="t17_licensing_title">Licensing &amp; commercial contact</string>
-    <string name="t17_licensing_body">• Project code: licensed under the PolyForm Noncommercial License 1.0.0 (source-available, strictly noncommercial).\n• Commercial license: commercial use or distribution requires a separate commercial license handled manually outside the app (no in-app payments or paywalls).</string>
+    <string name="t17_licensing_body">• Project code: licensed under the PolyForm Noncommercial License 1.0.0 (source-available, strictly noncommercial).\n• Commercial license: commercial use or distribution requires a separate commercial license (terms currently in draft, handled manually outside the app with no in-app payments or paywalls).</string>
     <string name="t17_licensing_polyform_link">Read PolyForm Noncommercial 1.0.0</string>
     <string name="t17_commercial_contact_row">Commercial contact: %1$s</string>
     <string name="t17_copy_commercial_email">Copy commercial e-mail</string>

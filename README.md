@@ -66,9 +66,10 @@ Para habilitar Google Drive OAuth em ambiente próprio ou Firebase Analytics com
 
 ## Licenciamento e Uso Comercial
 
-- **Código próprio:** licenciado sob a **PolyForm Noncommercial License 1.0.0** (ver [LICENSE](LICENSE)). Esta é uma licença *source-available* de uso estritamente não comercial (não é uma licença Open Source OSI).
+- **Código próprio:** licenciado sob a **PolyForm Noncommercial License 1.0.0** (`SPDX: PolyForm-Noncommercial-1.0.0` — texto integral em [LICENSE](LICENSE), fonte oficial: <https://polyformproject.org/licenses/noncommercial/1.0.0>). Esta é uma licença *source-available* de uso estritamente não comercial (não é uma licença Open Source OSI).
 - **Dependências de terceiros e avisos:** ver [NOTICE](NOTICE).
-- **Uso ou distribuição comercial:** **depende de licença comercial específica**, separada da licença não comercial (ver rascunho em [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) e procedimento manual em [docs/continuity/pagamento-licenca-comercial-usdc.md](docs/continuity/pagamento-licenca-comercial-usdc.md)).
+- **Uso ou distribuição comercial:** **depende de licença comercial específica**, separada da licença não comercial (rascunho de termos em definição em [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md), procedimento manual de pagamento em [docs/continuity/pagamento-licenca-comercial-usdc.md](docs/continuity/pagamento-licenca-comercial-usdc.md) e planejamento arquitetural futuro do sistema de licenças em [docs/commercial/license-system-plan.md](docs/commercial/license-system-plan.md)).
+- **Desenvolvedor:** Fabio Ferrante ([X](https://x.com/fabioferrante) · [GitHub](https://github.com/fabioferrante/prostate-tracker))
 - **Contato comercial:** `jovemalgoritmo@gmail.com`
 
 ---

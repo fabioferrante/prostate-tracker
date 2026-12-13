@@ -66,9 +66,10 @@ For configuring your own Google Cloud OAuth credentials or Firebase Analytics pr
 
 ## Licensing and Commercial Use
 
-- **Original project code:** licensed under the **PolyForm Noncommercial License 1.0.0** (see [LICENSE](LICENSE)). This is a *source-available* noncommercial license (not an OSI-approved Open Source license).
+- **Original project code:** licensed under the **PolyForm Noncommercial License 1.0.0** (`SPDX: PolyForm-Noncommercial-1.0.0` — full text in [LICENSE](LICENSE), official source: <https://polyformproject.org/licenses/noncommercial/1.0.0>). This is a *source-available* noncommercial license (not an OSI-approved Open Source license).
 - **Third-party dependencies and notices:** see [NOTICE](NOTICE).
-- **Commercial use or distribution:** **requires a separate commercial license** (see draft terms in [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) and manual acquisition guide in [docs/continuity/pagamento-licenca-comercial-usdc.md](docs/continuity/pagamento-licenca-comercial-usdc.md)).
+- **Commercial use or distribution:** **requires a separate commercial license** (draft terms pending final approval in [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md), manual payment procedure in [docs/continuity/pagamento-licenca-comercial-usdc.md](docs/continuity/pagamento-licenca-comercial-usdc.md), and planned license system architecture in [docs/commercial/license-system-plan.md](docs/commercial/license-system-plan.md)).
+- **Developer:** Fabio Ferrante ([X](https://x.com/fabioferrante) · [GitHub](https://github.com/fabioferrante/prostate-tracker))
 - **Commercial contact:** `jovemalgoritmo@gmail.com`
 
 ---

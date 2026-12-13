@@ -17,10 +17,13 @@ captures/
 *.class
 *.jks
 *.keystore
+app/personal/
+app/storeNeutral/
 
 # Secrets & Credentials (NEVER commit)
 .env
 *.env
+keystore.properties
 credentials.json
 token.json
 google-services.json

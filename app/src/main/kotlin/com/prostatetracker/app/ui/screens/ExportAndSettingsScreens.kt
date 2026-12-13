@@ -4,11 +4,14 @@ import android.Manifest
 import android.app.TimePickerDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
+import androidx.compose.foundation.Image
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -75,12 +78,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -1626,10 +1631,26 @@ fun T17AboutTransparencyScreen(
     modifier: Modifier = Modifier,
 ) {
     val colors = PtTheme.colors
+    val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
     val clipboardManager = LocalClipboardManager.current
     val uriHandler = LocalUriHandler.current
     var emailCopied by remember { mutableStateOf(false) }
+    val appLauncherBitmap = remember(context) {
+        runCatching {
+            ContextCompat.getDrawable(context, R.mipmap.ic_launcher)?.toBitmap(144, 144)?.asImageBitmap()
+        }.getOrNull()
+    }
+    val openExternalUrl: (String) -> Unit = { url ->
+        runCatching {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        }.onFailure {
+            runCatching { uriHandler.openUri(url) }
+        }
+    }
     val activeGuideline = uiState.profile?.guidelineProfile
         ?: runCatching { GuidelineProfile.valueOf(uiState.preferences.guidelineProfile) }
             .getOrDefault(GuidelineProfile.BR_CONJUNTAS_2026)
@@ -1652,27 +1673,66 @@ fun T17AboutTransparencyScreen(
         )
 
         PtCard(variant = PtCardVariant.ELEVATED_HIGH) {
-            Text(
-                text = stringResource(R.string.t17_app_info_title),
-                style = PtTheme.typography.titleLarge,
-                color = colors.onSurface,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(PtTheme.spacing.md),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (appLauncherBitmap != null) {
+                    Image(
+                        bitmap = appLauncherBitmap,
+                        contentDescription = stringResource(CoreUiR.string.app_name),
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(RoundedCornerShape(12.dp)),
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(CoreUiR.string.app_name),
+                        style = PtTheme.typography.titleLarge,
+                        color = colors.onSurface,
+                    )
+                    Text(
+                        text = stringResource(R.string.t17_version_row, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                        style = PtTheme.typography.monoSmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+            }
             Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-            Text(
-                text = stringResource(R.string.t17_app_name_row),
-                style = PtTheme.typography.bodyMedium,
-                color = colors.onSurface,
-            )
             Text(
                 text = stringResource(R.string.t17_author_row),
                 style = PtTheme.typography.bodyMedium,
-                color = colors.onSurfaceVariant,
+                color = colors.onSurface,
             )
-            Text(
-                text = stringResource(R.string.t17_version_row, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-                style = PtTheme.typography.monoSmall,
-                color = colors.onSurfaceVariant,
-            )
+            Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(PtTheme.spacing.sm),
+            ) {
+                T17SocialLinkButton(
+                    iconRes = R.drawable.ic_social_x,
+                    label = stringResource(R.string.t17_link_x_label),
+                    contentDescription = stringResource(R.string.t17_link_x_cd),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { openExternalUrl("https://x.com/fabioferrante") },
+                )
+                T17SocialLinkButton(
+                    iconRes = R.drawable.ic_social_github,
+                    label = stringResource(R.string.t17_link_github_label),
+                    contentDescription = stringResource(R.string.t17_link_github_cd),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { openExternalUrl("https://github.com/fabioferrante/prostate-tracker") },
+                )
+            }
+            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
             Text(
                 text = stringResource(R.string.t17_flavor_row, BuildConfig.DISTRIBUTION_FLAVOR_LABEL),
                 style = PtTheme.typography.bodyMedium,
@@ -1770,11 +1830,7 @@ fun T17AboutTransparencyScreen(
                 text = stringResource(R.string.t17_licensing_polyform_link),
                 leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                 subtleSurface = true,
-                onClick = {
-                    runCatching {
-                        uriHandler.openUri("https://polyformproject.org/licenses/noncommercial/1.0.0/")
-                    }
-                },
+                onClick = { openExternalUrl("https://polyformproject.org/licenses/noncommercial/1.0.0") },
             )
             Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
             Text(
@@ -1802,12 +1858,6 @@ fun T17AboutTransparencyScreen(
             }
             Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
             Text(
-                text = stringResource(R.string.t17_repository_pending_note),
-                style = PtTheme.typography.bodySmall,
-                color = colors.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-            Text(
                 text = stringResource(R.string.t17_third_party_title),
                 style = PtTheme.typography.labelLarge,
                 color = colors.onSurface,
@@ -1819,6 +1869,44 @@ fun T17AboutTransparencyScreen(
                 color = colors.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Composable
+private fun T17SocialLinkButton(
+    iconRes: Int,
+    label: String,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = PtTheme.colors
+    Row(
+        modifier = modifier
+            .defaultMinSize(minHeight = PtTheme.spacing.minTouchTarget)
+            .clip(PtTheme.shapes.small)
+            .background(colors.surfaceContainerHigh.copy(alpha = 0.42f))
+            .border(
+                width = PtTheme.spacing.borderWidth,
+                color = colors.outlineVariant.copy(alpha = 0.35f),
+                shape = PtTheme.shapes.small,
+            )
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = PtTheme.spacing.md, vertical = PtTheme.spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(PtTheme.spacing.xs, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = painterResource(id = iconRes),
+            contentDescription = contentDescription,
+            tint = colors.primary,
+            modifier = Modifier.size(18.dp),
+        )
+        Text(
+            text = label,
+            style = PtTheme.typography.labelLarge,
+            color = colors.primary,
+        )
     }
 }
 

@@ -336,7 +336,11 @@
     <string name="t17_title">Sobre e transparência</string>
     <string name="t17_app_info_title">Detalhes do aplicativo</string>
     <string name="t17_app_name_row">Aplicativo: Prostate Tracker</string>
-    <string name="t17_author_row">Desenvolvedor: Prostate Tracker Author</string>
+    <string name="t17_author_row">Desenvolvedor: Fabio Ferrante</string>
+    <string name="t17_link_x_label">Fabio Ferrante</string>
+    <string name="t17_link_x_cd">Abrir perfil de Fabio Ferrante no X</string>
+    <string name="t17_link_github_label">Prostate Tracker</string>
+    <string name="t17_link_github_cd">Abrir repositório Prostate Tracker no GitHub</string>
     <string name="t17_version_row">Versão: %1$s (build %2$d)</string>
     <string name="t17_flavor_row">Variante de distribuição: %1$s</string>
     <string name="t17_catalog_row">Catálogo de regras clínicas: %1$s</string>
@@ -356,7 +360,7 @@
     <string name="t17_analytics_status_enabled">Estatísticas de uso (Firebase Analytics): Ativadas (opt-in)</string>
     <string name="t17_analytics_status_disabled">Estatísticas de uso (Firebase Analytics): Desativadas (padrão)</string>
     <string name="t17_licensing_title">Licenciamento e contato comercial</string>
-    <string name="t17_licensing_body">• Código próprio: licenciado sob a PolyForm Noncommercial License 1.0.0 (uso estritamente não comercial).\n• Licença comercial: uso ou distribuição comercial requer licença comercial separada, tratada manualmente fora do aplicativo (sem pagamentos in-app ou paywall).</string>
+    <string name="t17_licensing_body">• Código próprio: licenciado sob a PolyForm Noncommercial License 1.0.0 (uso estritamente não comercial).\n• Licença comercial: uso ou distribuição comercial requer licença comercial separada (termos atualmente em definição, tratada manualmente fora do aplicativo, sem pagamentos in-app ou paywall).</string>
     <string name="t17_licensing_polyform_link">Ler PolyForm Noncommercial 1.0.0</string>
     <string name="t17_commercial_contact_row">Contato comercial: %1$s</string>
     <string name="t17_copy_commercial_email">Copiar e-mail comercial</string>

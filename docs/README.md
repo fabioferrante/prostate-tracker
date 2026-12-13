@@ -68,7 +68,10 @@
 - [oauth-producao.md](continuity/oauth-producao.md) — Guia de preparação OAuth de produção (Google Identity / `drive.appdata`).
 - [firebase-analytics-opt-in.md](continuity/firebase-analytics-opt-in.md) — Arquitetura e whitelist fechada do Firebase Analytics opt-in (desativado por padrão, sem `AD_ID`, sem Firebase Auth).
 - [pagamento-licenca-comercial-usdc.md](continuity/pagamento-licenca-comercial-usdc.md) — Processo manual de aquisição e validação de licença comercial por 49 USDC na Arbitrum One (`Chain ID 42161`).
+- [license-system-plan.md](commercial/license-system-plan.md) — Planejamento arquitetural futuro do sistema de registro, emissão e validação de licenças comerciais.
 - [relatorio-final-continuidade.md](continuity/relatorio-final-continuidade.md) — Relatório final consolidado e auditoria independente.
+- [auditoria-final-consistencia.md](continuity/auditoria-final-consistencia.md) — Auditoria final de consistência pós-continuidade.
+- [relatorio-publicacao-github.md](continuity/relatorio-publicacao-github.md) — Relatório de publicação pública segura no GitHub (`fabioferrante/prostate-tracker`).
 - Raiz do repositório: `LICENSE` (PolyForm Noncommercial 1.0.0 integral), `NOTICE`, `COMMERCIAL-LICENSE.md` (rascunho), `README.md` e `README.en.md`.
 
 ---
