@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-active-lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Termos de Uso (Rascunho) — Prostate Tracker</title>
+  <meta name="description" content="Versão inicial dos Termos de Uso do aplicativo Prostate Tracker para revisão do desenvolvedor." />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <script src="./assets/i18n.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="Ícone do Prostate Tracker" />
+        <span>Prostate Tracker</span>
+      </a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a class="nav-link" href="./index.html">
+            <span data-lang="pt">Início</span>
+            <span data-lang="en">Home</span>
+          </a>
+          <a class="nav-link" href="./privacy.html">
+            <span data-lang="pt">Privacidade</span>
+            <span data-lang="en">Privacy Policy</span>
+          </a>
+          <a class="nav-link active" href="./terms.html">
+            <span data-lang="pt">Termos</span>
+            <span data-lang="en">Terms of Use</span>
+          </a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="pt" aria-pressed="true">PT-BR</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge badge-caution" data-lang="pt">Rascunho — Pendente de aprovação final</span>
+        <span class="badge badge-caution" data-lang="en">Draft — Pending final approval</span>
+      </div>
+      <h1 data-lang="pt">Termos de Uso — Prostate Tracker</h1>
+      <h1 data-lang="en">Terms of Use — Prostate Tracker</h1>
+      <p class="subtitle" data-lang="pt">
+        Versão inicial preparada para revisão do desenvolvedor antes da publicação definitiva. Estes termos abordam apenas condições gerais coerentes com o funcionamento atual do aplicativo.
+      </p>
+      <p class="subtitle" data-lang="en">
+        Initial draft prepared for developer review prior to final publication. These terms cover only general conditions supported by the current behavior of the application.
+      </p>
+    </section>
+
+    <div class="card card-caution">
+      <h2 data-lang="pt">Aviso de status do documento</h2>
+      <h2 data-lang="en">Document status notice</h2>
+      <p data-lang="pt">
+        <strong>Este texto é uma versão inicial pendente de revisão e aprovação final pelo desenvolvedor (Fabio Ferrante) antes de publicação definitiva.</strong> Ele não altera nem amplia a licença do código-fonte nem substitui o documento de licença comercial cujas cláusulas ainda estão pendentes de definição.
+      </p>
+      <p data-lang="en">
+        <strong>This text is an initial draft pending review and final approval by the developer (Fabio Ferrante) prior to definitive publication.</strong> It does not alter or expand the source code license and does not replace the commercial license document whose clauses remain pending definition.
+      </p>
+    </div>
+
+    <section class="card">
+      <h2 data-lang="pt">1. Finalidade informativa e limitações médicas</h2>
+      <h2 data-lang="en">1. Informational purpose and medical limitations</h2>
+      <ul data-lang="pt">
+        <li>O <strong>Prostate Tracker</strong> destina-se exclusivamente à organização pessoal de resultados laboratoriais de PSA e ao preparo de resumos para consultas médicas.</li>
+        <li>O aplicativo <strong>não</strong> realiza diagnóstico clínico, <strong>não</strong> prescreve condutas médicas, <strong>não</strong> substitui avaliação urológica e <strong>não</strong> se destina ao acompanhamento de pacientes com diagnóstico prévio de câncer de próstata.</li>
+        <li>O usuário é integralmente responsável por conferir todos os valores digitados com seus laudos laboratoriais originais e discutir qualquer resultado ou decisão clínica com seu médico.</li>
+      </ul>
+      <ul data-lang="en">
+        <li><strong>Prostate Tracker</strong> is intended solely for personal organization of PSA laboratory results and preparing structured summaries for medical appointments.</li>
+        <li>The application does <strong>not</strong> perform clinical diagnosis, does <strong>not</strong> prescribe medical actions, does <strong>not</strong> replace urological evaluation, and is <strong>not</strong> intended for monitoring patients with a prior prostate cancer diagnosis.</li>
+        <li>The user remains solely responsible for verifying all entered values against original laboratory reports and discussing all findings and clinical decisions with a physician.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-lang="pt">2. Armazenamento, sincronização opcional e responsabilidade por senhas</h2>
+      <h2 data-lang="en">2. Storage, optional sync, and passphrase responsibility</h2>
+      <ul data-lang="pt">
+        <li>O aplicativo opera prioritariamente offline no dispositivo do usuário. A sincronização opcional com o Google Drive utiliza criptografia ponta a ponta (E2EE) na pasta privada <code>appDataFolder</code> da própria conta Google do usuário.</li>
+        <li>O desenvolvedor não tem acesso à senha do cofre nem à chave de recuperação gerada pelo usuário. A guarda dessas credenciais de recuperação é de responsabilidade exclusiva do usuário.</li>
+        <li>O aplicativo é independente e não possui vínculo, garantia ou endosso do Google.</li>
+      </ul>
+      <ul data-lang="en">
+        <li>The application operates offline-first on the user's device. Optional Google Drive synchronization uses end-to-end encryption (E2EE) inside the private <code>appDataFolder</code> of the user's own Google account.</li>
+        <li>The developer does not have access to the user's vault passphrase or recovery key. Safeguarding those recovery credentials is the sole responsibility of the user.</li>
+        <li>The application is independent and has no affiliation, warranty, or endorsement from Google.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-lang="pt">3. Licenciamento do software</h2>
+      <h2 data-lang="en">3. Software licensing</h2>
+      <p data-lang="pt">
+        O uso do código-fonte próprio do Prostate Tracker é regido pela <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial License 1.0.0</a> (texto integral em <code>LICENSE</code> no repositório). Dependências de terceiros permanecem submetidas às suas respectivas licenças originais (ver <code>NOTICE</code>).
+      </p>
+      <p data-lang="en">
+        Use of the original Prostate Tracker source code is governed by the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial License 1.0.0</a> (full text in <code>LICENSE</code> in the repository). Third-party dependencies remain subject to their respective original licenses (see <code>NOTICE</code>).
+      </p>
+      <p data-lang="pt">
+        <strong>Estes Termos de Uso não concedem autorização comercial.</strong> Qualquer uso comercial depende de licença comercial separada tratada exclusivamente em documento próprio (<code>COMMERCIAL-LICENSE.md</code>), cujas condições específicas ainda estão pendentes de definição final pelo proprietário.
+      </p>
+      <p data-lang="en">
+        <strong>These Terms of Use do not grant commercial rights.</strong> Any commercial use requires a separate commercial license governed exclusively by its own document (<code>COMMERCIAL-LICENSE.md</code>), whose specific conditions remain pending final definition by the owner.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 data-lang="pt">4. Privacidade e dados</h2>
+      <h2 data-lang="en">4. Privacy and data</h2>
+      <p data-lang="pt">
+        O tratamento de dados locais, sincronização opcional no Google Drive e métricas opcionais (opt-in) é descrito na <a href="./privacy.html">Política de Privacidade</a>.
+      </p>
+      <p data-lang="en">
+        Local data handling, optional Google Drive synchronization, and optional (opt-in) metrics are described in the <a href="./privacy.html">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="card card-secondary">
+      <h2 data-lang="pt">5. Contato</h2>
+      <h2 data-lang="en">5. Contact</h2>
+      <p data-lang="pt">
+        Dúvidas sobre estes termos podem ser enviadas a <strong>Fabio Ferrante</strong> em <a href="mailto:jovemalgoritmo@gmail.com">jovemalgoritmo@gmail.com</a>.
+      </p>
+      <p data-lang="en">
+        Questions regarding these terms may be sent to <strong>Fabio Ferrante</strong> at <a href="mailto:jovemalgoritmo@gmail.com">jovemalgoritmo@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span data-lang="pt">Prostate Tracker · Termos de Uso (Rascunho) · Fabio Ferrante</span>
+        <span data-lang="en">Prostate Tracker · Terms of Use (Draft) · Fabio Ferrante</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">
+          <span data-lang="pt">Início</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="./privacy.html">
+          <span data-lang="pt">Política de Privacidade</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+        <a href="mailto:jovemalgoritmo@gmail.com">jovemalgoritmo@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

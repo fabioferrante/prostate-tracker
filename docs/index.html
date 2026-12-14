@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-active-lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prostate Tracker — Acompanhamento Longitudinal de PSA</title>
+  <meta name="description" content="Prostate Tracker é um aplicativo Android independente e offline-first para acompanhamento longitudinal de exames de PSA, com banco criptografado e sincronização E2EE opcional no Google Drive." />
+  <!-- GOOGLE_SITE_VERIFICATION_META_TAG: inserir aqui a meta-tag oficial gerada pelo Google Search Console após o cadastro da propriedade -->
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <script src="./assets/i18n.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="Ícone do Prostate Tracker" />
+        <span>Prostate Tracker</span>
+      </a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a class="nav-link active" href="./index.html">
+            <span data-lang="pt">Início</span>
+            <span data-lang="en">Home</span>
+          </a>
+          <a class="nav-link" href="./privacy.html">
+            <span data-lang="pt">Privacidade</span>
+            <span data-lang="en">Privacy Policy</span>
+          </a>
+          <a class="nav-link" href="./terms.html">
+            <span data-lang="pt">Termos</span>
+            <span data-lang="en">Terms of Use</span>
+          </a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="pt" aria-pressed="true">PT-BR</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <img class="hero-icon" src="./assets/app-icon.png" alt="Prostate Tracker" />
+        <div>
+          <div class="badge-row">
+            <span class="badge" data-lang="pt">Aplicativo Android Independente</span>
+            <span class="badge" data-lang="en">Independent Android Application</span>
+            <span class="badge" data-lang="pt">Offline-First · Criptografia Local</span>
+            <span class="badge" data-lang="en">Offline-First · Local Encryption</span>
+          </div>
+          <h1>Prostate Tracker</h1>
+          <p class="subtitle" data-lang="pt">
+            Cofre pessoal Android (Kotlin + Jetpack Compose) para registro e acompanhamento longitudinal de exames de PSA (Antígeno Prostático Específico), estruturado para apoiar a organização do histórico laboratorial e a conversa informada com seu médico.
+          </p>
+          <p class="subtitle" data-lang="en">
+            Personal Android vault (Kotlin + Jetpack Compose) for longitudinal tracking of PSA (Prostate-Specific Antigen) laboratory results, designed to organize lab history and support informed conversations with your physician.
+          </p>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a class="btn btn-primary" href="https://github.com/fabioferrante/prostate-tracker" target="_blank" rel="noopener noreferrer">
+          <span data-lang="pt">Ver repositório no GitHub</span>
+          <span data-lang="en">View GitHub Repository</span>
+        </a>
+        <a class="btn btn-secondary" href="./privacy.html">
+          <span data-lang="pt">Política de Privacidade</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+        <a class="btn btn-secondary" href="./terms.html">
+          <span data-lang="pt">Termos de Uso</span>
+          <span data-lang="en">Terms of Use</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="card card-caution">
+      <h2 data-lang="pt">Finalidade informativa e aviso de independência</h2>
+      <h2 data-lang="en">Informational purpose and independence notice</h2>
+      <p data-lang="pt">
+        O <strong>Prostate Tracker</strong> é uma ferramenta pessoal de organização de histórico laboratorial. <strong>Ele não diagnostica câncer de próstata, não substitui avaliação médica ou urológica e não realiza acompanhamento oncológico</strong> (possui bloqueio de segurança para casos com diagnóstico prévio). Trata-se de um projeto independente desenvolvido por Fabio Ferrante, <strong>sem vínculo, parceria ou endosso do Google</strong>. O aplicativo ainda não está publicado na Google Play.
+      </p>
+      <p data-lang="en">
+        <strong>Prostate Tracker</strong> is a personal laboratory history organizer. <strong>It does not diagnose prostate cancer, does not replace medical or urological evaluation, and does not provide oncology follow-up</strong> (it enforces a safety gate when a prior cancer diagnosis is recorded). This is an independent project developed by Fabio Ferrante, <strong>with no affiliation, partnership, or endorsement from Google</strong>. The application is not currently published on Google Play.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 data-lang="pt">Recursos efetivamente implementados</h2>
+        <h2 data-lang="en">Implemented features</h2>
+        <ul data-lang="pt">
+          <li><strong>Histórico longitudinal de PSA:</strong> registro de PSA total, PSA livre, relação livre/total, unidade do laudo, padrão de calibração, interferências pré-analíticas e volume prostático/PI-RADS opcionais.</li>
+          <li><strong>Visualização e comparação:</strong> gráfico longitudinal com linha do tempo, comparação lado a lado de exames e indicador pessoal configurável (isolado das diretrizes oficiais).</li>
+          <li><strong>Agenda de acompanhamento opt-in:</strong> lembretes manuais, datas definidas pelo médico e notificações locais neutras (sem exposição de dados sensíveis na tela de bloqueio).</li>
+          <li><strong>Relatório para consulta:</strong> geração local de PDF vetorial com compartilhamento exclusivamente manual.</li>
+          <li><strong>Duas variantes de build:</strong> <code>personal</code> (inclui motor clínico preventivo pré-diagnóstico) e <code>storeNeutral</code> (registro documental neutro, sem motor clínico empacotado).</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>Longitudinal PSA history:</strong> recording of total PSA, free PSA, free/total ratio, lab unit, calibration standard, pre-analytical interferences, and optional prostate volume/PI-RADS.</li>
+          <li><strong>Visualization and comparison:</strong> longitudinal chart with timeline view, side-by-side exam comparison, and an optional user-configured personal indicator (isolated from official guidelines).</li>
+          <li><strong>Opt-in follow-up agenda:</strong> manual reminders, physician-defined dates, and neutral local notifications (without exposing sensitive health details on the lock screen).</li>
+          <li><strong>Consultation report:</strong> local vector PDF generation shared only when explicitly triggered by the user.</li>
+          <li><strong>Two build flavors:</strong> <code>personal</code> (includes the preventive pre-diagnostic clinical engine) and <code>storeNeutral</code> (neutral personal/documental tracker with no clinical engine packaged).</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 data-lang="pt">Armazenamento local e sincronização opcional</h2>
+        <h2 data-lang="en">Local storage and optional sync</h2>
+        <ul data-lang="pt">
+          <li><strong>Funcionamento offline-first:</strong> todos os recursos operam localmente no aparelho sem exigir conta ou internet.</li>
+          <li><strong>Criptografia no dispositivo:</strong> banco Room cifrado com SQLCipher (AES-256), chaves protegidas pelo Android Keystore, preferências cifradas com Google Tink AEAD, bloqueio biométrico opcional e proteção de tela (<code>FLAG_SECURE</code>).</li>
+          <li><strong>Sincronização E2EE no Google Drive (opcional):</strong> quando autorizada pelo usuário via Google Identity, envia apenas backups cifrados ponta a ponta para a pasta oculta <code>appDataFolder</code> do próprio Google Drive do usuário (escopo exclusivo <code>drive.appdata</code>), com recuperação por senha ou chave de recuperação e resolução explícita de conflitos (<code>VersionVector</code>).</li>
+          <li><strong>Métricas de uso (opt-in):</strong> Firebase Analytics vem desativado por padrão e só coleta métricas técnicas agregadas se o usuário ativar voluntariamente em Ajustes — nunca coleta dados clínicos ou conta Google.</li>
+        </ul>
+        <ul data-lang="en">
+          <li><strong>Offline-first operation:</strong> all features work locally on the device without requiring an account or internet connection.</li>
+          <li><strong>On-device encryption:</strong> Room database encrypted with SQLCipher (AES-256), keys protected by Android Keystore, preferences encrypted via Google Tink AEAD, optional biometric lock, and screen protection (<code>FLAG_SECURE</code>).</li>
+          <li><strong>Optional E2EE Google Drive sync:</strong> when enabled by the user via Google Identity, uploads only end-to-end encrypted backups to the hidden <code>appDataFolder</code> of the user's own Google Drive (exclusive <code>drive.appdata</code> scope), with passphrase/recovery-key unlock and explicit conflict resolution (<code>VersionVector</code>).</li>
+          <li><strong>Opt-in usage metrics:</strong> Firebase Analytics is disabled by default and collects only aggregated non-clinical usage metrics if voluntarily enabled in Settings — never clinical data or Google account identifiers.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card card-secondary">
+      <h2 data-lang="pt">Desenvolvedor, licenciamento e contato</h2>
+      <h2 data-lang="en">Developer, licensing, and contact</h2>
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>
+              <span data-lang="pt">Desenvolvedor</span>
+              <span data-lang="en">Developer</span>
+            </th>
+            <td>Fabio Ferrante (<a href="https://x.com/fabioferrante" target="_blank" rel="noopener noreferrer">X / @fabioferrante</a>)</td>
+          </tr>
+          <tr>
+            <th>
+              <span data-lang="pt">Repositório público</span>
+              <span data-lang="en">Public repository</span>
+            </th>
+            <td><a href="https://github.com/fabioferrante/prostate-tracker" target="_blank" rel="noopener noreferrer">https://github.com/fabioferrante/prostate-tracker</a></td>
+          </tr>
+          <tr>
+            <th>
+              <span data-lang="pt">Contato</span>
+              <span data-lang="en">Contact</span>
+            </th>
+            <td><a href="mailto:jovemalgoritmo@gmail.com">jovemalgoritmo@gmail.com</a></td>
+          </tr>
+          <tr>
+            <th>
+              <span data-lang="pt">Licenciamento</span>
+              <span data-lang="en">Licensing</span>
+            </th>
+            <td>
+              <span data-lang="pt">Código próprio sob <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial License 1.0.0</a>; uso comercial requer licença comercial separada (termos em definição no repositório).</span>
+              <span data-lang="en">Original code under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial License 1.0.0</a>; commercial use requires a separate commercial license (draft terms in repository).</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span data-lang="pt">Prostate Tracker · Desenvolvido de forma independente por Fabio Ferrante · Sem rastreadores neste site.</span>
+        <span data-lang="en">Prostate Tracker · Independently developed by Fabio Ferrante · No trackers on this website.</span>
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html">
+          <span data-lang="pt">Política de Privacidade</span>
+          <span data-lang="en">Privacy Policy</span>
+        </a>
+        <a href="./terms.html">
+          <span data-lang="pt">Termos de Uso</span>
+          <span data-lang="en">Terms of Use</span>
+        </a>
+        <a href="mailto:jovemalgoritmo@gmail.com">jovemalgoritmo@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

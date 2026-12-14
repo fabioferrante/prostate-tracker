@@ -33,4 +33,4 @@ client_secret*.json
 # Temporary DOE intermediates & local workspace-only assets/agent rules
 .tmp/
 .agents/
-assets/
+/assets/
