@@ -26,14 +26,14 @@ Estrutura de controle interno (fora do APK) para rastrear cada licença emitida:
 - `installationLimit`: limite de instalações/dispositivos (quando aprovado).
 - `auditHistory`: histórico append-only de emissão, alterações, transferências ou revogações.
 
-### 2.2 Registro de Pagamento (Manual — 49 USDC na Arbitrum One)
+### 2.2 Registro de Pagamento (Manual — 19 USDC na Arbitrum One)
 Cada pagamento validado on-chain conforme [pagamento-licenca-comercial-usdc.md](../continuity/pagamento-licenca-comercial-usdc.md) deve persistir:
 - `txHash`: hash completo da transação confirmada na **Arbitrum One**.
 - `logIndex`: índice exato do evento ERC-20 `Transfer` dentro do recibo da transação.
 - `network` / `chainId`: `Arbitrum One` / `42161`.
 - `tokenContract`: `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` (USDC nativo Circle).
 - `recipientAddress`: `0x805579b20bd3ad531e88a06230b1e8873c6eea6f`.
-- `validatedAmountRaw`: `49000000` (`49.000000 USDC`, 6 casas decimais).
+- `validatedAmountRaw`: `19000000` (`19.000000 USDC`, 6 casas decimais).
 - `confirmedAt`: data/hora UTC da confirmação on-chain.
 - `verificationState`: `UNVERIFIED`, `VERIFIED`, `REJECTED`.
 - `approvedBy`: responsável pela conferência manual.
@@ -41,7 +41,7 @@ Cada pagamento validado on-chain conforme [pagamento-licenca-comercial-usdc.md](
 
 ### 2.3 Processo de Emissão (v1 Manual)
 1. Comprador entra em contato via `jovemalgoritmo@gmail.com` e confirma termos vigentes.
-2. Após a transferência de 49 USDC na Arbitrum One, o comprador envia o `txHash`.
+2. Após a transferência de 19 USDC na Arbitrum One, o comprador envia o `txHash`.
 3. O titular executa o checklist manual de 11 passos on-chain e registra `(txHash, logIndex)`.
 4. Somente após conferência integral e aprovação dos termos contratuais definitivos, emite-se o documento/registro formal da licença, comunicando ao comprador e gravando o evento na trilha de auditoria.
 

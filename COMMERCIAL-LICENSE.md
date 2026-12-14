@@ -12,7 +12,7 @@ A **Licença Comercial** tem como objetivo conceder direitos adicionais específ
 
 ## 2. Natureza do Pagamento
 
-- **Valor de referência:** **49 USDC** (rede **Arbitrum One**, Chain ID `42161`, token USDC nativo da Circle).
+- **Valor de referência:** **19 USDC** (rede **Arbitrum One**, Chain ID `42161`, token USDC nativo da Circle).
 - **Escopo do pagamento:** refere-se exclusivamente à concessão de licença comercial do software.
 - **Não há pagamento dentro do aplicativo Android**, nem paywall, assinatura obrigatória, cobrança por exame ou desbloqueio de funcionalidades clínicas in-app.
 - O pagamento em USDC **não** ativa ou aprova automaticamente uma licença comercial: o processo é **100% manual**, mediante envio do comprovante (`TXID`) e confirmação formal pelo titular (detalhes operacionais em [docs/continuity/pagamento-licenca-comercial-usdc.md](docs/continuity/pagamento-licenca-comercial-usdc.md)).
@@ -23,7 +23,7 @@ A **Licença Comercial** tem como objetivo conceder direitos adicionais específ
 
 ## 4. Cláusulas Contratuais Pendentes de Definição pelo Proprietário
 
-O pagamento de 49 USDC **não resolve automaticamente** os termos jurídicos abaixo. Todas as condições a seguir permanecem **PENDENTES DE DECISÃO** e deverão ser definidas expressamente antes da emissão de qualquer licença comercial definitiva:
+O pagamento de 19 USDC **não resolve automaticamente** os termos jurídicos abaixo. Todas as condições a seguir permanecem **PENDENTES DE DECISÃO** e deverão ser definidas expressamente antes da emissão de qualquer licença comercial definitiva:
 
 1. **Modalidade da licença:** licença individual (pessoa física/profissional autônomo) ou empresarial (pessoa jurídica / equipe / clínica).
 2. **Quantidade de instalações e dispositivos:** limite de dispositivos, usuários ou instâncias cobertas por licença.
