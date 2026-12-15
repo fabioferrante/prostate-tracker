@@ -59,6 +59,58 @@ Somente após o passo 3 ficar verde no Search Console:
 
 | Etapa Externa | Status Atual |
 | :--- | :--- |
-| **1. Publicação no GitHub Pages (`fabioferrante.github.io/prostate-tracker/`)** | **PENDENTE** (aguarda aprovação do proprietário) |
-| **2. Verificação de propriedade no Google Search Console (meta-tag)** | **PENDENTE** (meta-tag ainda não gerada/inserida) |
-| **3. Aceitação do domínio `fabioferrante.github.io` no Google OAuth Branding** | **PENDENTE** (não declarar aprovado antes de resposta efetiva do Google; fallback simples: remover o logotipo em Branding ou usar domínio próprio) |
+| **1. Publicação no GitHub Pages (`fabioferrante.github.io/prostate-tracker/`)** | **CONCLUÍDO** (`HTTP 200` confirmado em `index.html`, `privacy.html`, `terms.html` e `assets/app-icon.png`) |
+| **2. Verificação de propriedade no Google Search Console (meta-tag)** | **VERIFICADA** (`Tag HTML` em `https://fabioferrante.github.io/prostate-tracker/`, meta-tag em `docs/index.html`) |
+| **3. Cadastro das URLs e domínio `fabioferrante.github.io` no Google Cloud Branding** | **SALVO COM SUCESSO** (`github.com` removido; botão *Verificar marca* habilitado) |
+| **4. Aprovação final da marca na Central de Verificação do Google OAuth** | **APROVADA E PUBLICADA (15/12/2026)** via domínio próprio `prostatetracker.linkzivo.com` / `linkzivo.com` — ver Seção 8 |
+
+---
+
+## 6. Registro da 1ª Tentativa de Verificação de Marca (13/12/2026)
+
+- **Ação executada:** clique exclusivo em **Verificar marca** em `Google Cloud Console → Branding` (`prostate-tracker`), sem alterar escopos, clientes OAuth, credenciais, logotipo ou código Android.
+- **Resultado:** **Recusada na verificação automática** (nenhum número de protocolo gerado).
+- **Mensagens literais exibidas pelo Google:**
+  - Status: *"Sua marca não está aparecendo para os usuários. Resolva os problemas a seguir e verifique novamente."*
+  - Problemas encontrados:
+    - *"O site do URL da sua página inicial `"https://fabioferrante.github.io/prostate-tracker/"` não está registrado para você."*
+    - *"Verifique a propriedade da sua página inicial e aguarde 24 horas antes de tentar novamente para que nossos sistemas sejam atualizados."*
+- **Prazo indicado pelo Google:** aguardar **24 horas** após a verificação no Google Search Console (`13/12/2026`) para sincronização interna antes de acionar **Corrigi os problemas → Pedir nova verificação da sua marca**.
+- **Pendências / Próximas opções (dependem de autorização):**
+  1. Após 24h, clicar em **Corrigi os problemas** para nova checagem automática.
+  2. Caso o erro persista após 24h mesmo com `https://fabioferrante.github.io/prostate-tracker/` verificado, avaliar: (a) verificar também a propriedade raiz `https://fabioferrante.github.io/` no Search Console, (b) remover o logotipo na aba *Branding* (caminho simples, pois `drive.appdata` é escopo não confidencial) ou (c) usar domínio próprio verificável via DNS TXT.
+
+---
+
+## 7. Registro da 2ª Tentativa de Verificação de Marca (>41h após Search Console — 15/12/2026)
+
+- **Search Console confirmado antes da tentativa (`15/12/2026`):** propriedade `https://fabioferrante.github.io/prostate-tracker/` permanece com status **`Você é um proprietário verificado`** via **`Tag HTML`** (mesma conta proprietária do projeto `prostate-tracker`).
+- **Ação executada:** em `Google Cloud Console → Branding`, selecionada exclusivamente a opção **`Corrigi os problemas` → `Continuar`**, sem alterar URLs, domínio autorizado (`fabioferrante.github.io`), logotipo, escopos, clientes OAuth, credenciais ou Firebase.
+- **Resultado:** **RECUSADA NOVAMENTE (imediata)** — a mesma mensagem literal persistiu:
+  - Status: *"Sua marca não está aparecendo para os usuários. Resolva os problemas a seguir e verifique novamente."*
+  - Detalhe: *"O site do URL da sua página inicial `"https://fabioferrante.github.io/prostate-tracker/"` não está registrado para você. Verifique a propriedade da sua página inicial e aguarde 24 horas antes de tentar novamente para que nossos sistemas sejam atualizados."*
+- **Interrupção respeitada:** execução interrompida imediatamente sem acionar apelação nem alterar configurações.
+- **Diagnóstico técnico:** após mais de 41 horas com o prefixo `/prostate-tracker/` verificado no Search Console, fica comprovado que não se trata apenas de latência de 24h. A causa mais provável é que o verificador de marca do Google Auth Platform exige a verificação da **origem raiz** cadastrada em *Domínios autorizados* (`https://fabioferrante.github.io/`) — ou rejeita domínios compartilhados `github.io`.
+- **Opções aguardando decisão do proprietário:**
+  1. **Opção A (grátis — testar raiz `https://fabioferrante.github.io/`):** criar repositório `fabioferrante/fabioferrante.github.io` com `index.html` contendo meta-tag do Search Console para a origem raiz `https://fabioferrante.github.io/`, verificar no Search Console e reenviar.
+  2. **Opção B (forma simples — imediata):** remover o logotipo na aba *Branding* (como `drive.appdata` é escopo não confidencial, o aviso de verificação de marca deixa de ser exigido).
+  3. **Opção C (definitiva com logotipo):** usar domínio próprio (`.com` / `.com.br`) apontado ao GitHub Pages via `CNAME` e verificado via DNS TXT no Search Console.
+
+---
+
+## 8. Opção C Concluída — Domínio Próprio e Marca Verificada/Publicada (15/12/2026)
+
+- **Domínio escolhido:** subdomínio `prostatetracker.linkzivo.com` sob `linkzivo.com` (preservando o domínio raiz `linkzivo.com` livre para o projeto Linkzivo).
+- **DNS no Porkbun (`linkzivo.com`, preservando os 7 registros originais):**
+  - `CNAME` `prostatetracker.linkzivo.com` → `fabioferrante.github.io` (TTL `600`)
+  - `TXT` `linkzivo.com` → registro oficial `google-site-verification` do Google Search Console (TTL `600`)
+- **GitHub Pages:** `docs/CNAME` publicado em `origin/main` (`f253a3f`), certificado SSL/TLS Let's Encrypt **`approved`**, `Enforce HTTPS = true` e `HTTPS 200` confirmado em:
+  - `https://prostatetracker.linkzivo.com/`
+  - `https://prostatetracker.linkzivo.com/privacy.html`
+  - `https://prostatetracker.linkzivo.com/terms.html`
+- **Google Search Console:** propriedade de **Domínio** `linkzivo.com` verificada na 1ª tentativa via DNS (`Provedor do nome de domínio`).
+- **Google Cloud Console — Branding (`prostate-tracker`):**
+  - Atualizadas as 3 URLs para `https://prostatetracker.linkzivo.com/...` e domínio autorizado para `linkzivo.com` (`fabioferrante.github.io` removido).
+  - Verificação automática **APROVADA instantaneamente** e publicada via **`Publicar branding`**.
+  - **Mensagem literal final do Google:** *"Sua marca foi verificada e está aparecendo para os usuários."*
+  - *(Escopos `drive.appdata`, clientes OAuth Android, credenciais, logotipo e Firebase permaneceram intactos.)*
