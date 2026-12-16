@@ -1,5 +1,6 @@
 package com.prostatetracker.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +68,9 @@ import com.prostatetracker.core.designsystem.components.PtIconActionButton
 import com.prostatetracker.core.designsystem.components.PtPrimaryButton
 import com.prostatetracker.core.designsystem.components.PtSecondaryButton
 import com.prostatetracker.core.designsystem.components.PtTextActionButton
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 import com.prostatetracker.core.model.GuidelineProfile
 import com.prostatetracker.core.model.TemporalGuidanceKind
 import com.prostatetracker.core.model.agenda.AgendaCompletionOutcome
@@ -1291,8 +1294,12 @@ fun T21AgendaHistoryScreen(
             items(terminalEvents, key = { it.id }) { event ->
                 val isExpanded = event.id in expandedEventIds
                 val auditList = uiState.agendaAuditByEventId[event.id].orEmpty()
+                val isReducedMotion = rememberReducedMotion()
 
-                PtCard {
+                PtCard(
+                    modifier = Modifier.animateItem(),
+                    animateSize = true,
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1336,9 +1343,15 @@ fun T21AgendaHistoryScreen(
                             }
                         },
                     )
-                    if (isExpanded && auditList.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
-                        AgendaAuditTimelineList(entries = auditList, locale = locale)
+                    AnimatedVisibility(
+                        visible = isExpanded && auditList.isNotEmpty(),
+                        enter = PtMotionTokens.expandFadeEnter(isReducedMotion),
+                        exit = PtMotionTokens.shrinkFadeExit(isReducedMotion),
+                    ) {
+                        Column {
+                            Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
+                            AgendaAuditTimelineList(entries = auditList, locale = locale)
+                        }
                     }
                 }
             }

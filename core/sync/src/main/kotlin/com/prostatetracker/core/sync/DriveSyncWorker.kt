@@ -1,6 +1,7 @@
 package com.prostatetracker.core.sync
 
 import android.content.Context
+import android.util.Log
 import androidx.hilt.work.HiltWorker
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
@@ -66,11 +67,13 @@ class DriveSyncWorker @AssistedInject constructor(
 
     override suspend fun doWork(): Result {
         val currentMeta = syncDao.getSyncMetadata()
+        Log.i(TAG_SYNC_AUTH, "step=11_worker_start hasMeta=${currentMeta != null} status=${currentMeta?.syncStatus}")
         if (currentMeta == null || currentMeta.syncStatus == SyncStatus.DISABLED.name) {
             return Result.success()
         }
 
         val authState = authorizationProvider.getAuthorizationState()
+        Log.i(TAG_SYNC_AUTH, "step=11_worker_auth state=${authState.javaClass.simpleName}")
         val accessToken = when (authState) {
             is DriveAuthState.NotConfigured -> {
                 updateMetadata(
@@ -181,7 +184,15 @@ class DriveSyncWorker @AssistedInject constructor(
                     transactionRunner.runInTransaction {
                         outcome.mergeResult?.let { merged ->
                             merged.resolvedLaboratories.forEach { laboratoryDao.upsert(it) }
-                            merged.mergedProfile?.let { patientProfileDao.upsert(it) }
+                            merged.mergedProfile?.let { canonicalProfile ->
+                                patientProfileDao.upsert(canonicalProfile)
+                                // Se o perfil local de onboarding tinha UUID diferente do perfil canônico
+                                // restaurado do cofre, faz soft-delete do placeholder para que
+                                // observePrimaryProfile() aponte exclusivamente para o perfil unificado.
+                                if (localProfile != null && localProfile.id != canonicalProfile.id) {
+                                    patientProfileDao.softDelete(localProfile.id, System.currentTimeMillis())
+                                }
+                            }
                             merged.resolvedExams.forEach { psaExamDao.upsert(it) }
                             if (merged.resolvedInterferences.isNotEmpty()) {
                                 preAnalyticalInterferenceDao.upsertAll(merged.resolvedInterferences)
@@ -225,7 +236,8 @@ class DriveSyncWorker @AssistedInject constructor(
                 }
 
                 is SyncResult.AuthRequired -> {
-                    // TC-060: preserva 100% dos dados locais e interrompe retries
+                    // TC-060: preserva 100% dos dados locais, descarta token de sessão expirado/revogado e interrompe retries
+                    authorizationProvider.clearSessionAccessToken()
                     updateMetadata(
                         current = currentMeta,
                         status = SyncStatus.ERROR_AUTH_REQUIRED,
@@ -301,6 +313,7 @@ class DriveSyncWorker @AssistedInject constructor(
     }
 
     companion object {
+        private const val TAG_SYNC_AUTH = "PtSyncAuth"
         const val UNIQUE_WORK_REACTIVE = "pt_sync_reactive"
         const val UNIQUE_WORK_PERIODIC = "pt_sync_periodic"
         const val UNIQUE_WORK_MANUAL = "pt_sync_manual"

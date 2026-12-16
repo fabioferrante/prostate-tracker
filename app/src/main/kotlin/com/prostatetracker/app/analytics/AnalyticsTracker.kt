@@ -120,16 +120,16 @@ class FirebaseAnalyticsBackend @Inject constructor(
 }
 
 /**
- * Fachada principal de métricas agregadas opt-in do Prostate Tracker.
- * - Inicia SEMPRE desativada (`isOptInEnabled == false`).
- * - Ao revogar (`applyOptInState(false)`), desativa a coleta e limpa dados locais do SDK.
- * - Rejeita qualquer evento fora de `AllowedAnalyticsEvent` e sanitiza todos os parâmetros.
+ * Fachada principal de telemetria técnica agregada do Prostate Tracker.
+ * - Inicia ATIVADA por padrão (`isOptInEnabled == true`) para estatísticas técnicas não clínicas.
+ * - Mantém controle técnico `applyOptInState(false)` que desativa a coleta e limpa dados locais do SDK.
+ * - Rejeita qualquer evento fora de `AllowedAnalyticsEvent` e sanitiza todos os parâmetros (zero PHI/PII/Google ID).
  */
 @Singleton
 class AnalyticsTracker @Inject constructor(
     private val backend: AnalyticsBackend,
 ) {
-    private val optInEnabled = AtomicBoolean(false)
+    private val optInEnabled = AtomicBoolean(true)
 
     val isOptInEnabled: Boolean
         get() = optInEnabled.get()

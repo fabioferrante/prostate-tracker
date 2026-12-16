@@ -35,7 +35,8 @@ O módulo `:app` define dois *product flavors* com isolamento físico garantido 
 
 - **Armazenamento local:** Room v4 criptografado com SQLCipher + chave protegida por Android Keystore / Tink + `FLAG_SECURE` + bloqueio biométrico.
 - **Sincronização Google Drive (opt-in):** utiliza Google Identity (`play-services-auth`) com escopo restrito `https://www.googleapis.com/auth/drive.appdata` (`appDataFolder`), criptografia E2EE com recuperação *zero-knowledge* Dual-Wrap (`vault_header.json`) e resolução causal de concorrência offline via `VersionVector` (sem sobrescrita silenciosa).
-- **Firebase Analytics (opt-in):** desativado por padrão desde a inicialização do app (`firebase_analytics_collection_enabled = false`), sem `AD_ID`, sem Firebase Authentication, sem vinculação com conta Google e sem coleta de dados clínicos ou texto digitado pelo usuário. O usuário decide voluntariamente em **Ajustes (`T15`)**.
+- **Firebase Analytics (telemetria técnica agregada):** preparado no código com coleta técnica padrão (`firebase_analytics_collection_enabled = true`) para eventos automáticos do SDK e 4 eventos técnicos da whitelist (`pt_screen_open`, `pt_theme_changed`, `pt_language_changed`, `pt_export_pdf`), com identificador técnico de instância do SDK, sem `AD_ID`, sem `User ID`, sem Firebase Authentication, sem vinculação com conta Google e sem coleta de dados clínicos ou texto digitado pelo usuário. **A coleta real permanece inativa** em compilações sem `google-services.json` associado ao Firebase Console.
+- **Versionamento (`v1.0.0`, `versionCode = 1`):** padronizado em `vMAJOR.MINOR.PATCH` nos dois flavors (`personal` e `storeNeutral`), com identificação do flavor separada em `DISTRIBUTION_FLAVOR_LABEL` e `applicationIdSuffix`. Ver política de versionamento e proposta arquitetural de atualizações via GitHub Releases (ainda não implementada) em [docs/continuity/telemetria-versionamento-e-atualizacoes.md](docs/continuity/telemetria-versionamento-e-atualizacoes.md).
 
 ---
 
@@ -45,7 +46,7 @@ O projeto compila normalmente sem `google-services.json` privado (a integração
 
 ### Pré-requisitos
 - Android Studio atualizado ou JDK 17.
-- Android SDK `compileSdk = 36`, `minSdk = 30`.
+- Android SDK `compileSdk = 36`, `minSdk = 28` (Android 9+).
 
 ### Comandos
 ```bash
@@ -60,7 +61,8 @@ No Windows PowerShell, substitua `./gradlew` por `.\gradlew.bat`.
 
 Para habilitar Google Drive OAuth em ambiente próprio ou Firebase Analytics com projeto Firebase próprio, consulte:
 - [docs/continuity/oauth-producao.md](docs/continuity/oauth-producao.md)
-- [docs/continuity/firebase-analytics-opt-in.md](docs/continuity/firebase-analytics-opt-in.md)
+- [docs/continuity/telemetria-versionamento-e-atualizacoes.md](docs/continuity/telemetria-versionamento-e-atualizacoes.md)
+- [docs/continuity/firebase-analytics-opt-in.md](docs/continuity/firebase-analytics-opt-in.md) *(histórico da etapa anterior)*
 
 ---
 

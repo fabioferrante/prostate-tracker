@@ -35,7 +35,8 @@ The `:app` module defines two product flavors with physical build-time isolation
 
 - **Local storage:** Room v4 encrypted with SQLCipher + Android Keystore / Tink key protection + `FLAG_SECURE` + biometric lock.
 - **Google Drive Sync (opt-in):** uses Google Identity (`play-services-auth`) with the restricted `https://www.googleapis.com/auth/drive.appdata` (`appDataFolder`) scope, zero-knowledge Dual-Wrap E2EE recovery (`vault_header.json`), and causal offline concurrency resolution via `VersionVector` (no silent overwrites).
-- **Firebase Analytics (opt-in):** disabled by default from app startup (`firebase_analytics_collection_enabled = false`), no `AD_ID`, no Firebase Authentication, no Google account linking, and zero clinical or user-entered data collection. Users can opt in or revoke consent anytime in **Settings (`T15`)**.
+- **Firebase Analytics (aggregated technical telemetry):** prepared in code with default-on technical collection (`firebase_analytics_collection_enabled = true`) for standard SDK technical events and 4 closed-whitelist events (`pt_screen_open`, `pt_theme_changed`, `pt_language_changed`, `pt_export_pdf`), using the SDK's technical app-instance identifier, with no `AD_ID`, no `User ID`, no Firebase Authentication, no Google account linking, and zero clinical or user-entered data collection. **Real collection remains inactive** in builds without a `google-services.json` linked to Firebase Console.
+- **Versioning (`v1.0.0`, `versionCode = 1`):** standardized on `vMAJOR.MINOR.PATCH` across both flavors (`personal` and `storeNeutral`), keeping flavor identification separated in `DISTRIBUTION_FLAVOR_LABEL` and `applicationIdSuffix`. See versioning rules and the planned (not yet implemented) GitHub Releases update architecture in [docs/continuity/telemetria-versionamento-e-atualizacoes.md](docs/continuity/telemetria-versionamento-e-atualizacoes.md).
 
 ---
 
@@ -45,7 +46,7 @@ The project builds cleanly without a private `google-services.json` (the Google 
 
 ### Prerequisites
 - Recent Android Studio or JDK 17.
-- Android SDK `compileSdk = 36`, `minSdk = 30`.
+- Android SDK `compileSdk = 36`, `minSdk = 28` (Android 9+).
 
 ### Commands
 ```bash
@@ -60,7 +61,8 @@ On Windows PowerShell, use `.\gradlew.bat`.
 
 For configuring your own Google Cloud OAuth credentials or Firebase Analytics project, see:
 - [docs/continuity/oauth-producao.md](docs/continuity/oauth-producao.md)
-- [docs/continuity/firebase-analytics-opt-in.md](docs/continuity/firebase-analytics-opt-in.md)
+- [docs/continuity/telemetria-versionamento-e-atualizacoes.md](docs/continuity/telemetria-versionamento-e-atualizacoes.md)
+- [docs/continuity/firebase-analytics-opt-in.md](docs/continuity/firebase-analytics-opt-in.md) *(previous stage history)*
 
 ---
 

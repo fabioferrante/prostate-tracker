@@ -457,6 +457,150 @@ class DriveSyncOrchestratorTest {
             }
         }
 
+    @Test
+    fun `fresh onboarding profile after clear data restores remote profile and rebinds all foreign keys cleanly`() =
+        runTest {
+            val remoteProfile = sampleProfile("Paciente Original Nuvem").copy(
+                id = "patient-uuid-remote-original",
+                guidelineProfile = GuidelineProfile.EAU_2026,
+                updatedAt = 2_000L,
+                hlcTimestamp = "",
+            )
+            val remoteExam = sampleExam("exam-remote-1", BigDecimal("2.40")).copy(
+                patientId = remoteProfile.id,
+                laboratoryId = "missing-lab-id",
+            )
+            val remoteMed = MedicationRecordEntity(
+                id = "med-remote-1",
+                patientId = remoteProfile.id,
+                medicationClass = "FIVE_ARI_FINASTERIDE",
+                medicationName = "Finasterida 5mg",
+                startDate = LocalDate.of(2026, 1, 10),
+                createdAt = 1_000L,
+                updatedAt = 2_000L,
+            )
+            val remoteCond = ClinicalConditionEntity(
+                id = "cond-remote-1",
+                patientId = remoteProfile.id,
+                conditionType = "BPH",
+                onsetDate = LocalDate.of(2025, 6, 1),
+                createdAt = 1_000L,
+                updatedAt = 2_000L,
+            )
+            val remoteComp = ComplementaryExamEntity(
+                id = "comp-remote-1",
+                patientId = remoteProfile.id,
+                examType = "MULTIPARAMETRIC_MRI",
+                examDate = LocalDate.of(2026, 10, 5),
+                prostateVolumeCc = BigDecimal("40.0"),
+                createdAt = 1_000L,
+                updatedAt = 2_000L,
+            )
+            val orphanInterference = PreAnalyticalInterferenceEntity(
+                id = "int-orphan-1",
+                examId = "non-existent-exam-id",
+                interferenceType = InterferenceType.VIGOROUS_CYCLING_LT_48H,
+                hoursBeforeCollection = 12,
+                createdAt = 1_000L,
+                updatedAt = 2_000L,
+            )
+
+            val remoteBundle = VaultBackupBundle(
+                profileUuid = remoteProfile.id,
+                exportedAt = 2_000L,
+                deviceId = "device-old",
+                profile = remoteProfile.toSyncRecord(),
+                psaExams = listOf(remoteExam.toSyncRecord()),
+                medications = listOf(remoteMed.toSyncRecord()),
+                conditions = listOf(remoteCond.toSyncRecord()),
+                interferences = listOf(orphanInterference.toSyncRecord()),
+                complementaryExams = listOf(remoteComp.toSyncRecord()),
+            )
+            assertTrue(orchestrator.pushSnapshot("valid-token", syncDek, remoteBundle) is SyncResult.Success)
+
+            // Simula limpeza de dados + novo onboarding local (UUID novo e updatedAt mais recente, sem exames locais)
+            val freshLocalProfile = sampleProfile("Onboarding Temporario").copy(
+                id = "patient-uuid-local-fresh",
+                guidelineProfile = GuidelineProfile.BR_CONJUNTAS_2026,
+                createdAt = 9_000L,
+                updatedAt = 9_000L,
+                revision = 1L,
+                hlcTimestamp = "",
+            )
+
+            val outcome = orchestrator.synchronize(
+                accessToken = "valid-token",
+                syncDek = syncDek,
+                localProfile = freshLocalProfile,
+                localExams = emptyList(),
+                deviceId = "device-reinstalled",
+            )
+
+            assertTrue("Restore pós-clear-data deve concluir com sucesso: ${outcome.result}", outcome.result is SyncResult.Success)
+            val merged = outcome.mergeResult!!
+            assertEquals(remoteProfile.id, merged.mergedProfile?.id)
+            assertEquals("Paciente Original Nuvem", merged.mergedProfile?.displayName)
+            assertEquals(GuidelineProfile.EAU_2026, merged.mergedProfile?.guidelineProfile)
+
+            assertEquals(1, merged.resolvedExams.size)
+            assertEquals(remoteProfile.id, merged.resolvedExams.first().patientId)
+            assertEquals(null, merged.resolvedExams.first().laboratoryId)
+            assertEquals(remoteProfile.id, merged.resolvedMedications.first().patientId)
+            assertEquals(remoteProfile.id, merged.resolvedConditions.first().patientId)
+            assertEquals(remoteProfile.id, merged.resolvedComplementaryExams.first().patientId)
+            assertTrue("Interferência órfã não deve ser persistida", merged.resolvedInterferences.isEmpty())
+        }
+
+    @Test
+    fun `different local and remote profile UUIDs with local exams rebind all children to canonical patientId`() =
+        runTest {
+            val remoteProfile = sampleProfile("Perfil Remoto").copy(
+                id = "patient-uuid-remote-2",
+                updatedAt = 2_000L,
+                hlcTimestamp = "",
+            )
+            val remoteExam = sampleExam("exam-remote-2", BigDecimal("1.80")).copy(
+                patientId = remoteProfile.id,
+            )
+            val remoteBundle = VaultBackupBundle(
+                profileUuid = remoteProfile.id,
+                exportedAt = 2_000L,
+                deviceId = "device-A",
+                profile = remoteProfile.toSyncRecord(),
+                psaExams = listOf(remoteExam.toSyncRecord()),
+            )
+            assertTrue(orchestrator.pushSnapshot("valid-token", syncDek, remoteBundle) is SyncResult.Success)
+
+            // Usuário limpou dados, fez onboarding e JÁ cadastrou um exame local antes de sincronizar
+            val localProfile = sampleProfile("Perfil Local Novo").copy(
+                id = "patient-uuid-local-2",
+                createdAt = 9_000L,
+                updatedAt = 9_000L,
+                revision = 1L,
+                hlcTimestamp = "",
+            )
+            val localExam = sampleExam("exam-local-2", BigDecimal("2.10")).copy(
+                patientId = localProfile.id,
+            )
+
+            val outcome = orchestrator.synchronize(
+                accessToken = "valid-token",
+                syncDek = syncDek,
+                localProfile = localProfile,
+                localExams = listOf(localExam),
+                deviceId = "device-B",
+            )
+
+            assertTrue(outcome.result is SyncResult.Success)
+            val merged = outcome.mergeResult!!
+            val canonicalId = merged.mergedProfile!!.id
+            assertEquals(2, merged.resolvedExams.size)
+            assertTrue(
+                "Todos os exames devem apontar para o patientId canônico ($canonicalId)",
+                merged.resolvedExams.all { it.patientId == canonicalId },
+            )
+        }
+
     private fun sampleProfile(displayName: String): PatientProfileEntity = PatientProfileEntity(
         id = "patient-uuid-sync-1",
         displayName = displayName,

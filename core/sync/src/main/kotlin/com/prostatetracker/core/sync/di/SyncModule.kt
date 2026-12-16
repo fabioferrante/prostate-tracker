@@ -1,6 +1,7 @@
 package com.prostatetracker.core.sync.di
 
 import android.content.Context
+import com.prostatetracker.core.security.SecurePreferencesStore
 import com.prostatetracker.core.security.VaultCryptoEngine
 import com.prostatetracker.core.sync.DriveAppDataClient
 import com.prostatetracker.core.sync.DriveAuthorizationProvider
@@ -71,7 +72,11 @@ object SyncModule {
     @Singleton
     fun provideDriveAuthorizationProvider(
         @ApplicationContext context: Context,
-    ): DriveAuthorizationProvider = GoogleDriveAuthorizationBridge(context = context)
+        securePreferencesStore: SecurePreferencesStore,
+    ): DriveAuthorizationProvider = GoogleDriveAuthorizationBridge(
+        context = context,
+        securePreferencesStore = securePreferencesStore,
+    )
 
     @Provides
     @Singleton

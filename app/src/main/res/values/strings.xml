@@ -314,7 +314,7 @@
     <string name="t15_personal_indicator_err_precision">Use at most 4 decimal places.</string>
 
     <!-- T07 Vertical Timeline -->
-    <string name="t07_timeline_delta_label">Change vs. previous: %1$s ng/mL</string>
+    <string name="t07_timeline_delta_label">Change: %1$s ng/mL</string>
     <string name="t07_latest_exam_badge">Latest</string>
 
     <!-- T08 & T12 Domain Validation -->
@@ -351,14 +351,10 @@
     <string name="t17_architecture_title">Offline operation, encryption &amp; E2EE sync</string>
     <string name="t17_architecture_body">• Offline-first: all features operate locally on your device without requiring an account or internet connection.\n• Local encryption: data is stored in an AES-256 encrypted SQLCipher database with keys protected by Android Keystore and preferences encrypted via Google Tink AEAD.\n• Optional E2EE sync: if you choose to connect Google Drive, encrypted backups are stored exclusively in your private appDataFolder using end-to-end encryption.</string>
     <string name="t17_legal_title">Privacy &amp; terms of use</string>
-    <string name="t17_legal_body">• Opt-in usage metrics: Firebase Analytics is disabled by default from startup. Participation is voluntary in Settings and can be revoked at any time without affecting app features. No clinical data, PSA values, user-entered text, or Google account identifiers are ever sent.\n• Conscious export: PDF reports are generated locally and only leave the encrypted vault when you explicitly share them.\n• Terms of use: you retain full ownership and responsibility for verifying laboratory values against original lab reports and discussing all findings with your physician.</string>
+    <string name="t17_legal_body">• Technical telemetry: aggregated, non-clinical usage metrics (Firebase Analytics) are enabled by default without advertising or AD_ID integration. No clinical data, PSA values, user-entered text, vault contents, or Google account identifiers are ever sent.\n• Conscious export: PDF reports are generated locally and only leave the encrypted vault when you explicitly share them.\n• Terms of use: you retain full ownership and responsibility for verifying laboratory values against original lab reports and discussing all findings with your physician.</string>
 
-    <!-- T15 Optional Usage Statistics (Firebase Analytics Opt-In) -->
-    <string name="t15_analytics_title">Usage statistics (optional)</string>
-    <string name="t15_analytics_desc">Disabled by default. If you choose to opt in, only aggregated non-clinical usage metrics are shared via Firebase Analytics. No PSA values, clinical history, user text, or Google account identifiers are ever collected, and you can disable it at any time.</string>
-    <string name="t15_analytics_toggle_label">Share anonymous usage statistics</string>
-    <string name="t17_analytics_status_enabled">Usage statistics (Firebase Analytics): Enabled (opt-in)</string>
-    <string name="t17_analytics_status_disabled">Usage statistics (Firebase Analytics): Disabled (default)</string>
+    <!-- T17 Technical Telemetry Status -->
+    <string name="t17_analytics_status_enabled">Technical telemetry (Firebase Analytics): Enabled by default (non-clinical, no ads)</string>
     <string name="t17_licensing_title">Licensing &amp; commercial contact</string>
     <string name="t17_licensing_body">• Project code: licensed under the PolyForm Noncommercial License 1.0.0 (source-available, strictly noncommercial).\n• Commercial license: commercial use or distribution requires a separate commercial license (terms currently in draft, handled manually outside the app with no in-app payments or paywalls).</string>
     <string name="t17_licensing_polyform_link">Read PolyForm Noncommercial 1.0.0</string>

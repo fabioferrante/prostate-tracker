@@ -1,6 +1,7 @@
 package com.prostatetracker.core.security
 
 import android.content.Context
+import android.os.Build
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
@@ -19,9 +20,10 @@ enum class BiometricCapability {
 }
 
 /**
- * Wrapper AndroidX Biometric (`minSdk = 30`):
- * - Utiliza exclusivamente `BIOMETRIC_STRONG or DEVICE_CREDENTIAL`.
- * - Suporta `CryptoObject` criptograficamente vinculado à `LOCAL_KEK` no Android Keystore.
+ * Wrapper AndroidX Biometric (`minSdk = 28`):
+ * - API 30+ (Android 11+): utiliza `BIOMETRIC_STRONG or DEVICE_CREDENTIAL` com suporte a `CryptoObject`.
+ * - API 28–29 (Android 9–10): utiliza `BIOMETRIC_WEAK or DEVICE_CREDENTIAL` (sem `CryptoObject`,
+ *   conforme limitação oficial do AndroidX Biometric anterior à API 30).
  * - Nunca coleta, acessa ou armazena templates biométricos.
  */
 @Singleton
@@ -29,7 +31,8 @@ class BiometricPromptCoordinator @Inject constructor() {
 
     fun checkCapability(context: Context): BiometricCapability {
         val manager = BiometricManager.from(context)
-        return when (manager.canAuthenticate(ALLOWED_AUTHENTICATORS)) {
+        val authenticators = resolvedAuthenticators()
+        return when (manager.canAuthenticate(authenticators)) {
             BiometricManager.BIOMETRIC_SUCCESS -> BiometricCapability.AVAILABLE
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> BiometricCapability.NO_HARDWARE
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> BiometricCapability.NONE_ENROLLED
@@ -64,6 +67,13 @@ class BiometricPromptCoordinator @Inject constructor() {
             }
         }
 
+        val authenticators = resolvedAuthenticators()
+        val effectiveCryptoObject = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            cryptoObject
+        } else {
+            null
+        }
+
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
             .setTitle(title)
             .apply {
@@ -71,12 +81,12 @@ class BiometricPromptCoordinator @Inject constructor() {
                     setSubtitle(subtitle)
                 }
             }
-            .setAllowedAuthenticators(ALLOWED_AUTHENTICATORS)
+            .setAllowedAuthenticators(authenticators)
             .build()
 
         val biometricPrompt = BiometricPrompt(activity, executor, callback)
-        if (cryptoObject != null) {
-            biometricPrompt.authenticate(promptInfo, cryptoObject)
+        if (effectiveCryptoObject != null) {
+            biometricPrompt.authenticate(promptInfo, effectiveCryptoObject)
         } else {
             biometricPrompt.authenticate(promptInfo)
         }
@@ -86,5 +96,16 @@ class BiometricPromptCoordinator @Inject constructor() {
         const val ALLOWED_AUTHENTICATORS: Int =
             BiometricManager.Authenticators.BIOMETRIC_STRONG or
                 BiometricManager.Authenticators.DEVICE_CREDENTIAL
+
+        const val ALLOWED_AUTHENTICATORS_API_28_29: Int =
+            BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                BiometricManager.Authenticators.DEVICE_CREDENTIAL
+
+        fun resolvedAuthenticators(sdkInt: Int = Build.VERSION.SDK_INT): Int =
+            if (sdkInt >= Build.VERSION_CODES.R) {
+                ALLOWED_AUTHENTICATORS
+            } else {
+                ALLOWED_AUTHENTICATORS_API_28_29
+            }
     }
 }

@@ -41,7 +41,7 @@ data class AppPreferences(
     // Identidade causal estável por instalação (Bloco B.3.2 — Garantia G1; redactados no toString())
     val localInstallationDeviceId: String? = null,
     val localInstallationIdentityInitialized: Boolean = false,
-    // Opt-in voluntário de métricas agregadas não clínicas (Firebase Analytics — desativado por padrão)
+    // Coleta de telemetria técnica agregada não clínica (Firebase Analytics — ativada por padrão, sem publicidade/PHI)
     val analyticsOptInEnabled: Boolean = DEFAULT_ANALYTICS_OPT_IN_ENABLED,
 ) {
     override fun toString(): String =
@@ -60,6 +60,6 @@ data class AppPreferences(
         const val DEFAULT_AGENDA_NOTIFICATION_HOUR = 9
         const val DEFAULT_AGENDA_NOTIFICATION_MINUTE = 0
         const val DEFAULT_AGENDA_STRICT_LOCKSCREEN_PRIVACY = true
-        const val DEFAULT_ANALYTICS_OPT_IN_ENABLED = false
+        const val DEFAULT_ANALYTICS_OPT_IN_ENABLED = true
     }
 }

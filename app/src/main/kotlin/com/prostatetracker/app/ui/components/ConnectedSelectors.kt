@@ -1,5 +1,6 @@
 package com.prostatetracker.app.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,9 +24,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 
 /**
  * Seletor segmentado conectado sem bordas e sem ícones (seleção única),
@@ -42,6 +45,7 @@ fun <T> ConnectedSplitSelector(
     if (options.isEmpty()) return
 
     val colors = PtTheme.colors
+    val isReducedMotion = rememberReducedMotion()
     val outerRadius = 12.dp
     val innerRadius = 4.dp
     val unselectedBg = if (colors.isDark) colors.surfaceContainerHigh else colors.surfaceContainerLow
@@ -73,8 +77,16 @@ fun <T> ConnectedSplitSelector(
                         bottomStart = if (isLastRow && isFirstCol) outerRadius else innerRadius,
                         bottomEnd = if (isLastRow && isLastCol) outerRadius else innerRadius,
                     )
-                    val bgColor = if (isSelected) colors.primaryContainer else unselectedBg
-                    val contentColor = if (isSelected) colors.onPrimaryContainer else colors.onSurfaceVariant
+                    val bgColor by animateColorAsState(
+                        targetValue = if (isSelected) colors.primaryContainer else unselectedBg,
+                        animationSpec = PtMotionTokens.controlColorSpec(isReducedMotion),
+                        label = "connected_split_bg_${rowIndex}_${colIndex}",
+                    )
+                    val contentColor by animateColorAsState(
+                        targetValue = if (isSelected) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                        animationSpec = PtMotionTokens.controlColorSpec(isReducedMotion),
+                        label = "connected_split_fg_${rowIndex}_${colIndex}",
+                    )
 
                     Box(
                         modifier = Modifier

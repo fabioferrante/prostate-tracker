@@ -12,12 +12,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Onda 3 — Testes unitários da política de opt-in do Firebase Analytics:
- * - Desativado por padrão na primeira instalação (`AppPreferences.analyticsOptInEnabled == false`).
- * - Nenhum evento é enviado antes do opt-in.
- * - Habilitação voluntária permite apenas eventos da whitelist fechada.
- * - Revogação bloqueia imediatamente novos envios e aciona `resetLocalData()`.
+ * Testes unitários da política de telemetria técnica (Firebase Analytics) e versionamento:
+ * - Coleta técnica agregada ativada por padrão (`AppPreferences.analyticsOptInEnabled == true`).
+ * - Envia apenas eventos da whitelist fechada (`AllowedAnalyticsEvent`).
+ * - Controle técnico interno `applyOptInState(false)` bloqueia imediatamente novos envios e aciona `resetLocalData()`.
  * - Sanitizador rejeita chaves fora da whitelist, dados clínicos e e-mails/IDs Google.
+ * - Versionamento padronizado em `vMAJOR.MINOR.PATCH` (`v1.0.0`, `versionCode = 1`).
  */
 class AnalyticsOptInPolicyTest {
 
@@ -40,37 +40,18 @@ class AnalyticsOptInPolicyTest {
     }
 
     @Test
-    fun `preferencia padrao de primeira instalacao inicia desativada`() {
+    fun `telemetria tecnica inicia ativada por padrao na primeira instalacao`() {
         val defaults = AppPreferences()
-        assertFalse(defaults.analyticsOptInEnabled)
-        assertFalse(AppPreferences.DEFAULT_ANALYTICS_OPT_IN_ENABLED)
+        assertTrue(defaults.analyticsOptInEnabled)
+        assertTrue(AppPreferences.DEFAULT_ANALYTICS_OPT_IN_ENABLED)
     }
 
     @Test
-    fun `nenhum evento e enviado antes do opt-in`() {
+    fun `tracker ativo por padrao envia apenas eventos da whitelist e desativacao tecnica limpa dados`() {
         val backend = RecordingAnalyticsBackend()
         val tracker = AnalyticsTracker(backend)
 
-        assertFalse(tracker.isOptInEnabled)
-        tracker.trackScreenOpen(AllowedScreenKey.SETTINGS)
-        tracker.trackThemeChanged("dark")
-        tracker.trackLanguageChanged("pt-BR")
-        tracker.trackExportPdfTriggered()
-
-        assertTrue(backend.loggedEvents.isEmpty())
-        assertEquals(0, backend.resetCount)
-    }
-
-    @Test
-    fun `habilitacao voluntaria envia apenas whitelist e revogacao bloqueia novos envios e limpa dados`() {
-        val backend = RecordingAnalyticsBackend()
-        val tracker = AnalyticsTracker(backend)
-
-        // Ativação voluntária
-        tracker.applyOptInState(true)
         assertTrue(tracker.isOptInEnabled)
-        assertEquals(listOf(true), backend.collectionStates)
-
         tracker.trackScreenOpen(AllowedScreenKey.ABOUT)
         tracker.trackThemeChanged("dark")
         assertEquals(2, backend.loggedEvents.size)
@@ -79,13 +60,13 @@ class AnalyticsOptInPolicyTest {
         assertEquals(AllowedAnalyticsEvent.THEME_CHANGED.eventName, backend.loggedEvents[1].first)
         assertEquals("dark", backend.loggedEvents[1].second["theme_mode"])
 
-        // Revogação
+        // Controle técnico interno de desativação continua funcional
         tracker.applyOptInState(false)
         assertFalse(tracker.isOptInEnabled)
-        assertEquals(listOf(true, false), backend.collectionStates)
+        assertEquals(listOf(false), backend.collectionStates)
         assertEquals(1, backend.resetCount)
 
-        // Novos envios após revogação devem ser bloqueados
+        // Novos envios após desativação técnica devem ser bloqueados
         tracker.trackScreenOpen(AllowedScreenKey.SETTINGS)
         tracker.trackExportPdfTriggered()
         assertEquals(2, backend.loggedEvents.size)
@@ -113,5 +94,11 @@ class AnalyticsOptInPolicyTest {
         assertFalse(sanitized.containsKey("user_id"))
         assertFalse(sanitized.containsKey("notes"))
         assertFalse(sanitized.containsKey("theme_mode"))
+    }
+
+    @Test
+    fun `versionamento segue padrao vMAJOR_MINOR_PATCH com v1_0_0 e versionCode 1`() {
+        assertEquals(1, BuildConfig.VERSION_CODE)
+        assertEquals("v1.0.0", BuildConfig.VERSION_NAME)
     }
 }

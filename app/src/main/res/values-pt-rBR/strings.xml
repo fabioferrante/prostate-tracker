@@ -314,7 +314,7 @@
     <string name="t15_personal_indicator_err_precision">Utilize no máximo 4 casas decimais.</string>
 
     <!-- T07 Linha do Tempo Vertical -->
-    <string name="t07_timeline_delta_label">Variação vs. anterior: %1$s ng/mL</string>
+    <string name="t07_timeline_delta_label">Variação: %1$s ng/mL</string>
     <string name="t07_latest_exam_badge">Mais recente</string>
 
     <!-- T08 e T12 Validação de Domínio -->
@@ -351,14 +351,10 @@
     <string name="t17_architecture_title">Funcionamento offline, criptografia e sincronização E2EE</string>
     <string name="t17_architecture_body">• Offline-first: todas as funções operam localmente no aparelho sem exigir conta ou conexão com a internet.\n• Criptografia local: os dados são armazenados em banco SQLCipher cifrado com AES-256, chaves protegidas pelo Android Keystore e preferências cifradas via Google Tink AEAD.\n• Sincronização E2EE opcional: caso opte por conectar o Google Drive, backups cifrados ponta a ponta são gravados exclusivamente na sua pasta oculta appDataFolder.</string>
     <string name="t17_legal_title">Privacidade e termos de uso</string>
-    <string name="t17_legal_body">• Métricas de uso opcionais (opt-in): o Firebase Analytics vem desativado por padrão desde a inicialização. A adesão é voluntária em Ajustes e pode ser revogada a qualquer momento sem prejudicar o uso do app. Nenhum dado clínico, valor de PSA, texto digitado ou identificador da conta Google é enviado.\n• Exportação consciente: relatórios PDF são gerados localmente e só saem do cofre cifrado quando você decide compartilhá-los.\n• Termos de uso: você mantém total propriedade dos seus dados e a responsabilidade de conferir os valores com os laudos originais e discutir todos os achados com seu médico.</string>
+    <string name="t17_legal_body">• Telemetria técnica: métricas agregadas e não clínicas de utilização (Firebase Analytics) são ativadas por padrão, sem publicidade ou AD_ID. Nenhum dado clínico, valor de PSA, texto digitado, conteúdo do cofre ou identificador da conta Google é enviado.\n• Exportação consciente: relatórios PDF são gerados localmente e só saem do cofre cifrado quando você decide compartilhá-los.\n• Termos de uso: você mantém total propriedade dos seus dados e a responsabilidade de conferir os valores com os laudos originais e discutir todos os achados com seu médico.</string>
 
-    <!-- T15 Estatísticas de Uso Opcionais (Firebase Analytics Opt-In) -->
-    <string name="t15_analytics_title">Estatísticas de uso (opcional)</string>
-    <string name="t15_analytics_desc">Desativado por padrão. Caso você opte por ativar, apenas métricas agregadas não clínicas são enviadas via Firebase Analytics. Nenhum valor de PSA, histórico clínico, texto digitado ou conta Google é coletado, e você pode desativar a qualquer momento.</string>
-    <string name="t15_analytics_toggle_label">Compartilhar estatísticas anônimas de uso</string>
-    <string name="t17_analytics_status_enabled">Estatísticas de uso (Firebase Analytics): Ativadas (opt-in)</string>
-    <string name="t17_analytics_status_disabled">Estatísticas de uso (Firebase Analytics): Desativadas (padrão)</string>
+    <!-- T17 Status de Telemetria Técnica -->
+    <string name="t17_analytics_status_enabled">Telemetria técnica (Firebase Analytics): Ativada por padrão (não clínica, sem anúncios)</string>
     <string name="t17_licensing_title">Licenciamento e contato comercial</string>
     <string name="t17_licensing_body">• Código próprio: licenciado sob a PolyForm Noncommercial License 1.0.0 (uso estritamente não comercial).\n• Licença comercial: uso ou distribuição comercial requer licença comercial separada (termos atualmente em definição, tratada manualmente fora do aplicativo, sem pagamentos in-app ou paywall).</string>
     <string name="t17_licensing_polyform_link">Ler PolyForm Noncommercial 1.0.0</string>

@@ -1,6 +1,8 @@
 package com.prostatetracker.app.state
 
+import android.app.PendingIntent
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.room.withTransaction
@@ -104,6 +106,14 @@ import java.util.concurrent.atomic.AtomicInteger
 import javax.crypto.AEADBadTagException
 import javax.inject.Inject
 
+enum class PendingSyncAuthAction {
+    CONNECT_AND_SYNC,
+    MANUAL_SYNC,
+    ENABLE_SYNC,
+    UNLOCK_OR_SETUP_VAULT,
+    RESET_REMOTE_VAULT,
+}
+
 /**
  * Estado do diálogo de confirmação explícita pós-exame (`D-B3` Opção B).
  */
@@ -154,6 +164,7 @@ data class MainUiState(
     val pendingExamLinkConfirmation: PendingExamLinkConfirmation? = null,
     val pendingAgendaConflicts: List<SyncConflictLogEntity> = emptyList(),
     val pendingOpenAgendaFromNotification: Boolean = false,
+    val pendingGoogleAuthResolution: PendingIntent? = null,
     val personalAttentionEvaluation: PersonalAttentionEvaluation = PersonalAttentionEvaluation(
         isActive = false,
         configuredThresholdNgMl = null,
@@ -246,7 +257,11 @@ class MainViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val clinicalEvaluationMutex = Mutex()
+    private val syncAuthContinuationMutex = Mutex()
     private val suppressObserveRecalcCount = AtomicInteger(0)
+
+    @Volatile
+    private var pendingSyncAuthAction: PendingSyncAuthAction = PendingSyncAuthAction.CONNECT_AND_SYNC
 
     private val _uiState = MutableStateFlow(
         MainUiState(
@@ -276,7 +291,7 @@ class MainViewModel @Inject constructor(
             preferencesRepository.preferences.collect { prefs ->
                 sessionLockManager.updateBiometricEnabled(prefs.biometricEnabled)
                 sessionLockManager.updateLockTimeoutSeconds(prefs.lockTimeoutSeconds)
-                analyticsTracker.applyOptInState(prefs.analyticsOptInEnabled)
+                analyticsTracker.applyOptInState(true)
                 val derivedSync = when {
                     !prefs.syncEnabled -> PtSyncState.Offline
                     prefs.lastSyncEpochMillis != null -> PtSyncState.Synced(
@@ -1255,57 +1270,103 @@ class MainViewModel @Inject constructor(
         }
     }
 
+    fun prepareConnectGoogleAccount() {
+        pendingSyncAuthAction = PendingSyncAuthAction.CONNECT_AND_SYNC
+    }
+
     fun onGoogleAccountAuthorized(
         accountLabel: String?,
         accessToken: String? = null,
     ) {
         viewModelScope.launch {
-            val label = accountLabel?.trim()?.takeIf { it.isNotEmpty() }
-                ?: _uiState.value.preferences.googleAccountEmail?.takeIf { it.isNotBlank() }
-                ?: appContext.getString(R.string.sync_account_connected_fallback)
-
-            withContext(Dispatchers.IO) {
-                preferencesRepository.setSyncConfiguration(
-                    syncEnabled = true,
-                    googleAccountEmail = label,
-                    lastSyncEpochMillis = _uiState.value.preferences.lastSyncEpochMillis,
+            syncAuthContinuationMutex.withLock {
+                val actionToResume = pendingSyncAuthAction
+                pendingSyncAuthAction = PendingSyncAuthAction.CONNECT_AND_SYNC
+                Log.i(
+                    TAG_SYNC_AUTH,
+                    "step=8_vm_authorized action=$actionToResume hasToken=${!accessToken.isNullOrBlank()} hasLabel=${!accountLabel.isNullOrBlank()}",
                 )
-            }
 
-            val resolvedToken = accessToken?.takeIf { it.isNotBlank() } ?: run {
-                when (val authState = withContext(Dispatchers.IO) { driveAuthorizationProvider.getAuthorizationState() }) {
-                    is DriveAuthState.Authorized -> authState.accessToken
-                    is DriveAuthState.ResolutionRequired -> {
-                        val msg = appContext.getString(R.string.sync_oauth_resolution_required)
-                        _uiState.update { it.copy(syncState = PtSyncState.Error, syncErrorMessage = msg, statusMessage = msg) }
-                        return@launch
-                    }
-                    is DriveAuthState.Unauthorized -> {
-                        val msg = appContext.getString(R.string.sync_oauth_unauthorized)
-                        _uiState.update { it.copy(syncState = PtSyncState.Error, syncErrorMessage = msg, statusMessage = msg) }
-                        return@launch
-                    }
-                    is DriveAuthState.NotConfigured -> {
-                        val msg = appContext.getString(R.string.sync_oauth_not_configured)
-                        _uiState.update { it.copy(syncState = PtSyncState.Offline, syncErrorMessage = null, statusMessage = msg) }
-                        return@launch
+                _uiState.update {
+                    it.copy(
+                        syncState = PtSyncState.Syncing,
+                        syncErrorMessage = null,
+                        statusMessage = appContext.getString(R.string.sync_work_enqueued),
+                    )
+                }
+
+                val label = accountLabel?.trim()?.takeIf { it.isNotEmpty() }
+                    ?: _uiState.value.preferences.googleAccountEmail?.takeIf { it.isNotBlank() }
+                    ?: appContext.getString(R.string.sync_account_connected_fallback)
+
+                withContext(Dispatchers.IO) {
+                    preferencesRepository.setSyncConfiguration(
+                        syncEnabled = true,
+                        googleAccountEmail = label,
+                        lastSyncEpochMillis = _uiState.value.preferences.lastSyncEpochMillis,
+                    )
+                }
+
+                if (!accessToken.isNullOrBlank()) {
+                    driveAuthorizationProvider.cacheSessionAccessToken(accessToken)
+                }
+                val resolvedToken = accessToken?.takeIf { it.isNotBlank() } ?: run {
+                    when (val authState = withContext(Dispatchers.IO) { driveAuthorizationProvider.getAuthorizationState() }) {
+                        is DriveAuthState.Authorized -> authState.accessToken
+                        is DriveAuthState.ResolutionRequired -> {
+                            handleAuthResolutionRequired(authState.pendingIntent, actionToResume)
+                            return@withLock
+                        }
+                        is DriveAuthState.Unauthorized -> {
+                            val msg = appContext.getString(R.string.sync_oauth_unauthorized)
+                            _uiState.update { it.copy(syncState = PtSyncState.Error, syncErrorMessage = msg, statusMessage = msg) }
+                            return@withLock
+                        }
+                        is DriveAuthState.NotConfigured -> {
+                            val msg = appContext.getString(R.string.sync_oauth_not_configured)
+                            _uiState.update { it.copy(syncState = PtSyncState.Offline, syncErrorMessage = null, statusMessage = msg) }
+                            return@withLock
+                        }
                     }
                 }
-            }
 
-            if (!inspectAndPrepareVaultForSync(resolvedToken)) return@launch
-            enqueueDriveSyncWorker()
-            _uiState.update {
-                it.copy(
-                    syncState = PtSyncState.Syncing,
-                    syncErrorMessage = null,
-                    statusMessage = appContext.getString(R.string.sync_work_enqueued),
-                )
+                when (actionToResume) {
+                    PendingSyncAuthAction.RESET_REMOTE_VAULT -> {
+                        Log.i(TAG_SYNC_AUTH, "step=9_resume_reset_remote_vault")
+                        resetRemoteVaultAndResync()
+                        return@withLock
+                    }
+                    PendingSyncAuthAction.UNLOCK_OR_SETUP_VAULT -> {
+                        Log.i(TAG_SYNC_AUTH, "step=9_resume_unlock_or_setup_vault")
+                        requestUnlockOrSetupVault()
+                        return@withLock
+                    }
+                    PendingSyncAuthAction.CONNECT_AND_SYNC,
+                    PendingSyncAuthAction.MANUAL_SYNC,
+                    PendingSyncAuthAction.ENABLE_SYNC,
+                    -> {
+                        Log.i(TAG_SYNC_AUTH, "step=9_inspect_and_prepare_vault action=$actionToResume")
+                        if (!inspectAndPrepareVaultForSync(resolvedToken)) {
+                            Log.i(TAG_SYNC_AUTH, "step=9_vault_prompt_or_error_displayed")
+                            return@withLock
+                        }
+                        if (!enqueueDriveSyncWorker()) return@withLock
+                        _uiState.update {
+                            it.copy(
+                                syncState = PtSyncState.Syncing,
+                                syncErrorMessage = null,
+                                statusMessage = appContext.getString(R.string.sync_work_enqueued),
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 
     fun onGoogleAuthorizationFailed(errorDetail: String) {
+        pendingSyncAuthAction = PendingSyncAuthAction.CONNECT_AND_SYNC
+        Log.w(TAG_SYNC_AUTH, "step=8_vm_auth_failed")
         _uiState.update {
             it.copy(
                 syncState = PtSyncState.Error,
@@ -1316,6 +1377,8 @@ class MainViewModel @Inject constructor(
     }
 
     fun onGoogleAuthorizationCancelled() {
+        pendingSyncAuthAction = PendingSyncAuthAction.CONNECT_AND_SYNC
+        Log.i(TAG_SYNC_AUTH, "step=8_vm_auth_cancelled")
         val prefs = _uiState.value.preferences
         val fallbackState = if (prefs.syncEnabled && prefs.lastSyncEpochMillis != null) {
             PtSyncState.Synced(formatSyncTime(prefs.lastSyncEpochMillis!!))
@@ -1341,6 +1404,7 @@ class MainViewModel @Inject constructor(
                     wm.cancelUniqueWork(DriveSyncWorker.UNIQUE_WORK_PERIODIC)
                 }
                 inMemorySyncKeySession.clear()
+                driveAuthorizationProvider.clearSessionAccessToken()
                 syncDao.getSyncMetadata()?.let { existing ->
                     syncDao.upsertSyncMetadata(
                         existing.copy(
@@ -1420,8 +1484,9 @@ class MainViewModel @Inject constructor(
 
             when (authState) {
                 is DriveAuthState.Authorized -> {
+                    _uiState.update { it.copy(syncState = PtSyncState.Syncing, syncErrorMessage = null) }
                     if (!inspectAndPrepareVaultForSync(authState.accessToken)) return@launch
-                    enqueueDriveSyncWorker()
+                    if (!enqueueDriveSyncWorker()) return@launch
                     _uiState.update {
                         it.copy(
                             syncState = PtSyncState.Syncing,
@@ -1431,14 +1496,7 @@ class MainViewModel @Inject constructor(
                     }
                 }
                 is DriveAuthState.ResolutionRequired -> {
-                    val msg = appContext.getString(R.string.sync_oauth_resolution_required)
-                    _uiState.update {
-                        it.copy(
-                            syncState = PtSyncState.Error,
-                            syncErrorMessage = msg,
-                            statusMessage = msg,
-                        )
-                    }
+                    handleAuthResolutionRequired(authState.pendingIntent, PendingSyncAuthAction.ENABLE_SYNC)
                 }
                 is DriveAuthState.Unauthorized -> {
                     val msg = appContext.getString(R.string.sync_oauth_unauthorized)
@@ -1483,8 +1541,9 @@ class MainViewModel @Inject constructor(
             }
             when (authState) {
                 is DriveAuthState.Authorized -> {
+                    _uiState.update { it.copy(syncState = PtSyncState.Syncing, syncErrorMessage = null) }
                     if (!inspectAndPrepareVaultForSync(authState.accessToken)) return@launch
-                    enqueueDriveSyncWorker()
+                    if (!enqueueDriveSyncWorker()) return@launch
                     _uiState.update {
                         it.copy(
                             syncState = PtSyncState.Syncing,
@@ -1494,14 +1553,7 @@ class MainViewModel @Inject constructor(
                     }
                 }
                 is DriveAuthState.ResolutionRequired -> {
-                    val msg = appContext.getString(R.string.sync_oauth_resolution_required)
-                    _uiState.update {
-                        it.copy(
-                            syncState = PtSyncState.Error,
-                            syncErrorMessage = msg,
-                            statusMessage = msg,
-                        )
-                    }
+                    handleAuthResolutionRequired(authState.pendingIntent, PendingSyncAuthAction.MANUAL_SYNC)
                 }
                 is DriveAuthState.Unauthorized -> {
                     val msg = appContext.getString(R.string.sync_oauth_unauthorized)
@@ -1644,7 +1696,7 @@ class MainViewModel @Inject constructor(
             when (authState) {
                 is DriveAuthState.Authorized -> {
                     if (inspectAndPrepareVaultForSync(authState.accessToken)) {
-                        enqueueDriveSyncWorker()
+                        if (!enqueueDriveSyncWorker()) return@launch
                         _uiState.update {
                             it.copy(
                                 syncState = PtSyncState.Syncing,
@@ -1655,14 +1707,7 @@ class MainViewModel @Inject constructor(
                     }
                 }
                 is DriveAuthState.ResolutionRequired -> {
-                    val msg = appContext.getString(R.string.sync_oauth_resolution_required)
-                    _uiState.update {
-                        it.copy(
-                            syncState = PtSyncState.Error,
-                            syncErrorMessage = msg,
-                            statusMessage = msg,
-                        )
-                    }
+                    handleAuthResolutionRequired(authState.pendingIntent, PendingSyncAuthAction.UNLOCK_OR_SETUP_VAULT)
                 }
                 is DriveAuthState.Unauthorized -> {
                     val msg = appContext.getString(R.string.sync_oauth_unauthorized)
@@ -2043,14 +2088,14 @@ class MainViewModel @Inject constructor(
                 syncDao.upsertSyncMetadata(
                     SyncMetadataEntity(
                         deviceId = localDeviceId,
-                        syncStatus = SyncStatus.IDLE_SYNCED.name,
+                        syncStatus = SyncStatus.SYNCING.name,
                     ),
                 )
-            } else if (existingMeta.syncStatus == SyncStatus.DISABLED.name) {
+            } else {
                 syncDao.upsertSyncMetadata(
                     existingMeta.copy(
                         deviceId = localDeviceId,
-                        syncStatus = SyncStatus.IDLE_SYNCED.name,
+                        syncStatus = SyncStatus.SYNCING.name,
                         lastErrorCode = null,
                     ),
                 )
@@ -2058,14 +2103,31 @@ class MainViewModel @Inject constructor(
             true
         }
 
-    private fun enqueueDriveSyncWorker() {
-        runCatching {
+    private fun enqueueDriveSyncWorker(): Boolean {
+        val outcome = runCatching {
             WorkManager.getInstance(appContext).enqueueUniqueWork(
                 DriveSyncWorker.UNIQUE_WORK_MANUAL,
                 ExistingWorkPolicy.REPLACE,
                 DriveSyncWorker.buildManualWorkRequest(),
             )
         }
+        if (outcome.isFailure) {
+            val err = outcome.exceptionOrNull()
+            val detail = err?.localizedMessage?.takeIf { it.isNotBlank() }
+                ?: err?.javaClass?.simpleName
+                ?: "WORKMANAGER_ENQUEUE_ERROR"
+            Log.w(TAG_SYNC_AUTH, "step=10_worker_enqueue_failed type=${err?.javaClass?.simpleName}")
+            _uiState.update {
+                it.copy(
+                    syncState = PtSyncState.Error,
+                    syncErrorMessage = detail,
+                    statusMessage = detail,
+                )
+            }
+            return false
+        }
+        Log.i(TAG_SYNC_AUTH, "step=10_worker_enqueued_ok")
+        return true
     }
 
     fun clearSyncError() {
@@ -2076,6 +2138,37 @@ class MainViewModel @Inject constructor(
             PtSyncState.Offline
         }
         _uiState.update { it.copy(syncState = fallback, syncErrorMessage = null) }
+    }
+
+    fun consumePendingGoogleAuthResolution() {
+        _uiState.update { it.copy(pendingGoogleAuthResolution = null) }
+    }
+
+    private fun handleAuthResolutionRequired(
+        pendingIntent: PendingIntent?,
+        originAction: PendingSyncAuthAction = PendingSyncAuthAction.MANUAL_SYNC,
+    ) {
+        if (pendingIntent != null) {
+            pendingSyncAuthAction = originAction
+            Log.i(TAG_SYNC_AUTH, "step=3_emit_resolution_required action=$originAction")
+            _uiState.update {
+                it.copy(
+                    pendingGoogleAuthResolution = pendingIntent,
+                    syncErrorMessage = null,
+                    statusMessage = null,
+                )
+            }
+        } else {
+            val msg = appContext.getString(R.string.sync_oauth_resolution_required)
+            Log.w(TAG_SYNC_AUTH, "step=3_resolution_missing_pending_intent action=$originAction")
+            _uiState.update {
+                it.copy(
+                    syncState = PtSyncState.Error,
+                    syncErrorMessage = msg,
+                    statusMessage = msg,
+                )
+            }
+        }
     }
 
     /**
@@ -2250,14 +2343,7 @@ class MainViewModel @Inject constructor(
                     }
                 }
                 is DriveAuthState.ResolutionRequired -> {
-                    val msg = appContext.getString(R.string.sync_oauth_resolution_required)
-                    _uiState.update {
-                        it.copy(
-                            syncState = PtSyncState.Error,
-                            syncErrorMessage = msg,
-                            statusMessage = msg,
-                        )
-                    }
+                    handleAuthResolutionRequired(authState.pendingIntent, PendingSyncAuthAction.RESET_REMOTE_VAULT)
                 }
                 is DriveAuthState.Unauthorized -> {
                     val msg = appContext.getString(R.string.sync_oauth_unauthorized)
@@ -2295,6 +2381,7 @@ class MainViewModel @Inject constructor(
                 // B2-INFO-02: cancela 100% dos jobs de notificação da Agenda e limpa tabelas/preferências
                 agendaNotificationScheduler.cancelAllAgendaNotifications()
                 inMemorySyncKeySession.clear()
+                driveAuthorizationProvider.clearSessionAccessToken()
                 agendaRepository.deleteAllAgendaData()
                 database.clearAllTables()
                 preferencesRepository.setBiometricEnabled(false)
@@ -2370,6 +2457,7 @@ class MainViewModel @Inject constructor(
     )
 
     companion object {
+        private const val TAG_SYNC_AUTH = "PtSyncAuth"
         private const val MIN_VAULT_PASSPHRASE_LENGTH = 8
         private val ALLOWED_LANGUAGE_TAGS = setOf("", "pt-BR", "en")
         private val ALLOWED_LOCK_TIMEOUT_SECONDS = setOf(0, 30, 60, 300)

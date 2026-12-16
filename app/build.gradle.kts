@@ -16,10 +16,10 @@ android {
 
     defaultConfig {
         applicationId = "com.prostatetracker.app"
-        minSdk = 30
+        minSdk = 28
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0.0-v1"
+        versionName = "v1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -32,14 +32,12 @@ android {
         create("personal") {
             dimension = "distribution"
             applicationIdSuffix = ".personal"
-            versionNameSuffix = "-personal"
             buildConfigField("Boolean", "CLINICAL_ENGINE_ENABLED", "true")
             buildConfigField("String", "DISTRIBUTION_FLAVOR_LABEL", "\"Personal\"")
         }
         create("storeNeutral") {
             dimension = "distribution"
             applicationIdSuffix = ".neutral"
-            versionNameSuffix = "-neutral"
             buildConfigField("Boolean", "CLINICAL_ENGINE_ENABLED", "false")
             buildConfigField("String", "DISTRIBUTION_FLAVOR_LABEL", "\"Store Neutral\"")
         }

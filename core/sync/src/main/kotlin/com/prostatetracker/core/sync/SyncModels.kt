@@ -1,11 +1,13 @@
-﻿package com.prostatetracker.core.sync
+package com.prostatetracker.core.sync
 
+import android.accounts.Account
 import android.app.PendingIntent
 import android.content.Context
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.Scope
+import com.prostatetracker.core.security.SecurePreferencesStore
 import com.prostatetracker.core.database.entity.AgendaEventAuditEntity
 import com.prostatetracker.core.database.entity.AgendaEventEntity
 import com.prostatetracker.core.database.entity.ClinicalConditionEntity
@@ -1087,8 +1089,16 @@ interface DriveAuthorizationProvider {
 
     suspend fun getAuthorizationState(): DriveAuthState
 
+    fun cacheSessionAccessToken(
+        accessToken: String,
+        ttlMillis: Long = DEFAULT_SESSION_TOKEN_TTL_MS,
+    ) {}
+
+    fun clearSessionAccessToken() {}
+
     companion object {
         const val DRIVE_APPDATA_SCOPE = "https://www.googleapis.com/auth/drive.appdata"
+        const val DEFAULT_SESSION_TOKEN_TTL_MS = 45 * 60_000L
     }
 }
 
@@ -1105,18 +1115,52 @@ interface SyncKeySessionProvider {
  * usando exclusivamente o escopo `https://www.googleapis.com/auth/drive.appdata`.
  *
  * - NUNCA utiliza credenciais OAuth nem client IDs fictícios.
+ * - Mantém cache estritamente em memória (nunca em disco) do token de sessão recém-autorizado
+ *   e vincula `setAccount(Account(email, "com.google"))` quando há e-mail salvo, evitando
+ *   `AUTH_RESOLUTION_REQUIRED` em aparelhos com múltiplas contas Google.
  * - Quando sem credencial/token ou sem Google Play Services, retorna `DriveAuthState.NotConfigured`
  *   ou `DriveAuthState.Unauthorized` sem quebrar a operação 100% offline.
  */
 class GoogleDriveAuthorizationBridge(
     private val context: Context,
+    private val securePreferencesStore: SecurePreferencesStore? = null,
+    private val clock: () -> Long = { System.currentTimeMillis() },
 ) : DriveAuthorizationProvider {
 
+    @Volatile
+    private var cachedAccessToken: String? = null
+
+    @Volatile
+    private var cachedTokenExpiresAtMs: Long = 0L
+
+    override fun cacheSessionAccessToken(accessToken: String, ttlMillis: Long) {
+        if (accessToken.isBlank()) return
+        cachedAccessToken = accessToken
+        cachedTokenExpiresAtMs = clock() + ttlMillis.coerceAtLeast(60_000L)
+    }
+
+    override fun clearSessionAccessToken() {
+        cachedAccessToken = null
+        cachedTokenExpiresAtMs = 0L
+    }
+
     override suspend fun getAuthorizationState(): DriveAuthState {
+        val sessionToken = cachedAccessToken
+        if (!sessionToken.isNullOrBlank() && clock() < cachedTokenExpiresAtMs) {
+            return DriveAuthState.Authorized(accessToken = sessionToken)
+        }
+
+        val savedAccountEmail = runCatching {
+            securePreferencesStore?.currentPreferences()?.googleAccountEmail?.trim()
+        }.getOrNull()?.takeIf { it.contains("@") && !it.contains(" ") }
+
         return try {
-            val request = AuthorizationRequest.builder()
+            val requestBuilder = AuthorizationRequest.builder()
                 .setRequestedScopes(listOf(Scope(DriveAuthorizationProvider.DRIVE_APPDATA_SCOPE)))
-                .build()
+            if (savedAccountEmail != null) {
+                requestBuilder.setAccount(Account(savedAccountEmail, "com.google"))
+            }
+            val request = requestBuilder.build()
 
             val client = Identity.getAuthorizationClient(context)
             suspendCancellableCoroutine { continuation ->
@@ -1124,9 +1168,12 @@ class GoogleDriveAuthorizationBridge(
                     .addOnSuccessListener { result ->
                         val state = when {
                             result.hasResolution() -> DriveAuthState.ResolutionRequired(result.pendingIntent)
-                            !result.accessToken.isNullOrBlank() -> DriveAuthState.Authorized(
-                                accessToken = result.accessToken!!,
-                            )
+                            !result.accessToken.isNullOrBlank() -> {
+                                cacheSessionAccessToken(result.accessToken!!)
+                                DriveAuthState.Authorized(
+                                    accessToken = result.accessToken!!,
+                                )
+                            }
                             else -> DriveAuthState.Unauthorized("Google Drive access token unavailable")
                         }
                         if (continuation.isActive) {

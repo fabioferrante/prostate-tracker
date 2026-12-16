@@ -12,10 +12,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.foundation.Image
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -119,7 +118,9 @@ import com.prostatetracker.core.designsystem.components.PtSecondaryButton
 import com.prostatetracker.core.designsystem.components.PtSyncBadge
 import com.prostatetracker.core.designsystem.components.PtSyncState
 import com.prostatetracker.core.designsystem.components.PtTextActionButton
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 import com.prostatetracker.core.model.GuidelineProfile
 import com.prostatetracker.core.model.personal.PersonalThresholdValidationError
 import com.prostatetracker.core.security.ThemeMode as SecurityThemeMode
@@ -319,7 +320,6 @@ fun T15SettingsScreen(
     onSetAgendaLeadDays: (Int) -> Unit = {},
     onSetAgendaNotificationTime: (Int, Int) -> Unit = { _, _ -> },
     onSetAgendaStrictLockscreenPrivacy: (Boolean) -> Unit = {},
-    onSetAnalyticsOptInEnabled: (Boolean) -> Unit = {},
     onResolveAgendaConflict: (String, Boolean) -> Unit = { _, _ -> },
     onWipeAllData: () -> Unit,
     modifier: Modifier = Modifier,
@@ -526,25 +526,10 @@ fun T15SettingsScreen(
 
                 Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
                 val showDisableButton = uiState.preferences.personalIndicatorEnabled || personalEnabledDraft
-                val reducedMotion = remember(context) {
-                    runCatching {
-                        Settings.Global.getFloat(
-                            context.contentResolver,
-                            Settings.Global.ANIMATOR_DURATION_SCALE,
-                            1f,
-                        ) == 0f
-                    }.getOrDefault(false)
-                }
+                val reducedMotion = rememberReducedMotion()
                 val splitProgress by animateFloatAsState(
                     targetValue = if (showDisableButton) 1f else 0f,
-                    animationSpec = if (reducedMotion) {
-                        snap()
-                    } else {
-                        tween(
-                            durationMillis = 280,
-                            easing = FastOutSlowInEasing,
-                        )
-                    },
+                    animationSpec = PtMotionTokens.cardFloatSpec(reducedMotion),
                     label = "personalIndicatorSplitProgress",
                 )
                 val gap = PtTheme.spacing.sm
@@ -864,7 +849,8 @@ fun T15SettingsScreen(
             val isConnected = connectedAccount != null || uiState.preferences.syncEnabled
             val hasSyncError = uiState.syncState == PtSyncState.Error || !uiState.syncErrorMessage.isNullOrBlank()
 
-            PtCard {
+            val isReducedMotionSync = rememberReducedMotion()
+            PtCard(animateSize = true) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -888,38 +874,49 @@ fun T15SettingsScreen(
 
                 Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
 
-                if (hasSyncError) {
-                    val isAeadBadTag = uiState.syncErrorMessage?.contains("AEAD_BAD_TAG", ignoreCase = true) == true
-                    PtClinicalBanner(
-                        variant = PtBannerVariant.ERROR,
-                        title = stringResource(R.string.sync_auth_error_title),
-                        description = if (isAeadBadTag) {
-                            stringResource(R.string.sync_aead_bad_tag_explanation)
-                        } else {
-                            uiState.syncErrorMessage
-                                ?: uiState.statusMessage
-                                ?: stringResource(CoreUiR.string.sync_error_description)
-                        },
-                        actionLabel = stringResource(CoreUiR.string.sync_retry),
-                        onActionClick = if (isConnected) onManualSync else onConnectGoogleAccount,
-                    )
-                    if (isAeadBadTag) {
-                        Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-                        PtPrimaryButton(
-                            text = stringResource(R.string.sync_unlock_with_passphrase_action),
-                            leadingIcon = Icons.Outlined.Key,
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = onRequestUnlockOrSetupVault,
+                AnimatedVisibility(
+                    visible = hasSyncError,
+                    enter = PtMotionTokens.expandFadeEnter(isReducedMotionSync),
+                    exit = PtMotionTokens.shrinkFadeExit(isReducedMotionSync),
+                ) {
+                    Column {
+                        val isAeadBadTag = uiState.syncErrorMessage?.contains("AEAD_BAD_TAG", ignoreCase = true) == true
+                        val isAuthError = uiState.syncErrorMessage?.let { msg ->
+                            msg.contains("AUTH_", ignoreCase = true) ||
+                                msg.contains("HTTP_401", ignoreCase = true) ||
+                                msg.contains("HTTP_403", ignoreCase = true)
+                        } == true
+                        PtClinicalBanner(
+                            variant = PtBannerVariant.ERROR,
+                            title = stringResource(R.string.sync_auth_error_title),
+                            description = if (isAeadBadTag) {
+                                stringResource(R.string.sync_aead_bad_tag_explanation)
+                            } else {
+                                uiState.syncErrorMessage
+                                    ?: uiState.statusMessage
+                                    ?: stringResource(CoreUiR.string.sync_error_description)
+                            },
+                            actionLabel = stringResource(CoreUiR.string.sync_retry),
+                            onActionClick = if (!isConnected || isAuthError) onConnectGoogleAccount else onManualSync,
                         )
+                        if (isAeadBadTag) {
+                            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+                            PtPrimaryButton(
+                                text = stringResource(R.string.sync_unlock_with_passphrase_action),
+                                leadingIcon = Icons.Outlined.Key,
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = onRequestUnlockOrSetupVault,
+                            )
+                            Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+                            PtSecondaryButton(
+                                text = stringResource(R.string.sync_reset_remote_action),
+                                leadingIcon = Icons.Outlined.CloudSync,
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = { showResetRemoteVaultConfirm = true },
+                            )
+                        }
                         Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-                        PtSecondaryButton(
-                            text = stringResource(R.string.sync_reset_remote_action),
-                            leadingIcon = Icons.Outlined.CloudSync,
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = { showResetRemoteVaultConfirm = true },
-                        )
                     }
-                    Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
                 }
 
                 if (!isConnected) {
@@ -1121,42 +1118,6 @@ fun T15SettingsScreen(
                         leadingIcon = Icons.Outlined.Info,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onOpenAboutTransparency,
-                    )
-                }
-            }
-        }
-
-        // Métricas agregadas voluntárias (Firebase Analytics — opt-in desativado por padrão)
-        item {
-            PtCard {
-                Text(
-                    text = stringResource(R.string.t15_analytics_title),
-                    style = PtTheme.typography.titleLarge,
-                    color = colors.onSurface,
-                )
-                Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
-                Text(
-                    text = stringResource(R.string.t15_analytics_desc),
-                    style = PtTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.t15_analytics_toggle_label),
-                        style = PtTheme.typography.bodyMedium,
-                        color = colors.onSurface,
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(end = PtTheme.spacing.sm),
-                    )
-                    Switch(
-                        checked = uiState.preferences.analyticsOptInEnabled,
-                        onCheckedChange = onSetAnalyticsOptInEnabled,
                     )
                 }
             }
@@ -1794,13 +1755,7 @@ fun T17AboutTransparencyScreen(
             )
             Spacer(modifier = Modifier.height(PtTheme.spacing.xs))
             Text(
-                text = stringResource(
-                    if (uiState.preferences.analyticsOptInEnabled) {
-                        R.string.t17_analytics_status_enabled
-                    } else {
-                        R.string.t17_analytics_status_disabled
-                    },
-                ),
+                text = stringResource(R.string.t17_analytics_status_enabled),
                 style = PtTheme.typography.labelMedium,
                 color = colors.primary,
             )
@@ -1922,6 +1877,7 @@ private fun ThemeSplitSelector(
     modifier: Modifier = Modifier,
 ) {
     val colors = PtTheme.colors
+    val isReducedMotion = rememberReducedMotion()
     val options: List<Triple<SecurityThemeMode, String, ImageVector>> = listOf(
         Triple(SecurityThemeMode.SYSTEM, stringResource(R.string.app_theme_system), Icons.Outlined.BrightnessAuto),
         Triple(SecurityThemeMode.LIGHT, stringResource(R.string.app_theme_light), Icons.Outlined.LightMode),
@@ -1956,8 +1912,21 @@ private fun ThemeSplitSelector(
                 )
                 else -> RoundedCornerShape(innerRadius)
             }
-            val bgColor = if (isSelected) colors.primaryContainer else unselectedBg
-            val contentColor = if (isSelected) colors.onPrimaryContainer else colors.onSurfaceVariant
+            val bgColor by animateColorAsState(
+                targetValue = if (isSelected) colors.primaryContainer else unselectedBg,
+                animationSpec = PtMotionTokens.controlColorSpec(isReducedMotion),
+                label = "theme_split_bg_${mode.name}",
+            )
+            val contentColor by animateColorAsState(
+                targetValue = if (isSelected) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                animationSpec = PtMotionTokens.controlColorSpec(isReducedMotion),
+                label = "theme_split_fg_${mode.name}",
+            )
+            val iconTint by animateColorAsState(
+                targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
+                animationSpec = PtMotionTokens.controlColorSpec(isReducedMotion),
+                label = "theme_split_icon_${mode.name}",
+            )
 
             Row(
                 modifier = Modifier
@@ -1975,7 +1944,7 @@ private fun ThemeSplitSelector(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = if (isSelected) colors.primary else contentColor,
+                    tint = iconTint,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(PtTheme.spacing.xs))

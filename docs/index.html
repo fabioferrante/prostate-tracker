@@ -115,13 +115,13 @@
           <li><strong>Funcionamento offline-first:</strong> todos os recursos operam localmente no aparelho sem exigir conta ou internet.</li>
           <li><strong>Criptografia no dispositivo:</strong> banco Room cifrado com SQLCipher (AES-256), chaves protegidas pelo Android Keystore, preferências cifradas com Google Tink AEAD, bloqueio biométrico opcional e proteção de tela (<code>FLAG_SECURE</code>).</li>
           <li><strong>Sincronização E2EE no Google Drive (opcional):</strong> quando autorizada pelo usuário via Google Identity, envia apenas backups cifrados ponta a ponta para a pasta oculta <code>appDataFolder</code> do próprio Google Drive do usuário (escopo exclusivo <code>drive.appdata</code>), com recuperação por senha ou chave de recuperação e resolução explícita de conflitos (<code>VersionVector</code>).</li>
-          <li><strong>Métricas de uso (opt-in):</strong> Firebase Analytics vem desativado por padrão e só coleta métricas técnicas agregadas se o usuário ativar voluntariamente em Ajustes — nunca coleta dados clínicos ou conta Google.</li>
+          <li><strong>Telemetria técnica (Firebase Analytics):</strong> em compilações vinculadas ao Firebase, coleta métricas técnicas agregadas de uso e estabilidade com identificador técnico de instância do SDK — nunca coleta dados clínicos, conta Google, <code>User ID</code> ou publicidade (inativa em builds sem <code>google-services.json</code>).</li>
         </ul>
         <ul data-lang="en">
           <li><strong>Offline-first operation:</strong> all features work locally on the device without requiring an account or internet connection.</li>
           <li><strong>On-device encryption:</strong> Room database encrypted with SQLCipher (AES-256), keys protected by Android Keystore, preferences encrypted via Google Tink AEAD, optional biometric lock, and screen protection (<code>FLAG_SECURE</code>).</li>
           <li><strong>Optional E2EE Google Drive sync:</strong> when enabled by the user via Google Identity, uploads only end-to-end encrypted backups to the hidden <code>appDataFolder</code> of the user's own Google Drive (exclusive <code>drive.appdata</code> scope), with passphrase/recovery-key unlock and explicit conflict resolution (<code>VersionVector</code>).</li>
-          <li><strong>Opt-in usage metrics:</strong> Firebase Analytics is disabled by default and collects only aggregated non-clinical usage metrics if voluntarily enabled in Settings — never clinical data or Google account identifiers.</li>
+          <li><strong>Technical telemetry (Firebase Analytics):</strong> in Firebase-linked builds, collects aggregated technical usage and stability metrics using the SDK's technical app-instance identifier — never clinical data, Google account identifiers, <code>User ID</code>, or ads (inactive in builds without <code>google-services.json</code>).</li>
         </ul>
       </section>
     </div>

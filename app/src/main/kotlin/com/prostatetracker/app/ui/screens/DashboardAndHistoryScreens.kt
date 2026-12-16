@@ -365,7 +365,7 @@ fun T04DashboardScreen(
                     criterionLabel = personalMarkerCriterion,
                 )
             }
-            PtCard {
+            PtCard(animateSize = true) {
                 Text(
                     text = stringResource(R.string.t04_chart_title),
                     style = PtTheme.typography.titleLarge,
@@ -746,7 +746,7 @@ fun T07HistoryScreen(
                         criterionLabel = personalMarkerCriterion,
                     )
                 }
-                PtCard {
+                PtCard(animateSize = true) {
                     PtLongitudinalChart(
                         points = points,
                         events = events,
@@ -777,7 +777,8 @@ fun T07HistoryScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(IntrinsicSize.Min),
+                    .height(IntrinsicSize.Min)
+                    .animateItem(),
             ) {
                 // Trilho vertical + nó circular da linha do tempo
                 Column(

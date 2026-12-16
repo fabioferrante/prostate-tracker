@@ -1,5 +1,7 @@
 package com.prostatetracker.app.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,7 +57,9 @@ import com.prostatetracker.core.designsystem.components.PtDataOriginBadge
 import com.prostatetracker.core.designsystem.components.PtPrimaryButton
 import com.prostatetracker.core.designsystem.components.PtSecondaryButton
 import com.prostatetracker.core.designsystem.components.PtTextActionButton
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 import com.prostatetracker.core.model.CalibrationStandard
 import com.prostatetracker.core.model.ImagingModality
 import com.prostatetracker.core.model.InterferenceType
@@ -308,24 +312,33 @@ fun T08ExamFormScreen(
 
             Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
 
-            if (isUndetectable) {
-                OutlinedTextField(
-                    value = detectionLimitText,
-                    onValueChange = { detectionLimitText = filterDecimalInput(it, maxFractionDigits = 4); validationError = null },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    label = { Text(stringResource(R.string.t08_detection_limit_label)) },
-                )
-            } else {
-                OutlinedTextField(
-                    value = psaTotalText,
-                    onValueChange = { psaTotalText = filterDecimalInput(it, maxFractionDigits = 4); validationError = null },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    label = { Text(stringResource(R.string.t08_psa_total_label, formatUnitLabel(selectedUnit))) },
-                )
+            val isReducedMotion = rememberReducedMotion()
+            AnimatedContent(
+                targetState = isUndetectable,
+                transitionSpec = {
+                    PtMotionTokens.fadeEnter(isReducedMotion) togetherWith PtMotionTokens.fadeExit(isReducedMotion)
+                },
+                label = "t08_undetectable_field_switch",
+            ) { undetectable ->
+                if (undetectable) {
+                    OutlinedTextField(
+                        value = detectionLimitText,
+                        onValueChange = { detectionLimitText = filterDecimalInput(it, maxFractionDigits = 4); validationError = null },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        label = { Text(stringResource(R.string.t08_detection_limit_label)) },
+                    )
+                } else {
+                    OutlinedTextField(
+                        value = psaTotalText,
+                        onValueChange = { psaTotalText = filterDecimalInput(it, maxFractionDigits = 4); validationError = null },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        label = { Text(stringResource(R.string.t08_psa_total_label, formatUnitLabel(selectedUnit))) },
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(PtTheme.spacing.sm))

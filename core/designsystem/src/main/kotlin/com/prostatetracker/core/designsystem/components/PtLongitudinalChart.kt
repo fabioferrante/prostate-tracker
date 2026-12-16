@@ -1,9 +1,11 @@
 package com.prostatetracker.core.designsystem.components
 
-import android.provider.Settings
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -45,14 +47,14 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.prostatetracker.core.designsystem.theme.PtMotion
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
@@ -126,17 +128,7 @@ fun PtLongitudinalChart(
     reducedMotionOverride: Boolean? = null,
 ) {
     val colors = PtTheme.colors
-    val context = LocalContext.current
-    val isReducedMotion = reducedMotionOverride ?: remember(context) {
-        val scale = runCatching {
-            Settings.Global.getFloat(
-                context.contentResolver,
-                Settings.Global.ANIMATOR_DURATION_SCALE,
-                1f,
-            )
-        }.getOrDefault(1f)
-        scale == 0f
-    }
+    val isReducedMotion = rememberReducedMotion(reducedMotionOverride)
 
     val shouldPulseLastPoint = !isReducedMotion && points.isNotEmpty()
     val pulseProgress: Float? = if (shouldPulseLastPoint) {
@@ -146,7 +138,7 @@ fun PtLongitudinalChart(
             targetValue = 1f,
             animationSpec = infiniteRepeatable(
                 animation = tween(
-                    durationMillis = PtMotion.CHART_LAST_POINT_PULSE_MS,
+                    durationMillis = PtMotionTokens.CHART_LAST_POINT_PULSE_MS,
                     easing = FastOutSlowInEasing,
                 ),
                 repeatMode = RepeatMode.Restart,
@@ -184,112 +176,163 @@ fun PtLongitudinalChart(
         events.firstOrNull { it.pointIndex == selectedIndex }
     }
 
+    // Preserva conteúdo anterior durante o recolhimento suave (shrink) para evitar corte abrupto
+    var lastNonBlankSubtitle by remember { mutableStateOf<String?>(null) }
+    if (!selectedPoint?.subtitle.isNullOrBlank()) {
+        lastNonBlankSubtitle = selectedPoint?.subtitle
+    }
+    var lastSelectedEvent by remember { mutableStateOf<PtChartClinicalEvent?>(null) }
+    if (selectedEvent != null) {
+        lastSelectedEvent = selectedEvent
+    }
+    var lastPersonalMarker by remember { mutableStateOf<PtChartPersonalMarker?>(null) }
+    if (selectedPersonalMarker != null) {
+        lastPersonalMarker = selectedPersonalMarker
+    }
+
+    val personalMarkerHaloAlpha by animateFloatAsState(
+        targetValue = if (selectedPersonalMarker != null) 0.22f else 0f,
+        animationSpec = PtMotionTokens.selectionFloatSpec(isReducedMotion),
+        label = "pt_chart_personal_marker_halo",
+    )
+
     // No modo bloqueado oncológico, qualquer linha de referência de rastreamento é estritamente suprimida.
     val effectiveReferenceLine = if (isOncologyBlockedMode) null else screeningReferenceLineValue
 
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .animateContentSize(animationSpec = PtMotionTokens.cardSizeSpec(isReducedMotion))
             .semantics(mergeDescendants = false) {
                 contentDescription = accessibleSummary
             },
         verticalArrangement = Arrangement.spacedBy(PtTheme.spacing.sm),
     ) {
         // Tooltip fixo no topo do gráfico para que o dedo jamais cubra o valor selecionado.
-        if (selectedPoint != null) {
-            val tooltipShape = RoundedCornerShape(10.dp)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(tooltipShape)
-                    .background(colors.surfaceContainerLow)
-                    .border(PtTheme.spacing.borderWidth, colors.outlineVariant, tooltipShape)
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(PtTheme.spacing.md),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
+        AnimatedVisibility(
+            visible = selectedPoint != null,
+            enter = PtMotionTokens.expandFadeEnter(isReducedMotion),
+            exit = PtMotionTokens.shrinkFadeExit(isReducedMotion),
+        ) {
+            if (selectedPoint != null) {
+                val tooltipShape = RoundedCornerShape(10.dp)
+                Row(
                     modifier = Modifier
-                        .size(10.dp)
-                        .clip(CircleShape)
-                        .background(colors.primary),
-                )
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                        .fillMaxWidth()
+                        .clip(tooltipShape)
+                        .background(colors.surfaceContainerLow)
+                        .border(PtTheme.spacing.borderWidth, colors.outlineVariant, tooltipShape)
+                        .animateContentSize(animationSpec = PtMotionTokens.cardSizeSpec(isReducedMotion))
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(PtTheme.spacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = selectedPoint.xLabel,
-                            style = PtTheme.typography.labelMedium,
-                            color = colors.onSurfaceVariant,
-                        )
-                        if (showDerivedSeries && selectedPoint.derivedFormatted != null) {
-                            Text(
-                                text = selectedPoint.derivedFormatted,
-                                style = PtTheme.typography.monoSmall,
-                                color = colors.secondary,
-                            )
-                        }
-                    }
-                    Text(
-                        text = selectedPoint.observedFormatted,
-                        style = PtTheme.typography.metricMedium,
-                        color = colors.onSurface,
+                    Box(
+                        modifier = Modifier
+                            .size(10.dp)
+                            .clip(CircleShape)
+                            .background(colors.primary),
                     )
-                    if (!selectedPoint.subtitle.isNullOrBlank()) {
-                        Text(
-                            text = selectedPoint.subtitle,
-                            style = PtTheme.typography.bodySmall,
-                            color = colors.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    if (selectedEvent != null) {
-                        Text(
-                            text = selectedEvent.label,
-                            style = PtTheme.typography.labelSmall,
-                            color = if (selectedEvent.isMethodologicalCaution) colors.caution else colors.secondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    if (selectedPersonalMarker != null) {
-                        Spacer(modifier = Modifier.height(4.dp))
-                        val markerBoxShape = RoundedCornerShape(8.dp)
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(markerBoxShape)
-                                .background(colors.primary.copy(alpha = if (colors.isDark) 0.14f else 0.08f))
-                                .border(
-                                    PtTheme.spacing.borderWidth,
-                                    colors.primary.copy(alpha = 0.35f),
-                                    markerBoxShape,
-                                )
-                                .padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = selectedPersonalMarker.title,
+                                text = selectedPoint.xLabel,
                                 style = PtTheme.typography.labelMedium,
-                                color = colors.primary,
-                            )
-                            Text(
-                                text = selectedPersonalMarker.variationDetail,
-                                style = PtTheme.typography.monoSmall,
-                                color = colors.onSurface,
-                            )
-                            Text(
-                                text = selectedPersonalMarker.criterionLabel,
-                                style = PtTheme.typography.labelSmall,
                                 color = colors.onSurfaceVariant,
                             )
+                            if (showDerivedSeries && selectedPoint.derivedFormatted != null) {
+                                Text(
+                                    text = selectedPoint.derivedFormatted,
+                                    style = PtTheme.typography.monoSmall,
+                                    color = colors.secondary,
+                                )
+                            }
+                        }
+                        Text(
+                            text = selectedPoint.observedFormatted,
+                            style = PtTheme.typography.metricMedium,
+                            color = colors.onSurface,
+                        )
+                        AnimatedVisibility(
+                            visible = !selectedPoint.subtitle.isNullOrBlank(),
+                            enter = PtMotionTokens.expandFadeEnter(isReducedMotion),
+                            exit = PtMotionTokens.shrinkFadeExit(isReducedMotion),
+                        ) {
+                            val subtitleText = selectedPoint.subtitle ?: lastNonBlankSubtitle.orEmpty()
+                            if (subtitleText.isNotBlank()) {
+                                Text(
+                                    text = subtitleText,
+                                    style = PtTheme.typography.bodySmall,
+                                    color = colors.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        AnimatedVisibility(
+                            visible = selectedEvent != null,
+                            enter = PtMotionTokens.expandFadeEnter(isReducedMotion),
+                            exit = PtMotionTokens.shrinkFadeExit(isReducedMotion),
+                        ) {
+                            val displayEvent = selectedEvent ?: lastSelectedEvent
+                            if (displayEvent != null) {
+                                Text(
+                                    text = displayEvent.label,
+                                    style = PtTheme.typography.labelSmall,
+                                    color = if (displayEvent.isMethodologicalCaution) colors.caution else colors.secondary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                        AnimatedVisibility(
+                            visible = selectedPersonalMarker != null,
+                            enter = PtMotionTokens.expandFadeEnter(isReducedMotion),
+                            exit = PtMotionTokens.shrinkFadeExit(isReducedMotion),
+                        ) {
+                            val displayMarker = selectedPersonalMarker ?: lastPersonalMarker
+                            if (displayMarker != null) {
+                                Column {
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    val markerBoxShape = RoundedCornerShape(8.dp)
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(markerBoxShape)
+                                            .background(colors.primary.copy(alpha = if (colors.isDark) 0.14f else 0.08f))
+                                            .border(
+                                                PtTheme.spacing.borderWidth,
+                                                colors.primary.copy(alpha = 0.35f),
+                                                markerBoxShape,
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                                    ) {
+                                        Text(
+                                            text = displayMarker.title,
+                                            style = PtTheme.typography.labelMedium,
+                                            color = colors.primary,
+                                        )
+                                        Text(
+                                            text = displayMarker.variationDetail,
+                                            style = PtTheme.typography.monoSmall,
+                                            color = colors.onSurface,
+                                        )
+                                        Text(
+                                            text = displayMarker.criterionLabel,
+                                            style = PtTheme.typography.labelSmall,
+                                            color = colors.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -356,7 +399,11 @@ fun PtLongitudinalChart(
 
                             if (hitMarkerEntry != null) {
                                 val chosen = hitMarkerEntry.first
-                                selectedPersonalMarkerExamId = chosen.id
+                                selectedPersonalMarkerExamId = if (selectedPersonalMarkerExamId == chosen.id) {
+                                    null
+                                } else {
+                                    chosen.id
+                                }
                                 internalSelectedId = chosen.id
                                 onPointSelected?.invoke(chosen)
                                 return@detectTapGestures
@@ -589,9 +636,9 @@ fun PtLongitudinalChart(
                             pathEffect = personalGuideDash,
                         )
 
-                        if (selectedPersonalMarkerExamId == point.id) {
+                        if (selectedPersonalMarkerExamId == point.id && personalMarkerHaloAlpha > 0f) {
                             drawCircle(
-                                color = colors.primary.copy(alpha = 0.22f),
+                                color = colors.primary.copy(alpha = personalMarkerHaloAlpha),
                                 radius = 8.dp.toPx(),
                                 center = markerCenter,
                             )

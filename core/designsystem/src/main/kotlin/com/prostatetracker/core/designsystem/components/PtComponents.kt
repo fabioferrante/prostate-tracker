@@ -1,8 +1,10 @@
 package com.prostatetracker.core.designsystem.components
 
-import android.provider.Settings
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -79,8 +81,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.prostatetracker.core.designsystem.theme.PtMotion
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 
 enum class PtCardVariant {
     PRIMARY,
@@ -98,10 +101,12 @@ fun PtCard(
     modifier: Modifier = Modifier,
     variant: PtCardVariant = PtCardVariant.PRIMARY,
     contentPadding: PaddingValues = PaddingValues(PtTheme.spacing.base),
+    animateSize: Boolean = false,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = PtTheme.colors
+    val isReducedMotion = if (animateSize) rememberReducedMotion() else true
     val containerColor = when (variant) {
         PtCardVariant.PRIMARY -> colors.surfaceContainer
         PtCardVariant.SECONDARY -> colors.surfaceContainerLow
@@ -141,6 +146,13 @@ fun PtCard(
     } else {
         Modifier
     }
+    val columnModifier = if (animateSize) {
+        contentBackgroundModifier
+            .animateContentSize(animationSpec = PtMotionTokens.cardSizeSpec(isReducedMotion))
+            .padding(contentPadding)
+    } else {
+        contentBackgroundModifier.padding(contentPadding)
+    }
 
     if (onClick != null) {
         Surface(
@@ -155,7 +167,7 @@ fun PtCard(
             shadowElevation = 0.dp,
         ) {
             Column(
-                modifier = contentBackgroundModifier.padding(contentPadding),
+                modifier = columnModifier,
                 content = content,
             )
         }
@@ -169,7 +181,7 @@ fun PtCard(
             shadowElevation = 0.dp,
         ) {
             Column(
-                modifier = contentBackgroundModifier.padding(contentPadding),
+                modifier = columnModifier,
                 content = content,
             )
         }
@@ -714,16 +726,27 @@ fun PtSyncBadge(
     onClick: (() -> Unit)? = null,
 ) {
     val colors = PtTheme.colors
-    val borderColor = when (state) {
+    val isReducedMotion = rememberReducedMotion()
+    val targetBorderColor = when (state) {
         PtSyncState.Error -> colors.error
         else -> colors.outlineVariant
     }
-    val textColor = when (state) {
+    val targetTextColor = when (state) {
         is PtSyncState.Synced -> colors.secondary
         PtSyncState.Syncing -> colors.primary
         PtSyncState.Offline -> colors.onSurfaceVariant
         PtSyncState.Error -> colors.error
     }
+    val borderColor by animateColorAsState(
+        targetValue = targetBorderColor,
+        animationSpec = PtMotionTokens.selectionColorSpec(isReducedMotion),
+        label = "pt_sync_badge_border",
+    )
+    val textColor by animateColorAsState(
+        targetValue = targetTextColor,
+        animationSpec = PtMotionTokens.selectionColorSpec(isReducedMotion),
+        label = "pt_sync_badge_text",
+    )
     val text = when (state) {
         is PtSyncState.Synced -> if (state.timeLabel.isNotBlank()) state.timeLabel else syncedLabel
         PtSyncState.Syncing -> syncingLabel
@@ -765,6 +788,7 @@ fun PtSyncBadge(
                 .clip(PtTheme.shapes.full)
                 .background(colors.surfaceContainerLow)
                 .border(PtTheme.spacing.borderWidth, borderColor, PtTheme.shapes.full)
+                .animateContentSize(animationSpec = PtMotionTokens.cardSizeSpec(isReducedMotion))
                 .padding(horizontal = PtTheme.spacing.md, vertical = PtTheme.spacing.xs),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(PtTheme.spacing.xs),
@@ -831,6 +855,7 @@ fun PtArchitecturalDock(
     agendaBadgeCount: Int = 0,
 ) {
     val colors = PtTheme.colors
+    val isReducedMotion = rememberReducedMotion()
     val items = listOf(
         Triple(PtDockDestination.DASHBOARD, dashboardLabel, Pair(Icons.Filled.Dashboard, Icons.Outlined.Dashboard)),
         Triple(PtDockDestination.HISTORY, historyLabel, Pair(Icons.Filled.History, Icons.Outlined.History)),
@@ -857,7 +882,21 @@ fun PtArchitecturalDock(
         ) {
             items.forEach { (destination, label, icons) ->
                 val isSelected = destination == selectedDestination
-                val itemColor = if (isSelected) colors.primary else colors.onSurfaceVariant
+                val itemColor by animateColorAsState(
+                    targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
+                    animationSpec = PtMotionTokens.selectionColorSpec(isReducedMotion),
+                    label = "pt_dock_item_color_${destination.name}",
+                )
+                val pillBgColor by animateColorAsState(
+                    targetValue = if (isSelected) colors.primaryContainer else Color.Transparent,
+                    animationSpec = PtMotionTokens.selectionColorSpec(isReducedMotion),
+                    label = "pt_dock_pill_bg_${destination.name}",
+                )
+                val indicatorFraction by animateFloatAsState(
+                    targetValue = if (isSelected) 0.46f else 0f,
+                    animationSpec = PtMotionTokens.selectionFloatSpec(isReducedMotion),
+                    label = "pt_dock_indicator_${destination.name}",
+                )
                 val icon = if (isSelected) icons.first else icons.second
                 val badgeCount = if (destination == PtDockDestination.AGENDA) agendaBadgeCount else 0
 
@@ -880,10 +919,10 @@ fun PtArchitecturalDock(
                 ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth(0.46f)
+                            .fillMaxWidth(indicatorFraction)
                             .height(2.dp)
                             .clip(RoundedCornerShape(bottomStart = 2.dp, bottomEnd = 2.dp))
-                            .background(if (isSelected) colors.primary else Color.Transparent),
+                            .background(if (indicatorFraction > 0.01f) colors.primary else Color.Transparent),
                     )
                     Column(
                         modifier = Modifier
@@ -895,7 +934,7 @@ fun PtArchitecturalDock(
                             modifier = Modifier
                                 .size(width = 48.dp, height = 28.dp)
                                 .clip(RoundedCornerShape(14.dp))
-                                .background(if (isSelected) colors.primaryContainer else Color.Transparent),
+                                .background(pillBgColor),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
@@ -953,17 +992,7 @@ fun PtSkeletonBlock(
     shape: Shape = PtTheme.shapes.extraSmall,
     reducedMotionOverride: Boolean? = null,
 ) {
-    val context = LocalContext.current
-    val isReducedMotion = reducedMotionOverride ?: remember(context) {
-        val scale = runCatching {
-            Settings.Global.getFloat(
-                context.contentResolver,
-                Settings.Global.ANIMATOR_DURATION_SCALE,
-                1f,
-            )
-        }.getOrDefault(1f)
-        scale == 0f
-    }
+    val isReducedMotion = rememberReducedMotion(reducedMotionOverride)
 
     val pulseAlpha = if (isReducedMotion) {
         0.55f
@@ -973,7 +1002,7 @@ fun PtSkeletonBlock(
             initialValue = 0.4f,
             targetValue = 0.8f,
             animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = PtMotion.SKELETON_PULSE_MS),
+                animation = tween(durationMillis = PtMotionTokens.SKELETON_PULSE_MS),
                 repeatMode = RepeatMode.Reverse,
             ),
             label = "pt_skeleton_alpha",

@@ -27,3 +27,8 @@
 -keepclasseswithmembers class com.prostatetracker.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# Google Identity Services / Play Services Auth (AuthorizationClient)
+-keep class com.google.android.gms.auth.api.** { *; }
+-keep class com.google.android.gms.common.api.** { *; }
+-dontwarn com.google.android.gms.auth.api.**

@@ -520,29 +520,79 @@ class DriveSyncOrchestrator(
             ?.mapNotNull { record -> runCatching { record.toEntity() }.getOrNull() }
             .orEmpty()
 
-        val normalizedLocalExams = localExams.map { exam ->
-            if (exam.originDeviceId.isBlank()) exam.copy(originDeviceId = deviceId) else exam
-        }
-        val normalizedLocalAgendaEvents = localAgendaEvents.map { event ->
-            if (event.originDeviceId.isBlank()) event.copy(originDeviceId = deviceId) else event
-        }
         val sameSourceBundleDevice = remoteBundle != null &&
             remoteBundle.deviceId.isNotBlank() &&
             remoteBundle.deviceId == deviceId
+
+        // Quando o app teve dados limpos (ou foi instalado em um novo dispositivo) e passou apenas
+        // pelo onboarding vazio antes de conectar o Google Drive, o perfil remoto do cofre deve
+        // prevalecer nos campos descritivos (mantendo o Fail-Safe Oncológico local || remote).
+        val isFreshOnboardingLocalProfile = localProfile != null &&
+            remoteProfile != null &&
+            localProfile.id != remoteProfile.id &&
+            localProfile.revision <= 1L &&
+            localExams.isEmpty() &&
+            localMedications.isEmpty() &&
+            localConditions.isEmpty() &&
+            localComplementaryExams.isEmpty() &&
+            localAgendaEvents.isEmpty()
+
+        // Resolve o perfil canônico primeiro para garantir integridade referencial (FK patient_id)
+        // quando localProfile.id != remoteProfile.id (ex.: reinstalação / limpeza de dados / 2º aparelho).
+        val resolvedProfileDecision = conflictResolver.resolvePatientProfile(
+            local = localProfile,
+            remote = remoteProfile,
+            preferRemoteDescriptive = isFreshOnboardingLocalProfile,
+        )
+        val canonicalPatientId = resolvedProfileDecision?.mergedProfile?.id
+
+        fun String.rebindPatientId(): String = canonicalPatientId ?: this
+
+        val normalizedLocalExams = localExams.map { exam ->
+            val withDevice = if (exam.originDeviceId.isBlank()) exam.copy(originDeviceId = deviceId) else exam
+            if (canonicalPatientId != null && withDevice.patientId != canonicalPatientId) {
+                withDevice.copy(patientId = canonicalPatientId)
+            } else {
+                withDevice
+            }
+        }
+        val normalizedRemoteExams = remoteExams.map { exam ->
+            if (canonicalPatientId != null && exam.patientId != canonicalPatientId) {
+                exam.copy(patientId = canonicalPatientId)
+            } else {
+                exam
+            }
+        }
+        val normalizedLocalAgendaEvents = localAgendaEvents.map { event ->
+            val withDevice = if (event.originDeviceId.isBlank()) event.copy(originDeviceId = deviceId) else event
+            if (canonicalPatientId != null && withDevice.patientId != canonicalPatientId) {
+                withDevice.copy(patientId = canonicalPatientId)
+            } else {
+                withDevice
+            }
+        }
+        val normalizedRemoteAgendaEvents = remoteAgendaEvents.map { event ->
+            if (canonicalPatientId != null && event.patientId != canonicalPatientId) {
+                event.copy(patientId = canonicalPatientId)
+            } else {
+                event
+            }
+        }
 
         val baseMergeResult = conflictResolver.mergeBundles(
             localProfile = localProfile,
             remoteProfile = remoteProfile,
             localExams = normalizedLocalExams,
-            remoteExams = remoteExams,
+            remoteExams = normalizedRemoteExams,
             nowEpochMs = nowMs,
             sameSourceBundleDevice = sameSourceBundleDevice,
+            preferRemoteDescriptiveProfile = isFreshOnboardingLocalProfile,
         )
 
         val agendaMergeResult = try {
             conflictResolver.mergeAgendaEvents(
                 local = normalizedLocalAgendaEvents,
-                remote = remoteAgendaEvents,
+                remote = normalizedRemoteAgendaEvents,
                 remoteSchemaVersion = remoteBundle?.schemaVersion ?: SCHEMA_VERSION,
                 nowEpochMs = nowMs,
                 sameSourceBundleDevice = sameSourceBundleDevice,
@@ -556,12 +606,13 @@ class DriveSyncOrchestrator(
                 ),
             )
         }
+        val validAgendaEventIds = agendaMergeResult.resolvedEvents.mapTo(HashSet()) { it.id }
         val resolvedAgendaAuditEntries = conflictResolver.mergeAgendaAuditEntries(
             local = localAgendaAuditEntries,
             remote = remoteAgendaAuditEntries +
                 agendaMergeResult.deduplicationAudits +
                 agendaMergeResult.conflictAudits,
-        )
+        ).filter { it.eventId in validAgendaEventIds }
 
         val resolvedLaboratories = mergeAuxiliaryEntities(
             local = localLaboratories,
@@ -571,17 +622,27 @@ class DriveSyncOrchestrator(
             revisionOf = { it.revision },
             updatedAtOf = { it.updatedAt },
         )
+        val validLaboratoryIds = resolvedLaboratories.mapTo(HashSet()) { it.id }
+        val fkSafeResolvedExams = baseMergeResult.resolvedExams.map { exam ->
+            if (exam.laboratoryId != null && exam.laboratoryId !in validLaboratoryIds) {
+                exam.copy(laboratoryId = null)
+            } else {
+                exam
+            }
+        }
+        val validExamIds = fkSafeResolvedExams.mapTo(HashSet()) { it.id }
+
         val resolvedMedications = mergeAuxiliaryEntities(
-            local = localMedications,
-            remote = remoteMedications,
+            local = localMedications.map { it.copy(patientId = it.patientId.rebindPatientId()) },
+            remote = remoteMedications.map { it.copy(patientId = it.patientId.rebindPatientId()) },
             idOf = { it.id },
             hlcOf = { it.hlcTimestamp },
             revisionOf = { it.revision },
             updatedAtOf = { it.updatedAt },
         )
         val resolvedConditions = mergeAuxiliaryEntities(
-            local = localConditions,
-            remote = remoteConditions,
+            local = localConditions.map { it.copy(patientId = it.patientId.rebindPatientId()) },
+            remote = remoteConditions.map { it.copy(patientId = it.patientId.rebindPatientId()) },
             idOf = { it.id },
             hlcOf = { it.hlcTimestamp },
             revisionOf = { it.revision },
@@ -594,10 +655,10 @@ class DriveSyncOrchestrator(
             hlcOf = { it.hlcTimestamp },
             revisionOf = { it.revision },
             updatedAtOf = { it.updatedAt },
-        )
+        ).filter { it.examId in validExamIds }
         val resolvedComplementaryExams = mergeAuxiliaryEntities(
-            local = localComplementaryExams,
-            remote = remoteComplementaryExams,
+            local = localComplementaryExams.map { it.copy(patientId = it.patientId.rebindPatientId()) },
+            remote = remoteComplementaryExams.map { it.copy(patientId = it.patientId.rebindPatientId()) },
             idOf = { it.id },
             hlcOf = { it.hlcTimestamp },
             revisionOf = { it.revision },
@@ -605,6 +666,7 @@ class DriveSyncOrchestrator(
         )
 
         val mergeResult = baseMergeResult.copy(
+            resolvedExams = fkSafeResolvedExams,
             conflicts = baseMergeResult.conflicts + agendaMergeResult.conflicts,
             resolvedLaboratories = resolvedLaboratories,
             resolvedMedications = resolvedMedications,

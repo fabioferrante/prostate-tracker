@@ -23,8 +23,9 @@ class ProstateTrackerApp : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        // Garante coleta estritamente desativada na inicialização até confirmação de opt-in persistido.
-        analyticsTracker.applyOptInState(false)
+        // Ativa telemetria técnica agregada por padrão (sem publicidade, sem dados clínicos e sem conta Google).
+        // Quando google-services.json não está presente, o backend opera de forma segura em modo no-op.
+        analyticsTracker.applyOptInState(true)
         AgendaNotificationChannels.ensureChannelsCreated(
             context = this,
             agendaCapabilities = agendaCapabilities,

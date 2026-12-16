@@ -1,5 +1,6 @@
 package com.prostatetracker.app.ui
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
@@ -45,7 +46,9 @@ import com.prostatetracker.app.ui.screens.eventDisplayTitle
 import com.prostatetracker.core.designsystem.components.PtArchitecturalDock
 import com.prostatetracker.core.designsystem.components.PtDockDestination
 import com.prostatetracker.core.designsystem.components.PtTextActionButton
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 import com.prostatetracker.core.ui.LocaleFormatters
 import com.prostatetracker.core.ui.PtDateStyle
 import com.prostatetracker.core.ui.R as CoreUiR
@@ -152,6 +155,7 @@ fun ProstateTrackerRoot(
         }
     }
 
+    val isReducedMotion = rememberReducedMotion()
     val showDock = currentRoute in Routes.dockRoutes
     val selectedDock = when (currentRoute) {
         Routes.T07_HISTORY -> PtDockDestination.HISTORY
@@ -172,7 +176,11 @@ fun ProstateTrackerRoot(
     Scaffold(
         containerColor = PtTheme.colors.surface,
         bottomBar = {
-            if (showDock) {
+            AnimatedVisibility(
+                visible = showDock,
+                enter = PtMotionTokens.fadeEnter(isReducedMotion),
+                exit = PtMotionTokens.fadeExit(isReducedMotion),
+            ) {
                 PtArchitecturalDock(
                     selectedDestination = selectedDock,
                     dashboardLabel = stringResource(CoreUiR.string.dock_dashboard),
@@ -197,6 +205,42 @@ fun ProstateTrackerRoot(
             navController = navController,
             startDestination = Routes.T04_DASHBOARD,
             modifier = Modifier.padding(innerPadding),
+            enterTransition = {
+                val isDockSwitch = initialState.destination.route in Routes.dockRoutes &&
+                    targetState.destination.route in Routes.dockRoutes
+                if (isDockSwitch) {
+                    PtMotionTokens.navTabEnter(isReducedMotion)
+                } else {
+                    PtMotionTokens.navDetailEnter(isReducedMotion)
+                }
+            },
+            exitTransition = {
+                val isDockSwitch = initialState.destination.route in Routes.dockRoutes &&
+                    targetState.destination.route in Routes.dockRoutes
+                if (isDockSwitch) {
+                    PtMotionTokens.navTabExit(isReducedMotion)
+                } else {
+                    PtMotionTokens.navDetailExit(isReducedMotion)
+                }
+            },
+            popEnterTransition = {
+                val isDockSwitch = initialState.destination.route in Routes.dockRoutes &&
+                    targetState.destination.route in Routes.dockRoutes
+                if (isDockSwitch) {
+                    PtMotionTokens.navTabEnter(isReducedMotion)
+                } else {
+                    PtMotionTokens.navDetailPopEnter(isReducedMotion)
+                }
+            },
+            popExitTransition = {
+                val isDockSwitch = initialState.destination.route in Routes.dockRoutes &&
+                    targetState.destination.route in Routes.dockRoutes
+                if (isDockSwitch) {
+                    PtMotionTokens.navTabExit(isReducedMotion)
+                } else {
+                    PtMotionTokens.navDetailPopExit(isReducedMotion)
+                }
+            },
         ) {
             // T04 (+ T05 Estado Vazio + T06 Skeleton)
             composable(Routes.T04_DASHBOARD) {
@@ -532,7 +576,6 @@ fun ProstateTrackerRoot(
                     onSetAgendaLeadDays = { viewModel.updateAgendaLeadDays(it) },
                     onSetAgendaNotificationTime = { h, m -> viewModel.updateAgendaNotificationTime(h, m) },
                     onSetAgendaStrictLockscreenPrivacy = { viewModel.updateAgendaStrictLockscreenPrivacy(it) },
-                    onSetAnalyticsOptInEnabled = { viewModel.setAnalyticsOptInEnabled(it) },
                     onResolveAgendaConflict = { id, keepLocal -> viewModel.resolveSyncConflict(id, keepLocal) },
                     onWipeAllData = { viewModel.wipeAllLocalData() },
                 )

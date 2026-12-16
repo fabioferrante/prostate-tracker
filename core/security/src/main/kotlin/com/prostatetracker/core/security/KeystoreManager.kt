@@ -1,5 +1,6 @@
 package com.prostatetracker.core.security
 
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
@@ -188,10 +189,15 @@ class KeystoreManager @Inject constructor() {
             builder
                 .setUserAuthenticationRequired(true)
                 .setInvalidatedByBiometricEnrollment(false)
-                .setUserAuthenticationParameters(
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                builder.setUserAuthenticationParameters(
                     0,
                     KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
                 )
+            } else {
+                @Suppress("DEPRECATION")
+                builder.setUserAuthenticationValidityDurationSeconds(30)
+            }
         }
 
         keyGenerator.init(builder.build())

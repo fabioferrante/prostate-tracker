@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Política de Privacidade — Prostate Tracker</title>
-  <meta name="description" content="Política de Privacidade do aplicativo Prostate Tracker, detalhando armazenamento local criptografado, uso opcional do Google Drive appDataFolder e Firebase Analytics opt-in." />
+  <meta name="description" content="Política de Privacidade do aplicativo Prostate Tracker, detalhando armazenamento local criptografado, uso opcional do Google Drive appDataFolder e telemetria técnica via Firebase Analytics." />
   <link rel="icon" type="image/png" href="./assets/app-icon.png" />
   <link rel="stylesheet" href="./assets/site.css" />
   <script src="./assets/i18n.js" defer></script>
@@ -42,16 +42,16 @@
   <main class="container">
     <section class="hero">
       <div class="badge-row">
-        <span class="badge" data-lang="pt">Atualizado em 13/12/2026</span>
-        <span class="badge" data-lang="en">Updated December 13, 2026</span>
+        <span class="badge" data-lang="pt">Atualizado em 16/12/2026</span>
+        <span class="badge" data-lang="en">Updated December 16, 2026</span>
       </div>
       <h1 data-lang="pt">Política de Privacidade — Prostate Tracker</h1>
       <h1 data-lang="en">Privacy Policy — Prostate Tracker</h1>
       <p class="subtitle" data-lang="pt">
-        Esta política descreve exatamente quais informações o aplicativo Android <strong>Prostate Tracker</strong> armazena, como protege os dados localmente, como opera a sincronização opcional no Google Drive do próprio usuário e como funciona a coleta opcional de métricas técnicas de uso.
+        Esta política descreve exatamente quais informações o aplicativo Android <strong>Prostate Tracker</strong> armazena, como protege os dados localmente, como opera a sincronização opcional no Google Drive do próprio usuário e como funciona a telemetria técnica agregada.
       </p>
       <p class="subtitle" data-lang="en">
-        This policy accurately explains what information the <strong>Prostate Tracker</strong> Android application stores, how data is protected locally, how optional synchronization with the user's own Google Drive operates, and how opt-in technical usage metrics work.
+        This policy accurately explains what information the <strong>Prostate Tracker</strong> Android application stores, how data is protected locally, how optional synchronization with the user's own Google Drive operates, and how aggregated technical telemetry works.
       </p>
     </section>
 
@@ -75,13 +75,13 @@
         <li><strong>Perfil pessoal/clínico:</strong> data de nascimento, histórico familiar relevante, medicações 5-ARI, condições urológicas informadas e diretriz de referência selecionada.</li>
         <li><strong>Resultados laboratoriais:</strong> datas de coleta, valores de PSA total e PSA livre, unidade, padrão de calibração, laboratório, notas pessoais, interferências pré-analíticas e, opcionalmente, volume prostático/PI-RADS.</li>
         <li><strong>Agenda de acompanhamento:</strong> lembretes pessoais, datas definidas pelo médico, sugestões revisadas pelo usuário e histórico de alterações.</li>
-        <li><strong>Preferências do aplicativo:</strong> aparência, idioma, bloqueio biométrico, indicador pessoal opcional, estado de sincronização e escolha de opt-in de estatísticas de uso.</li>
+        <li><strong>Preferências do aplicativo:</strong> aparência, idioma, bloqueio biométrico, indicador pessoal opcional e estado de sincronização.</li>
       </ul>
       <ul data-lang="en">
         <li><strong>Personal/clinical profile:</strong> date of birth, relevant family history, 5-ARI medications, reported urological conditions, and selected reference guideline.</li>
         <li><strong>Laboratory results:</strong> collection dates, total and free PSA values, unit, calibration standard, laboratory name, personal notes, pre-analytical interferences, and optional prostate volume/PI-RADS.</li>
         <li><strong>Follow-up agenda:</strong> personal reminders, physician-defined dates, user-reviewed suggestions, and change history.</li>
-        <li><strong>Application preferences:</strong> theme, language, biometric lock settings, optional personal indicator, sync status, and usage statistics opt-in choice.</li>
+        <li><strong>Application preferences:</strong> theme, language, biometric lock settings, optional personal indicator, and sync status.</li>
       </ul>
     </section>
 
@@ -154,19 +154,19 @@
     </section>
 
     <section class="card">
-      <h2 data-lang="pt">6. Estatísticas de uso opcionais (Firebase Analytics — opt-in)</h2>
-      <h2 data-lang="en">6. Optional usage statistics (Firebase Analytics — opt-in)</h2>
+      <h2 data-lang="pt">6. Telemetria técnica agregada (Firebase Analytics)</h2>
+      <h2 data-lang="en">6. Aggregated technical telemetry (Firebase Analytics)</h2>
       <ul data-lang="pt">
-        <li><strong>Desativado por padrão:</strong> a coleta via Firebase Analytics inicia rigorosamente desativada desde a instalação do aplicativo.</li>
-        <li><strong>Adesão voluntária e revogação:</strong> você pode ativar ou desativar o compartilhamento em <em>Ajustes → Estatísticas de uso (opcional)</em> a qualquer momento, sem impacto em nenhuma funcionalidade. Ao revogar, a coleta é bloqueada e os dados locais do SDK são limpos.</li>
-        <li><strong>Escopo estritamente não clínico:</strong> quando ativado voluntariamente, o aplicativo restringe os eventos personalizados a métricas técnicas agregadas (abertura genérica de telas, mudança de tema/idioma e acionamento de exportação PDF sem conteúdo).</li>
-        <li><strong>Nunca coletado:</strong> valores de PSA, histórico clínico, diagnósticos, sintomas, textos digitados pelo usuário, conta Google, <code>User ID</code> ou <code>Advertising ID</code> (permissões de <code>AD_ID</code> e <code>ADSERVICES</code> são removidas do aplicativo).</li>
+        <li><strong>Ativa por padrão (em compilações vinculadas ao Firebase):</strong> o aplicativo utiliza <strong>Firebase Analytics</strong> para coletar estatísticas técnicas agregadas de estabilidade e utilização. Em compilações geradas a partir do código-fonte público sem arquivo <code>google-services.json</code> associado ao Firebase Console, a coleta permanece inativa.</li>
+        <li><strong>Eventos e metadados efetivamente coletados:</strong> eventos técnicos automáticos do SDK (como <code>first_open</code>, <code>session_start</code>, <code>user_engagement</code>, versão do aplicativo e metadados técnicos básicos do dispositivo/sistema operacional) e uma lista fechada de 4 eventos personalizados não clínicos: <code>pt_screen_open</code>, <code>pt_theme_changed</code>, <code>pt_language_changed</code> e <code>pt_export_pdf</code>, restritos aos parâmetros <code>screen_key</code>, <code>theme_mode</code>, <code>language</code> e <code>flavor</code>.</li>
+        <li><strong>Identificador técnico de instância (sem conta Google nem publicidade):</strong> o SDK do Firebase Analytics gera um identificador técnico interno de instância da instalação para contabilizar sessões e métricas agregadas. O aplicativo <strong>não</strong> define <code>User ID</code>, <strong>não</strong> vincula e-mail ou conta Google à telemetria e <strong>não</strong> integra com publicidade (permissões de <code>AD_ID</code> e <code>ADSERVICES</code> são removidas e sinais de anúncio permanecem bloqueados).</li>
+        <li><strong>Nunca coletado na telemetria:</strong> valores de PSA, exames, resultados, histórico clínico, diagnósticos, sintomas, textos digitados pelo usuário, dados da agenda, credenciais ou conteúdo do cofre e da sincronização Google Drive.</li>
       </ul>
       <ul data-lang="en">
-        <li><strong>Disabled by default:</strong> Firebase Analytics collection is strictly disabled by default from initial installation.</li>
-        <li><strong>Voluntary opt-in and revocation:</strong> you may enable or revoke sharing at any time in <em>Settings → Usage statistics (optional)</em> without affecting any app feature. Upon revocation, collection is blocked and local SDK analytics data is cleared.</li>
-        <li><strong>Strictly non-clinical scope:</strong> when voluntarily enabled, custom events are restricted to a closed whitelist of aggregated technical metrics (generic screen opens, theme/language changes, and PDF export triggers without content).</li>
-        <li><strong>Never collected:</strong> PSA values, clinical history, diagnoses, symptoms, user-entered text, Google account details, <code>User ID</code>, or <code>Advertising ID</code> (<code>AD_ID</code> and <code>ADSERVICES</code> permissions are removed from the app).</li>
+        <li><strong>Enabled by default (in Firebase-linked builds):</strong> the app uses <strong>Firebase Analytics</strong> to collect aggregated technical usage and stability metrics. In builds compiled from the public source repository without a <code>google-services.json</code> file linked to Firebase Console, collection remains inactive.</li>
+        <li><strong>Events and metadata actually collected:</strong> standard technical SDK events (such as <code>first_open</code>, <code>session_start</code>, <code>user_engagement</code>, app version, and basic device/OS technical metadata) plus a closed whitelist of 4 non-clinical custom events: <code>pt_screen_open</code>, <code>pt_theme_changed</code>, <code>pt_language_changed</code>, and <code>pt_export_pdf</code>, restricted to the parameters <code>screen_key</code>, <code>theme_mode</code>, <code>language</code>, and <code>flavor</code>.</li>
+        <li><strong>Technical app-instance identifier (no Google account, no ads):</strong> the Firebase Analytics SDK generates an internal technical app-instance identifier to aggregate sessions and usage counts. The app does <strong>not</strong> set a <code>User ID</code>, does <strong>not</strong> link emails or Google accounts to telemetry, and does <strong>not</strong> integrate with advertising (<code>AD_ID</code> and <code>ADSERVICES</code> permissions are removed and ad signals remain denied).</li>
+        <li><strong>Never collected by telemetry:</strong> PSA values, laboratory results, clinical history, diagnoses, symptoms, user-entered text, agenda items, credentials, or any encrypted vault / Google Drive sync contents.</li>
       </ul>
     </section>
 

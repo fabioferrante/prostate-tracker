@@ -29,12 +29,12 @@ data class PtSpacing(
 }
 
 object PtMotion {
-    const val STATE_CHANGE_MS: Int = 120
-    const val SURFACE_ENTER_MS: Int = 220
-    const val SURFACE_EXIT_MS: Int = 150
-    const val CHART_REVEAL_MS: Int = 300
-    const val SKELETON_PULSE_MS: Int = 900
-    const val CHART_LAST_POINT_PULSE_MS: Int = 2400
+    const val STATE_CHANGE_MS: Int = PtMotionTokens.CONTROL_FEEDBACK_MS
+    const val SURFACE_ENTER_MS: Int = PtMotionTokens.NAVIGATION_MS
+    const val SURFACE_EXIT_MS: Int = PtMotionTokens.VISIBILITY_EXIT_MS
+    const val CHART_REVEAL_MS: Int = PtMotionTokens.CARD_CONTENT_MS
+    const val SKELETON_PULSE_MS: Int = PtMotionTokens.SKELETON_PULSE_MS
+    const val CHART_LAST_POINT_PULSE_MS: Int = PtMotionTokens.CHART_LAST_POINT_PULSE_MS
 }
 
 val DefaultPtSpacing = PtSpacing()

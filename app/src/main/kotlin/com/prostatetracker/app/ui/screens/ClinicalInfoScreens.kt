@@ -1,5 +1,6 @@
 package com.prostatetracker.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,7 +54,9 @@ import com.prostatetracker.core.designsystem.components.PtDataOriginBadge
 import com.prostatetracker.core.designsystem.components.PtPrimaryButton
 import com.prostatetracker.core.designsystem.components.PtSecondaryButton
 import com.prostatetracker.core.designsystem.components.PtTextActionButton
+import com.prostatetracker.core.designsystem.theme.PtMotionTokens
 import com.prostatetracker.core.designsystem.theme.PtTheme
+import com.prostatetracker.core.designsystem.theme.rememberReducedMotion
 import com.prostatetracker.core.model.ClinicalFinding
 import com.prostatetracker.core.model.FindingSeverity
 import com.prostatetracker.core.model.FiveAriDosage
@@ -578,38 +581,45 @@ fun T12ProfileEditScreen(
         }
 
         // Medicações 5-ARI
-        PtCard {
+        val isReducedMotion = rememberReducedMotion()
+        PtCard(animateSize = true) {
             Text(stringResource(R.string.t12_five_ari_title), style = PtTheme.typography.titleLarge, color = colors.onSurface)
             Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
             TriStateOptionRow(stringResource(R.string.t12_five_ari_question), uses5Ari) { uses5Ari = it }
-            if (uses5Ari == true) {
-                Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-                ConnectedSplitSelector(
-                    options = listOf(
-                        MedicationType.FINASTERIDE to stringResource(ClinicalMessageResolver.stringResFor(MedicationType.FINASTERIDE)),
-                        MedicationType.DUTASTERIDE to stringResource(ClinicalMessageResolver.stringResFor(MedicationType.DUTASTERIDE)),
-                    ),
-                    selected = fiveAriType,
-                    onSelect = { selectedType ->
-                        fiveAriType = selectedType
-                        fiveAriDosage = if (selectedType == MedicationType.FINASTERIDE) {
-                            FiveAriDosage.FINASTERIDE_5MG
-                        } else {
-                            FiveAriDosage.DUTASTERIDE_0_5MG
-                        }
-                    },
-                )
-                Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
-                OutlinedTextField(
-                    value = fiveAriStartDateDigits,
-                    onValueChange = { fiveAriStartDateDigits = filterDateDigits(it); validationError = null },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    visualTransformation = dateMask,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    placeholder = { Text(sampleFiveAriPlaceholder) },
-                    label = { Text(stringResource(R.string.t12_five_ari_start_date_pattern, datePattern)) },
-                )
+            AnimatedVisibility(
+                visible = uses5Ari == true,
+                enter = PtMotionTokens.expandFadeEnter(isReducedMotion),
+                exit = PtMotionTokens.shrinkFadeExit(isReducedMotion),
+            ) {
+                Column {
+                    Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+                    ConnectedSplitSelector(
+                        options = listOf(
+                            MedicationType.FINASTERIDE to stringResource(ClinicalMessageResolver.stringResFor(MedicationType.FINASTERIDE)),
+                            MedicationType.DUTASTERIDE to stringResource(ClinicalMessageResolver.stringResFor(MedicationType.DUTASTERIDE)),
+                        ),
+                        selected = fiveAriType,
+                        onSelect = { selectedType ->
+                            fiveAriType = selectedType
+                            fiveAriDosage = if (selectedType == MedicationType.FINASTERIDE) {
+                                FiveAriDosage.FINASTERIDE_5MG
+                            } else {
+                                FiveAriDosage.DUTASTERIDE_0_5MG
+                            }
+                        },
+                    )
+                    Spacer(modifier = Modifier.height(PtTheme.spacing.sm))
+                    OutlinedTextField(
+                        value = fiveAriStartDateDigits,
+                        onValueChange = { fiveAriStartDateDigits = filterDateDigits(it); validationError = null },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        visualTransformation = dateMask,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        placeholder = { Text(sampleFiveAriPlaceholder) },
+                        label = { Text(stringResource(R.string.t12_five_ari_start_date_pattern, datePattern)) },
+                    )
+                }
             }
         }
 

@@ -36,6 +36,7 @@ class SyncConflictResolver(
     fun resolvePatientProfile(
         local: PatientProfileEntity?,
         remote: PatientProfileEntity?,
+        preferRemoteDescriptive: Boolean = false,
     ): SyncConflictDecision.ProfileMergeResult? {
         if (local == null && remote == null) return null
         if (local == null) {
@@ -51,14 +52,18 @@ class SyncConflictResolver(
             )
         }
 
-        val remoteWinsDescriptive = compareCausality(
-            hlcA = remote.hlcTimestamp,
-            revA = remote.revision,
-            updatedA = remote.updatedAt,
-            hlcB = local.hlcTimestamp,
-            revB = local.revision,
-            updatedB = local.updatedAt,
-        ) > 0
+        val remoteWinsDescriptive = if (preferRemoteDescriptive) {
+            true
+        } else {
+            compareCausality(
+                hlcA = remote.hlcTimestamp,
+                revA = remote.revision,
+                updatedA = remote.updatedAt,
+                hlcB = local.hlcTimestamp,
+                revB = local.revision,
+                updatedB = local.updatedAt,
+            ) > 0
+        }
 
         val winner = if (remoteWinsDescriptive) remote else local
         val other = if (remoteWinsDescriptive) local else remote
@@ -242,8 +247,13 @@ class SyncConflictResolver(
         remoteExams: List<PsaExamEntity>,
         nowEpochMs: Long = System.currentTimeMillis(),
         sameSourceBundleDevice: Boolean = false,
+        preferRemoteDescriptiveProfile: Boolean = false,
     ): SyncConflictDecision.BatchMergeResult {
-        val profileResult = resolvePatientProfile(localProfile, remoteProfile)
+        val profileResult = resolvePatientProfile(
+            local = localProfile,
+            remote = remoteProfile,
+            preferRemoteDescriptive = preferRemoteDescriptiveProfile,
+        )
 
         val localById = localExams.associateBy { it.id }
         val remoteById = remoteExams.associateBy { it.id }
