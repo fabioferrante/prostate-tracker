@@ -1,6 +1,10 @@
 package com.prostatetracker.app.flavor
 
 import com.prostatetracker.app.BuildConfig
+import com.prostatetracker.app.updater.AppUpdateController
+import com.prostatetracker.app.updater.AppUpdateUiSection
+import com.prostatetracker.app.updater.StoreNeutralNoOpAppUpdateController
+import com.prostatetracker.app.updater.StoreNeutralNoOpAppUpdateUiSection
 import com.prostatetracker.core.data.agenda.AgendaReconciliationOutcome
 import com.prostatetracker.core.data.agenda.ClinicalSuggestionReconciler
 import com.prostatetracker.core.model.ClinicalEngine
@@ -111,4 +115,14 @@ object FlavorModule {
     @Singleton
     fun provideClinicalSuggestionReconciler(): ClinicalSuggestionReconciler =
         NoOpClinicalSuggestionReconciler()
+
+    @Provides
+    @Singleton
+    fun provideAppUpdateController(): AppUpdateController =
+        StoreNeutralNoOpAppUpdateController()
+
+    @Provides
+    @Singleton
+    fun provideAppUpdateUiSection(): AppUpdateUiSection =
+        StoreNeutralNoOpAppUpdateUiSection()
 }

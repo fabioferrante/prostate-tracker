@@ -12,6 +12,10 @@ import com.prostatetracker.app.R
 import com.prostatetracker.app.agenda.AgendaNotificationScheduler
 import com.prostatetracker.app.analytics.AllowedScreenKey
 import com.prostatetracker.app.analytics.AnalyticsTracker
+import com.prostatetracker.app.updater.AppUpdateController
+import com.prostatetracker.app.updater.AppUpdateUiSection
+import com.prostatetracker.app.updater.AppUpdateUiState
+import com.prostatetracker.app.updater.InstallLaunchOutcome
 import com.prostatetracker.app.flavor.AgendaCapabilities
 import com.prostatetracker.app.flavor.DistributionCapabilities
 import com.prostatetracker.core.data.agenda.AgendaRepository
@@ -254,7 +258,17 @@ class MainViewModel @Inject constructor(
     private val vaultCryptoEngine: VaultCryptoEngine,
     private val inMemorySyncKeySession: InMemorySyncKeySession,
     private val analyticsTracker: AnalyticsTracker,
+    private val appUpdateController: AppUpdateController,
+    val appUpdateUiSection: AppUpdateUiSection,
 ) : ViewModel() {
+
+    val appUpdateState: StateFlow<AppUpdateUiState> = appUpdateController.uiState
+
+    fun checkForAppUpdates() = appUpdateController.checkForUpdates()
+    fun startAppUpdateDownload() = appUpdateController.startDownload()
+    fun cancelAppUpdateDownload() = appUpdateController.cancelDownload()
+    fun requestAppUpdateInstall(context: Context): InstallLaunchOutcome = appUpdateController.requestInstall(context)
+    fun clearAppUpdateError() = appUpdateController.clearError()
 
     private val clinicalEvaluationMutex = Mutex()
     private val syncAuthContinuationMutex = Mutex()

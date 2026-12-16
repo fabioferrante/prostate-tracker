@@ -32,3 +32,8 @@
 -keep class com.google.android.gms.auth.api.** { *; }
 -keep class com.google.android.gms.common.api.** { *; }
 -dontwarn com.google.android.gms.auth.api.**
+
+# Atualizador GitHub Releases (flavor personal — Kotlinx Serialization + FileProvider)
+-keep class com.prostatetracker.app.updater.GitHubReleaseDto { *; }
+-keep class com.prostatetracker.app.updater.GitHubAssetDto { *; }
+-keep class androidx.core.content.FileProvider { *; }

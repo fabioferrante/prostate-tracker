@@ -123,6 +123,9 @@ dependencies {
 
     // A2-05: Motor clínico empacotado exclusivamente no flavor personal (ausente fisicamente no storeNeutral)
     "personalImplementation"(project(":core:clinical-engine"))
+    // Atualizador via GitHub Releases exclusivo do flavor personal (ausente no storeNeutral)
+    "personalImplementation"(libs.okhttp)
+    "testPersonalImplementation"(libs.okhttp.mockwebserver)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

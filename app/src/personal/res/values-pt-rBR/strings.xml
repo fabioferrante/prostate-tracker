@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updater_card_title">Atualizações do aplicativo (GitHub Releases)</string>
+    <string name="updater_installed_version">Versão instalada: %1$s (build %2$d)</string>
+    <string name="updater_idle_hint">Consulta releases estáveis publicadas no GitHub, valida checksum SHA-256 e assinatura do APK antes de solicitar a instalação oficial do Android.</string>
+    <string name="updater_action_check">Verificar atualizações</string>
+    <string name="updater_action_check_again">Verificar novamente</string>
+    <string name="updater_status_checking">Consultando GitHub Releases…</string>
+    <string name="updater_up_to_date_title">Aplicativo atualizado</string>
+    <string name="updater_up_to_date_body">Você já está utilizando a versão estável mais recente (%1$s).</string>
+    <string name="updater_available_version">Nova versão disponível: %1$s</string>
+    <string name="updater_download_size">%1$s · %2$s</string>
+    <string name="updater_release_notes_label">Notas da versão</string>
+    <string name="updater_action_download">Baixar %1$s</string>
+    <string name="updater_status_downloading">Baixando %1$s…</string>
+    <string name="updater_action_cancel_download">Cancelar download</string>
+    <string name="updater_status_verifying">Validando checksum SHA-256 e assinatura do APK…</string>
+    <string name="updater_verified_title">Pacote verificado</string>
+    <string name="updater_verified_body">Checksum SHA-256, pacote, versionCode e certificado de assinatura conferem. Toque abaixo para confirmar a instalação pelo Android.</string>
+    <string name="updater_action_install">Instalar atualização</string>
+    <string name="updater_permission_title">Permissão necessária para instalar</string>
+    <string name="updater_permission_body">Autorize "Instalar apps desconhecidos" para o Prostate Tracker nas configurações do Android e volte para tocar em "Instalar atualização".</string>
+    <string name="updater_error_title">Não foi possível concluir a atualização</string>
+    <string name="updater_action_retry">Tentar novamente</string>
+    <string name="updater_err_offline">Sem conexão com a internet. Seus dados locais continuam disponíveis offline.</string>
+    <string name="updater_err_timeout">Tempo esgotado ao consultar o GitHub Releases.</string>
+    <string name="updater_err_rate_limit">Limite de requisições do GitHub atingido ou acesso negado. Tente novamente mais tarde.</string>
+    <string name="updater_err_not_found">Nenhuma release estável publicada foi encontrada no GitHub.</string>
+    <string name="updater_err_server">GitHub Releases está temporariamente indisponível. Tente novamente mais tarde.</string>
+    <string name="updater_err_missing_assets">A release não contém o APK assinado ou o arquivo SHA256SUMS.txt.</string>
+    <string name="updater_err_download_failed">Falha ou interrupção no download da atualização. Os arquivos temporários foram limpos.</string>
+    <string name="updater_err_checksum">Falha de integridade: o SHA-256 do APK baixado não confere com SHA256SUMS.txt. Instalação bloqueada.</string>
+    <string name="updater_err_package">Falha de segurança: o pacote do APK baixado não corresponde a este aplicativo. Instalação bloqueada.</string>
+    <string name="updater_err_version_not_newer">O APK baixado não é superior à versão instalada. Downgrades são bloqueados.</string>
+    <string name="updater_err_signature">Falha de segurança: o certificado de assinatura do APK não corresponde ao aplicativo instalado. Instalação bloqueada.</string>
+    <string name="updater_err_corrupted">O APK baixado parece corrompido e foi descartado.</string>
+    <string name="updater_err_install_launch">Não foi possível abrir o instalador oficial do Android.</string>
+    <string name="updater_err_invalid_response">Resposta inesperada ou incompleta do GitHub Releases.</string>
+</resources>

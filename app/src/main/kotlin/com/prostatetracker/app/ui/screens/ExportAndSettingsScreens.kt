@@ -1589,6 +1589,7 @@ private fun ShowRecoveryKeyOnceDialog(
 fun T17AboutTransparencyScreen(
     uiState: MainUiState,
     onBack: () -> Unit,
+    appUpdateSection: @Composable () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = PtTheme.colors
@@ -1718,6 +1719,9 @@ fun T17AboutTransparencyScreen(
                 color = colors.onSurfaceVariant,
             )
         }
+
+        // Atualizador de aplicativo (renderizado exclusivamente no flavor personal; No-Op no storeNeutral)
+        appUpdateSection()
 
         PtCard {
             Text(

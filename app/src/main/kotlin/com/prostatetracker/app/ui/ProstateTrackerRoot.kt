@@ -10,7 +10,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -591,9 +593,21 @@ fun ProstateTrackerRoot(
 
             // T17 — Sobre e Transparência
             composable(Routes.T17_ABOUT_TRANSPARENCY) {
+                val appUpdateState by viewModel.appUpdateState.collectAsStateWithLifecycle()
+                val localContext = LocalContext.current
                 T17AboutTransparencyScreen(
                     uiState = uiState,
                     onBack = { navController.popBackStack() },
+                    appUpdateSection = {
+                        viewModel.appUpdateUiSection.Render(
+                            state = appUpdateState,
+                            onCheckForUpdates = { viewModel.checkForAppUpdates() },
+                            onStartDownload = { viewModel.startAppUpdateDownload() },
+                            onCancelDownload = { viewModel.cancelAppUpdateDownload() },
+                            onRequestInstall = { viewModel.requestAppUpdateInstall(localContext) },
+                            onClearError = { viewModel.clearAppUpdateError() },
+                        )
+                    },
                 )
             }
         }

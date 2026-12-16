@@ -3,7 +3,7 @@
 - **Projeto:** Prostate Tracker
 - **Data:** 2026-12-16
 - **Versão padronizada:** `versionName = "v1.0.0"`, `versionCode = 1`
-- **Escopo:** Etapa 1 (Telemetria Técnica), Etapa 2 (Versionamento SemVer `vMAJOR.MINOR.PATCH`) e Etapa 3 (Análise Arquitetural de Atualizações via GitHub Releases — somente proposta, sem implementação de código).
+- **Escopo:** Etapa 1 (Telemetria Técnica), Etapa 2 (Versionamento SemVer `vMAJOR.MINOR.PATCH`) e Etapa 3 (Atualizador via GitHub Releases implementado exclusivamente no flavor `personal` e distribuição da Release `v1.0.0`).
 
 ---
 
@@ -50,38 +50,30 @@
 
 ---
 
-## 3. Proposta Arquitetural — Atualizações via GitHub Releases (Apenas Estudo / Sem Implementação)
+## 3. Atualizador via GitHub Releases — Implementação Efetiva (Flavor `personal`)
 
-### 3.1. Princípios de Design
-- Fonte única: **GitHub Releases API pública** (`GET https://api.github.com/repos/fabioferrante/prostate-tracker/releases/latest` ou `/releases?per_page=10`).
-- **Nunca** usar commits da branch `main` como gatilho de atualização.
-- **Ignorar** releases marcadas como `draft == true` ou `prerelease == true`.
-- **Nunca** realizar instalação silenciosa — exigir confirmação explícita do usuário antes de abrir o instalador do Android.
-- **Escopo de flavor:** mecanismo aplicável ao flavor `personal` (distribuição direta fora da Play Store); no `storeNeutral`, desabilitado arquiteturalmente para conformidade com políticas da Google Play.
+### 3.1. Isolamento por Flavor e Permissões
+- **Flavor `personal`:** possui a implementação completa em `app/src/personal/kotlin/com/prostatetracker/app/updater/`, a permissão `android.permission.REQUEST_INSTALL_PACKAGES` em `app/src/personal/AndroidManifest.xml`, o caminho `<cache-path name="updates" path="updates/" />` em `app/src/personal/res/xml/file_paths.xml` e os recursos de texto exclusivos em `app/src/personal/res/values*/strings.xml`.
+- **Flavor `storeNeutral`:** recebe exclusivamente `StoreNeutralNoOpAppUpdateController` e `StoreNeutralNoOpAppUpdateUiSection` (vazios). **Não empacota** código funcional do atualizador, UI do atualizador, `REQUEST_INSTALL_PACKAGES` ou caminho `updates/` no `FileProvider` (`STORE_NEUTRAL_DEX_HITS = 0`, `REQUEST_INSTALL_PACKAGES = 0`).
 
-### 3.2. Arquitetura Sugerida (Sem Novo Módulo Gradle)
-Reutilizar `OkHttpClient` e `kotlinx.serialization` já presentes no projeto:
+### 3.2. Componentes Implementados
+- `app/src/main/kotlin/com/prostatetracker/app/updater/AppUpdateContract.kt`: contrato neutro (`AppUpdateController`, `AppUpdateUiSection`, `AppUpdateUiState`, `AppUpdatePhase`, `AppUpdateErrorKind`).
+- `app/src/personal/kotlin/com/prostatetracker/app/updater/ReleaseVersionComparator.kt`: parser estrito `^v(\d+)\.(\d+)\.(\d+)$`, comparação SemVer e validação de `versionCode` crescente (bloqueia downgrade e versão igual).
+- `app/src/personal/kotlin/com/prostatetracker/app/updater/GitHubReleaseModels.kt`: DTOs `@Serializable` preservados sob R8 (`GitHubReleaseDto`, `GitHubAssetDto`) e `ChecksumsParser` para `SHA256SUMS.txt`.
+- `app/src/personal/kotlin/com/prostatetracker/app/updater/GitHubReleaseClient.kt`: consulta `GET https://api.github.com/repos/fabioferrante/prostate-tracker/releases/latest` via OkHttp com timeouts explícitos, `ETag`/`If-None-Match` (`304 Not Modified`), rejeição de `draft`/`prerelease`/tag inválida/JSON incompleto e tratamento explícito de Offline, Timeout, HTTP `403`, `404`, `429` e `5xx`.
+- `app/src/personal/kotlin/com/prostatetracker/app/updater/ApkDownloader.kt`: download assíncrono em `cacheDir/updates/` com progresso contínuo, cancelamento imediato, retomada segura via HTTP `Range` (`206 Partial Content`), validação de tamanho completo e limpeza automática de arquivos temporários/incompletos.
+- `app/src/personal/kotlin/com/prostatetracker/app/updater/ApkIntegrityVerifier.kt`: calcula SHA-256 local em streaming (comparação *timing-safe* contra `SHA256SUMS.txt`) e valida `packageName`, `longVersionCode > installed`, `versionName == tagName` e correspondência de certificados de assinatura via `PackageManager.GET_SIGNING_CERTIFICATES` (API 28+). Qualquer divergência bloqueia a instalação e remove o APK baixado imediatamente.
+- `app/src/personal/kotlin/com/prostatetracker/app/updater/PersonalAppUpdateController.kt` + `PersonalAppUpdateUiSection.kt`: integrados em `T17 — Sobre e transparência` (somente no flavor `personal`), exigindo confirmação explícita do usuário para abrir o instalador oficial do Android via `FileProvider` (nunca instalação silenciosa).
 
-- `app/src/main/kotlin/com/prostatetracker/app/update/`:
-  - `ReleaseVersionComparator.kt` — parser estrito de tags `^v(\d+)\.(\d+)\.(\d+)$` e comparador SemVer puro (testável em JVM).
-  - `GitHubReleaseClient.kt` — consulta HTTPS à API pública do GitHub com `Accept: application/vnd.github+json`, timeout curto (10s) e cache de `ETag` para respeitar rate limit (60 req/h sem token).
-  - `ApkIntegrityVerifier.kt` — verifica SHA-256 do APK baixado contra o asset de checksum (`SHA256SUMS.txt`), valida `packageName == BuildConfig.APPLICATION_ID`, `versionCode > BuildConfig.VERSION_CODE` e compara o certificado de assinatura do APK baixado (`PackageManager.GET_SIGNING_CERTIFICATES`) com o certificado do app atualmente instalado.
-  - `AppUpdateCoordinator.kt` — orquestra verificação manual (em `T17` / `T15`) ou checagem discreta com cooldown (>= 24h), download em `cacheDir/updates/` e disparo do instalador via `FileProvider`.
-- `app/src/main/res/xml/file_paths.xml`: adicionar `<cache-path name="updates" path="updates/" />` (somente quando for implementado).
-- `app/src/main/AndroidManifest.xml`: permissão `REQUEST_INSTALL_PACKAGES` restrita ao source set `app/src/personal/AndroidManifest.xml` (nunca no `storeNeutral`!).
-
-### 3.3. Fluxo de Verificação e Instalação
-1. **Verificação:** consulta `releases/latest` (filtrando `!draft && !prerelease`), extrai `tag_name` (`vX.X.X`), `body` (changelog) e assets (`app-personal-release.apk` + `SHA256SUMS.txt`).
-2. **Comparação:** compara `tag_name` contra a versão instalada (`BuildConfig.VERSION_NAME` normalizado sem sufixo `-personal`). Se `remote <= local`, encerra sem notificar o usuário.
-3. **Apresentação:** exibe diálogo/card com nova versão, resumo do changelog e botões **Baixar atualização** / **Agora não**.
-4. **Download & Validação:** baixa o APK e o `SHA256SUMS.txt` para `cacheDir/updates/`, valida:
-   - SHA-256 real do arquivo == SHA-256 publicado na release;
-   - `packageName` do APK == `com.prostatetracker.app.personal`;
-   - `longVersionCode` do APK > `BuildConfig.VERSION_CODE`;
-   - assinatura do APK == assinatura do app instalado (evita falha `INSTALL_FAILED_UPDATE_INCOMPATIBLE` e protege contra substituição de binário).
-5. **Confirmação e Instalação:** solicita confirmação do usuário e abre `Intent(Intent.ACTION_VIEW)` com URI `FileProvider` (`application/vnd.android.package-archive`, `FLAG_GRANT_READ_URI_PERMISSION`). Em caso de falha em qualquer etapa, remove o arquivo temporário em `cacheDir/updates/`.
-
-### 3.4. Tratamento de Erros e Modo Offline
-- Sem rede (`IOException` / `UnknownHostException`): falha silenciosa em checagens automáticas e mensagem amigável em checagem manual, preservando 100% do uso offline.
-- Rate limit HTTP `403`/`429`: respeita `Retry-After` / `X-RateLimit-Reset` e usa `ETag` (`304 Not Modified`).
-- Divergência de SHA-256 ou assinatura: bloqueia a instalação, apaga o arquivo baixado imediatamente e informa erro de integridade ao usuário.
+### 3.3. Procedimento para Futuras Releases
+1. **Incrementar versão em `app/build.gradle.kts`:**
+   - Incrementar `versionCode` em `+1` (inteiro estritamente crescente).
+   - Atualizar `versionName` para `vMAJOR.MINOR.PATCH` seguindo as regras da Seção 2.2.
+2. **Validar builds, testes e isolamento:**
+   - Executar `:app:testPersonalDebugUnitTest`, `:app:testStoreNeutralDebugUnitTest`, `:app:assemblePersonalRelease` e `:app:assembleStoreNeutralRelease`.
+   - Confirmar `STORE_NEUTRAL_DEX_HITS = 0`, `REQUEST_INSTALL_PACKAGES = 0` no `storeNeutral` e `AD_PERMS = 0` em ambos.
+3. **Verificar assinatura e gerar `SHA256SUMS.txt`:**
+   - Validar `app-personal-release.apk` com `apksigner verify --verbose --print-certs`.
+   - Renomear cópia de distribuição para `prostate-tracker-vX.Y.Z-personal-release.apk` e gerar `SHA256SUMS.txt` no formato `<64-hex-minúsculo>  prostate-tracker-vX.Y.Z-personal-release.apk`.
+4. **Publicar no GitHub Releases:**
+   - Criar tag `vX.Y.Z` no commit final em `main` e publicar a Release estável (`draft = false`, `prerelease = false`) anexando o APK assinado, `SHA256SUMS.txt` e notas reais da versão.
